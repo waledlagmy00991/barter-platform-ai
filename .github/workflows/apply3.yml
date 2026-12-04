@@ -1,0 +1,19 @@
+name: apply3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply3:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply staged bundle
+        run: |
+          set -euo pipefail
+          ls
+          for z in *small3.zip; do unzip -o "$z" -d .; rm -f "$z"; done
+          git config user.name waledlagmy00991
+          git config user.email waledlagmy00991@users.noreply.github.com
+          git add -A
+          git commit -m "Add extractor_plus: gazetteer, fuzzy city match, spoken-number quantities"
+          git push
