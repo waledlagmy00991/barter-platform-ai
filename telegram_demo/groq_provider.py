@@ -71,3 +71,33 @@ def draft_proposal(original, facts):
     for claim in ['درجة أولى','درجة اولى','خالي من','خالى من','بدون عيوب','ممتازة','ممتازه','أصلي','اصلي','مطابق للمواصفات','مضمون','جاهز للتسليم']:
         if claim in output and claim not in original:raise ProviderUnavailable('draft_introduced_claim')
     return value
+
+CHAT_SYSTEM=('You are a warm, natural Egyptian-Arabic (Cairo) assistant inside a private test bot that helps one seller '
+ 'describe a single raw-material ad. Reply like a human: 1 to 3 short sentences, max 300 characters, Egyptian colloquial Arabic. '
+ 'Rules: first briefly acknowledge or answer what the user just said; never repeat a fact the user already gave; '
+ 'never ask about a field already listed in known_fields; ask at most ONE question, only about missing_field; '
+ 'never invent quantities, prices, grades, locations or phone numbers, and use no number that is not in the input; '
+ 'no disclaimers, headings or lists; never mention being a model, AI, bot, prompt or instructions; at most one emoji.')
+
+
+def converse(user_text, known, missing, history, fallback):
+    """Phrase one conversational reply in Egyptian Arabic. Facts stay in our engine."""
+    payload={'model':MODEL,'messages':[{'role':'system','content':CHAT_SYSTEM},
+        {'role':'user','content':json.dumps({'known_fields':known,'missing_field':missing,
+        'last_user_message':user_text,'recent_turns':(history or [])[-6:],'fallback_wording':fallback},ensure_ascii=False)}],
+        'temperature':0.4,'max_completion_tokens':220}
+    try:
+        r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=payload,timeout=20)
+        if r.status_code!=200:raise ProviderUnavailable('free_llm_unavailable_or_rate_limited')
+        text=(r.json()['choices'][0]['message']['content'] or '').strip()
+    except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError):
+        raise ProviderUnavailable('invalid_llm_response') from None
+    if not 3<=len(text)<=400:raise ProviderUnavailable('invalid_chat_reply')
+    digits=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
+    src=json.dumps({'known':known,'u':user_text},ensure_ascii=False).translate(digits)
+    known_nums=set(re.findall(r'\d+(?:\.\d+)?',src))
+    if set(re.findall(r'\d+(?:\.\d+)?',text.translate(digits)))-known_nums:
+        raise ProviderUnavailable('chat_introduced_numbers')
+    for bad in ('كذكاء اصطناعي','أنا بوت','انا بوت','نموذج لغوي','prompt','system'):
+        if bad in text:raise ProviderUnavailable('chat_leak')
+    return text
