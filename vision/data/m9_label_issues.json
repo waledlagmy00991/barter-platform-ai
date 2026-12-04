@@ -1,0 +1,2513 @@
+{
+ "method": "cleanlab label quality on 5-fold grouped out-of-fold probabilities from DINOv2-small features",
+ "oof_accuracy": 0.6872,
+ "n_flagged": 94,
+ "ranking": [
+  {
+   "path": "raw2/brass/brass_eg_0f335164.jpg",
+   "label": "brass",
+   "predicted": "copper",
+   "quality": 0.0024,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_rebar/steel_rebar_eg_9d258b98.jpg",
+   "label": "rebar_steel",
+   "predicted": "plastics_pvc",
+   "quality": 0.0039,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brass/brass_eg_7bf49003.jpg",
+   "label": "brass",
+   "predicted": "plain_structural_steel",
+   "quality": 0.0042,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brass/brass_eg_472667fb.jpg",
+   "label": "brass",
+   "predicted": "aluminum",
+   "quality": 0.0058,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brass/brass_eg_74c54059.jpg",
+   "label": "brass",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.0091,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_shavings/aluminum_shavings_eg_e9c416da.jpg",
+   "label": "aluminum",
+   "predicted": "brass",
+   "quality": 0.0097,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brass/brass_eg_a902aa39.jpg",
+   "label": "brass",
+   "predicted": "copper",
+   "quality": 0.0131,
+   "flagged": true
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_004.jpg",
+   "label": "plastics_pvc",
+   "predicted": "aluminum",
+   "quality": 0.0156,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brass/brass_eg_1df96bb6.jpg",
+   "label": "brass",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.0178,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_007.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "copper",
+   "quality": 0.0182,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_014.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.0191,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brass/brass_os001.jpg",
+   "label": "brass",
+   "predicted": "aluminum",
+   "quality": 0.0214,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brass/brass_eg_5d3a4373.jpg",
+   "label": "brass",
+   "predicted": "rebar_steel",
+   "quality": 0.0238,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_scrap/copper_scrap_eg_31f6b789.jpg",
+   "label": "copper",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.0256,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_a9747a3d.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.03,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_ff8dd776.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.0314,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_rebar/steel_rebar_c003.jpg",
+   "label": "rebar_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.0315,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_d929dfec.jpg",
+   "label": "aluminum",
+   "predicted": "plastics_pvc",
+   "quality": 0.0337,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_473f9259.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "bricks",
+   "quality": 0.0354,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_017.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.0354,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brass/steel_rebar_eg_c48af4e4.jpg",
+   "label": "brass",
+   "predicted": "aluminum",
+   "quality": 0.0356,
+   "flagged": true
+  },
+  {
+   "path": "raw/wood_used/wood_used_008.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "plain_structural_steel",
+   "quality": 0.0386,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_1b7cafb8.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.0412,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_shavings/aluminum_shavings_eg_adfea5c9.jpg",
+   "label": "aluminum",
+   "predicted": "bricks",
+   "quality": 0.0412,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_003.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "plain_structural_steel",
+   "quality": 0.0421,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_scrap/copper_red_eg_f3087980.jpg",
+   "label": "copper",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.0449,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_red/copper_red_eg_b2888704.jpg",
+   "label": "copper",
+   "predicted": "plastics_pvc",
+   "quality": 0.0473,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_shavings/aluminum_shavings_eg_211582a6.jpg",
+   "label": "aluminum",
+   "predicted": "brass",
+   "quality": 0.0473,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_soft/aluminum_profile_eg_5a908fb6.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.049,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_shavings/aluminum_shavings_eg_fdba8e7e.jpg",
+   "label": "aluminum",
+   "predicted": "plastics_pvc",
+   "quality": 0.0494,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_002.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "rebar_steel",
+   "quality": 0.0512,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_015.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "rebar_steel",
+   "quality": 0.057,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_scrap/steel_scrap_eg_3ee96d03.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "aluminum",
+   "quality": 0.0587,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_0f19a2b9.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.0593,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_008.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "bricks",
+   "quality": 0.0687,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_pipes/steel_pipes_os012.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "aluminum",
+   "quality": 0.0701,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_shavings/steel_scrap_eg_3e7bf34f.jpg",
+   "label": "aluminum",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.0711,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_83f2951d.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "plastics_pvc",
+   "quality": 0.0725,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_scrap/steel_scrap_eg_cfea74f3.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "brass",
+   "quality": 0.0727,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_scrap/copper_scrap_eg_d83b5254.jpg",
+   "label": "copper",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.0732,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_000.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "copper",
+   "quality": 0.074,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_soft/aluminum_soft_os005.jpg",
+   "label": "aluminum",
+   "predicted": "brass",
+   "quality": 0.077,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brass/brass_eg_715c5a22.jpg",
+   "label": "brass",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.0797,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_4de5a024.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "bricks",
+   "quality": 0.0869,
+   "flagged": true
+  },
+  {
+   "path": "raw2/plastic_shredded/plastic_shredded_os020.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plain_structural_steel",
+   "quality": 0.0939,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_scrap/copper_scrap_eg_5b58c860.jpg",
+   "label": "copper",
+   "predicted": "plastics_pvc",
+   "quality": 0.0969,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_9c64e08f.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1023,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_rebar/steel_rebar_c002.jpg",
+   "label": "rebar_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1047,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_red/copper_red_c017.jpg",
+   "label": "copper",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.1048,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_fb229f8a.jpg",
+   "label": "bricks",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.1072,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_red/brass_eg_78511c3c.jpg",
+   "label": "copper",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1082,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_b38c255f.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1092,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_4816a709.jpg",
+   "label": "bricks",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.1116,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_2b6bdf52.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1131,
+   "flagged": true
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_001.jpg",
+   "label": "plastics_pvc",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.1149,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_red/brass_eg_c833b402.jpg",
+   "label": "copper",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1199,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_pipes/steel_pipes_os015.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "brass",
+   "quality": 0.1223,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_011.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "rebar_steel",
+   "quality": 0.1255,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_008.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1319,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_d359b3e8.jpg",
+   "label": "bricks",
+   "predicted": "plastics_pvc",
+   "quality": 0.132,
+   "flagged": true
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_006.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1329,
+   "flagged": true
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_ae546394.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1336,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_a850e02b.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1387,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_shavings/aluminum_shavings_eg_78dbfcbb.jpg",
+   "label": "aluminum",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.1392,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_011.jpg",
+   "label": "plastics_pvc",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.1407,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_001.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "plastics_pvc",
+   "quality": 0.1507,
+   "flagged": true
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_010.jpg",
+   "label": "plastics_pvc",
+   "predicted": "bricks",
+   "quality": 0.1516,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_022.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.1518,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_scrap/copper_scrap_eg_05501978.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "plastics_pvc",
+   "quality": 0.1536,
+   "flagged": true
+  },
+  {
+   "path": "raw/wood_used/wood_used_007.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "plastics_pvc",
+   "quality": 0.1542,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_rebar/steel_rebar_eg_c70dfc18.jpg",
+   "label": "rebar_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1563,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_1588b952.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.159,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_dda78bc0.jpg",
+   "label": "bricks",
+   "predicted": "plastics_pvc",
+   "quality": 0.1597,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_018.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "bricks",
+   "quality": 0.1605,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_scrap/copper_scrap_eg_e1eaa795.jpg",
+   "label": "copper",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1609,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_soft/aluminum_soft_os004.jpg",
+   "label": "aluminum",
+   "predicted": "copper",
+   "quality": 0.1638,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_009.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plastics_pvc",
+   "quality": 0.1718,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_soft/aluminum_profile_os007.jpg",
+   "label": "aluminum",
+   "predicted": "brass",
+   "quality": 0.175,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_soft/aluminum_profile_os001.jpg",
+   "label": "aluminum",
+   "predicted": "brass",
+   "quality": 0.1764,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sections_eg_2349a94d.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plastics_pvc",
+   "quality": 0.181,
+   "flagged": true
+  },
+  {
+   "path": "raw2/plastic_shredded/plastic_shredded_os011.jpg",
+   "label": "plastics_pvc",
+   "predicted": "aluminum",
+   "quality": 0.1841,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_shavings/aluminum_shavings_c001.jpg",
+   "label": "aluminum",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.1842,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sheet_eg_07c4b9f5.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "aluminum",
+   "quality": 0.1914,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_003.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.1927,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_000.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.1934,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_cc16068c.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.1936,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_soft/aluminum_profile_os008.jpg",
+   "label": "aluminum",
+   "predicted": "copper",
+   "quality": 0.2004,
+   "flagged": true
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_13613585.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "plastics_pvc",
+   "quality": 0.2017,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_48bae6ff.jpg",
+   "label": "bricks",
+   "predicted": "plain_structural_steel",
+   "quality": 0.2021,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_530ad842.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "aluminum",
+   "quality": 0.2037,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_b6ed2ce5.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.2075,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_soft/aluminum_profile_os006.jpg",
+   "label": "aluminum",
+   "predicted": "brass",
+   "quality": 0.2103,
+   "flagged": true
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_cc6b985f.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "plastics_pvc",
+   "quality": 0.2294,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_scrap/aluminum_shavings_eg_0a2219a7.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "aluminum",
+   "quality": 0.2314,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_soft/brass_eg_a569014a.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.2358,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_90492209.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.2398,
+   "flagged": true
+  },
+  {
+   "path": "raw/steel_new/steel_new_001.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.2619,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sheet_c017.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "aluminum",
+   "quality": 0.2621,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_shavings/aluminum_shavings_eg_c3fc0e63.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.2632,
+   "flagged": false
+  },
+  {
+   "path": "raw2/mdf/mdf_eg_15207281.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.2676,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_3bdf6d7b.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "bricks",
+   "quality": 0.2792,
+   "flagged": true
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_013.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.2796,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_red/copper_red_eg_e28cd21c.jpg",
+   "label": "copper",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.2799,
+   "flagged": true
+  },
+  {
+   "path": "raw/wood_new/wood_new_001.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "plain_structural_steel",
+   "quality": 0.2817,
+   "flagged": true
+  },
+  {
+   "path": "raw2/mdf/mdf_eg_1cd4ebae.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "bricks",
+   "quality": 0.2823,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_ce835853.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.285,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_039f9dd0.jpg",
+   "label": "bricks",
+   "predicted": "aluminum",
+   "quality": 0.2897,
+   "flagged": true
+  },
+  {
+   "path": "raw2/steel_rebar/steel_scrap_eg_10fa359d.jpg",
+   "label": "rebar_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.2934,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_scrap/steel_scrap_eg_ceb74af6.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "plastics_pvc",
+   "quality": 0.2966,
+   "flagged": true
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_101d722b.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.3054,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_52b161c8.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.3083,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_012.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.3128,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_008.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.3129,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_007.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.3257,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sheet_c018.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.3324,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_soft/aluminum_soft_os016.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.3341,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_c014.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.3348,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_f30c296d.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "bricks",
+   "quality": 0.3349,
+   "flagged": true
+  },
+  {
+   "path": "raw2/copper_red/brass_eg_6b16a492.jpg",
+   "label": "copper",
+   "predicted": "copper",
+   "quality": 0.3354,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_017.jpg",
+   "label": "plastics_pvc",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.3365,
+   "flagged": true
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_1c53110e.jpg",
+   "label": "aluminum",
+   "predicted": "plain_structural_steel",
+   "quality": 0.3375,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_012.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.3381,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_e857de37.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "aluminum",
+   "quality": 0.3396,
+   "flagged": true
+  },
+  {
+   "path": "raw/wood_new/wood_new_012.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.3424,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_red/copper_red_eg_6b4e75f3.jpg",
+   "label": "copper",
+   "predicted": "brass",
+   "quality": 0.3435,
+   "flagged": true
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_c005.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.3437,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_018.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.3467,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_f4b147b5.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.3474,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_rebar/steel_rebar_c000.jpg",
+   "label": "rebar_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.3499,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_003.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.3551,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_004.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.3639,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_e20e9475.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.3663,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_017.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.3684,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_fedc55dd.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.3707,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_12a9174e.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.3755,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_jerrican/plastic_jerrican_os008.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.3771,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_015.jpg",
+   "label": "plastics_pvc",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.3796,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_shavings/aluminum_shavings_eg_9ce92298.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.3807,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_jerrican/plastic_jerrican_os011.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.3871,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_014.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.3933,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_7ae5e282.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.3942,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_008.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.3967,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_c4c2d59b.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "plastics_pvc",
+   "quality": 0.3978,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_soft/aluminum_soft_eg_7a64b4f6.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.3981,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_eg_60702087.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.4064,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_shavings_eg_45120e3d.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.4111,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_020.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.4165,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_soft_eg_01e5b878.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.4183,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_021.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.4236,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_006.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.4275,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_f5692109.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.4323,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_ad9d6091.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.4394,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_a3829730.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.442,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_000.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.4431,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_red/brass_eg_65807e74.jpg",
+   "label": "copper",
+   "predicted": "copper",
+   "quality": 0.4463,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_11045403.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.4535,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_014.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.4564,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_016.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.4616,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_new/steel_new_019.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.4627,
+   "flagged": false
+  },
+  {
+   "path": "raw2/mdf/mdf_eg_8f118025.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.4699,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_new/steel_new_006.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.4723,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_076914cd.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.4887,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_93e9aff7.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.494,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_pipes/steel_rebar_eg_09a6226d.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.4961,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_new/steel_new_021.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.4968,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sheet_c014.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.498,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_bd5046c2.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.5005,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os006.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.5018,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_165a1ad2.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.5029,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_005.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.5043,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_new/steel_new_013.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.5115,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_b0db8a5f.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.5116,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_new/steel_new_004.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.5125,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_013.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.5127,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_ce4f6431.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.5141,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_shredded/plastic_shredded_eg_26610032.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.5191,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_021.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.5221,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_scrap/steel_scrap_eg_3d70abdf.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.5225,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_010.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.5292,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_new/steel_new_018.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.5312,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_shavings/aluminum_shavings_c011.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.5411,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_009.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.5459,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_023.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.5468,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_red/copper_red_eg_1fcc880b.jpg",
+   "label": "copper",
+   "predicted": "copper",
+   "quality": 0.551,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_007.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.5526,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_36aa43bb.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.5535,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_new/steel_new_010.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.5638,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_41b1bb5e.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.572,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_014.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.5799,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_pipes/steel_pipes_eg_20a6de37.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.5809,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_006.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.5866,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_bedc27ab.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.5878,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_b9c7834d.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.5899,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_4745204e.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.5919,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_new/plastic_new_005.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.5928,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_scrap/steel_pipes_eg_03fe036c.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.5929,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sheet_c013.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.5932,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_022.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.5957,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/steel_scrap_eg_ddefe03b.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.5971,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_shredded/plastic_shredded_eg_7f560bcd.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.5979,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_scrap/copper_scrap_eg_f5008923.jpg",
+   "label": "copper",
+   "predicted": "copper",
+   "quality": 0.6005,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_5beda6f1.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.6009,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_004.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.6057,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_009.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.6082,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_f03f87a8.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.6083,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sheet_eg_d0a82853.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.6116,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_ad2d5a37.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.6175,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sheet_c016.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.6293,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_022.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.6304,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_2e832255.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.6312,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_new/steel_new_000.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.6329,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_017.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.633,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_018.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.6335,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sheet_c015.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.6459,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_scrap/copper_scrap_eg_2ddb5f01.jpg",
+   "label": "copper",
+   "predicted": "copper",
+   "quality": 0.6544,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_new/steel_new_020.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.6639,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_c011.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.6667,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_9db6e931.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.6697,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_scrap/steel_scrap_eg_d1e3851b.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.6731,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_shredded/plastic_shredded_eg_4dea2b3b.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.6778,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_red/brass_eg_9ca3c24b.jpg",
+   "label": "copper",
+   "predicted": "copper",
+   "quality": 0.6785,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_010.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.6806,
+   "flagged": false
+  },
+  {
+   "path": "raw2/aluminum_profile/aluminum_profile_eg_3104bdb1.jpg",
+   "label": "aluminum",
+   "predicted": "aluminum",
+   "quality": 0.685,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_a81e1fea.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.686,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_pipes/steel_pipes_os013.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.6877,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_012.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.6887,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_scrap/steel_scrap_eg_11b40617.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.6938,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_005.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.6949,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_002.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.6959,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_f48eb7ae.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.6964,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_7017273a.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.7025,
+   "flagged": false
+  },
+  {
+   "path": "raw2/mdf/mdf_eg_05a5f711.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7061,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_014.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7077,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_0117d3dc.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7103,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_pipes/steel_pipes_eg_a305eb63.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.716,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_003.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7173,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_4b0258b4.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7286,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_011.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.7467,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_013.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.7468,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_49386d7d.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.7525,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_a0df3d8c.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.7575,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_015.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.7645,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_015.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7665,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_pipes/steel_pipes_eg_743d2246.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.7667,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_0a7363b4.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.7675,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_49073837.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7688,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_009.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.7711,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_scrap/steel_pipes_eg_8eb271f5.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.773,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_45cb6be9.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.777,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_000.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7814,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_002.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7821,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_scrap/brass_eg_0241156d.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.7826,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_000.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.7857,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_007.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.7886,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_016.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.7909,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_25c964d8.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.7913,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_scrap/steel_scrap_eg_2d4bf2bc.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.7939,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_165cc6f8.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.7984,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_020.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8019,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sections_eg_81fcc88e.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.8026,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os023.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.8071,
+   "flagged": false
+  },
+  {
+   "path": "raw2/mdf/mdf_eg_11b9807e.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8077,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_019.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8089,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_023.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.8098,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_jerrican/plastic_jerrican_os001.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.8166,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_68321724.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8187,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_013.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8246,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_15c801f1.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.8276,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_011.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8279,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_94344904.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8293,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/steel_sections_eg_9523fe5b.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.832,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os022.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.8362,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_019.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.8372,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_white_eg_a7a7e34f.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.8377,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_002.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.8399,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_zan_eg_4d7a562b.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8412,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_jerrican/plastic_jerrican_os000.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.8435,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_white/brick_white_eg_d9fa5aa6.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.8449,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_cf7e81ed.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8497,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_shredded/plastic_shredded_os013.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.8578,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_011.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.8591,
+   "flagged": false
+  },
+  {
+   "path": "raw2/mdf/mdf_eg_90c19860.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8613,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_015a69b9.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8613,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_004.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.8633,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_shredded/plastic_shredded_os012.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.8647,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_1f4fbac5.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8654,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os020.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.8656,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_white_eg_7d2f23e8.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.8667,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_1e5f8be9.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8684,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_052cee46.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8747,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_c014.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8758,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_jerrican/plastic_jerrican_os004.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.8771,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_42c8e7ce.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8807,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sheet/brass_eg_ea7cb233.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.8809,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_140aa9cf.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8811,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/copper_scrap_eg_145826c6.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.8831,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_2086c4b0.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8835,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_5786a1dd.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8853,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_c007.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.8957,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_new/wood_new_011.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.8962,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_red/brass_eg_5ab3ec16.jpg",
+   "label": "copper",
+   "predicted": "copper",
+   "quality": 0.8987,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_c010.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.8997,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_red/copper_scrap_eg_e3483d7c.jpg",
+   "label": "copper",
+   "predicted": "copper",
+   "quality": 0.9034,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_019.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.9038,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/steel_scrap_eg_86e8f790.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9048,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_pipes/steel_pipes_eg_f2db5472.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.9094,
+   "flagged": false
+  },
+  {
+   "path": "raw2/mdf/mdf_eg_38307f1e.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9098,
+   "flagged": false
+  },
+  {
+   "path": "raw2/mdf/mdf_eg_7b65d81a.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9099,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_25540a06.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9159,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_bc6f281f.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9166,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_010.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9183,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_f95ac417.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9196,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_eg_087544d9.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9205,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_c009.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.9214,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os009.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9221,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os010.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9244,
+   "flagged": false
+  },
+  {
+   "path": "raw2/steel_sections/steel_sections_eg_ca148f70.jpg",
+   "label": "plain_structural_steel",
+   "predicted": "plain_structural_steel",
+   "quality": 0.9251,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_5562240c.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9268,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os012.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.929,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_023.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9299,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_f580a100.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9309,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/wood_swed_eg_e427b646.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9361,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_005.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.9394,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_c006.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.9395,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os024.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9407,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_006.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9412,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_eg_577862d2.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.9425,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_zan/wood_zan_eg_3e617630.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9434,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_017.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9499,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os033.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9499,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_c008.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.9508,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_022.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9513,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os029.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9542,
+   "flagged": false
+  },
+  {
+   "path": "raw2/wood_swed/wood_swed_c005.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9543,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_753e9cf2.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9546,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os007.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9582,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os013.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9598,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plastic_pet/plastic_pet_c004.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.9623,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os011.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9628,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os002.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9642,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os000.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.965,
+   "flagged": false
+  },
+  {
+   "path": "raw/steel_rusted/steel_rusted_020.jpg",
+   "label": "rusty_iron_scrap",
+   "predicted": "rusty_iron_scrap",
+   "quality": 0.9653,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/plywood_eg_f89307c7.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9684,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_019.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9717,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os001.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9735,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_018.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9743,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_013.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9749,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_012.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9766,
+   "flagged": false
+  },
+  {
+   "path": "raw2/mdf/mdf_eg_91823a29.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9772,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os008.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9787,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_020.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9788,
+   "flagged": false
+  },
+  {
+   "path": "raw/plastic_scrap/plastic_scrap_001.jpg",
+   "label": "plastics_pvc",
+   "predicted": "plastics_pvc",
+   "quality": 0.9791,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os004.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9797,
+   "flagged": false
+  },
+  {
+   "path": "raw2/copper_red/aluminum_shavings_eg_db1a10e3.jpg",
+   "label": "copper",
+   "predicted": "copper",
+   "quality": 0.9829,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_016.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.983,
+   "flagged": false
+  },
+  {
+   "path": "raw/wood_used/wood_used_021.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9841,
+   "flagged": false
+  },
+  {
+   "path": "raw2/brick_red/brick_red_os003.jpg",
+   "label": "bricks",
+   "predicted": "bricks",
+   "quality": 0.9864,
+   "flagged": false
+  },
+  {
+   "path": "raw2/plywood/wood_swed_eg_7192a2ac.jpg",
+   "label": "wood_mdf_plywood",
+   "predicted": "wood_mdf_plywood",
+   "quality": 0.9932,
+   "flagged": false
+  }
+ ]
+}
