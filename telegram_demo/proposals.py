@@ -60,30 +60,16 @@ class ProposalConversation:
     def _buttons(self,state,rows):
         return [[{'text':label,'callback_data':'ad:'+state.revision+':'+action} for label,action in row] for row in rows]
     def _reply(self,state,text,rows=()):return Reply(text,self._buttons(state,rows))
-    def photo(self,chat_id,label,prob,unavailable=False):
-        """A photo was sent: name the material only when the head is confident."""
-        from telegram_demo import vision_gate
+    def photo(self,chat_id,result=None):
+        """A photo was sent. Show the hint text as is. Never touch the draft fields: the seller confirms the material in text."""
         old=self.sessions.get(chat_id)
         state=old if old and time.monotonic()-old.updated<1800 else State()
         state.updated=time.monotonic();self.sessions[chat_id]=state
-        if unavailable:
-            state.pending='material'
+        state.pending='material'
+        msg=(result or {}).get('message_ar') if isinstance(result,dict) else None
+        if not msg or (result or {}).get('status') in ('disabled','error'):
             return self._reply(state,'مش قادر أفحص الصور دلوقتي. اكتب الخامة في رسالة، زي: نحاس خردة أو طوب أحمر.')
-        if not label:
-            state.pending='material'
-            pct=int(round((prob or 0)*100))
-            return self._reply(state,'مش متأكد من الخامة في الصورة ('+str(pct)+'٪ ثقة) ومش هخمّن. اكتبها في رسالة، زي: ألومنيوم سكراب أو حديد قطاعات.')
-        ar,canonical,generic=vision_gate.describe(label,prob)
-        state.fields['material_canonical']=canonical
-        state.fields['material_assumed_generic']=generic
-        state.fields['material_raw']=ar
-        pct=int(round(prob*100))
-        if prob<0.8:
-            head='الصورة غالبًا '+ar+'، بس مش متأكد ١٠٠٪ (ثقة '+str(pct)+'٪).'
-        else:
-            head='الصورة شكلها '+ar+' (ثقة '+str(pct)+'٪).'
-        nxt=self._next(state)
-        return self._reply(state,head+'\n'+str(nxt),getattr(nxt,'buttons',[]))
+        return self._reply(state,msg+'\nاكتب الخامة في رسالة عشان أكمل الإعلان.')
 
     def voice_preview(self,chat_id,transcript):
         old=self.sessions.get(chat_id)
