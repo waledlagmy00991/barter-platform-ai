@@ -29,7 +29,7 @@ def health():
     return {'status':'test_simulation','production_ready':False,'vision_enabled':False,
             'private_tester_only':True,'configured':bool(TOKEN and SECRET and OWNER and os.getenv('GROQ_API_KEY')),
             'chatbot':'user_spacy_NER_Groq_draft_pricing_reference','generative_llm':bool(os.getenv('GROQ_API_KEY')),
-            'voice_enabled':bool(os.getenv('GROQ_API_KEY')),'price_is_live_market':False,'ui_version':'concise-card-v2'}
+            'voice_enabled':bool(os.getenv('GROQ_API_KEY')),'price_is_live_market':False,'ui_version':'natural-chat-v3'}
 
 @app.middleware('http')
 async def body_limit(request,call_next):
