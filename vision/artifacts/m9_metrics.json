@@ -1,0 +1,107 @@
+{
+ "model": "frozen DINOv2-small (CLS + mean patch, L2) + LogisticRegression(C=10, balanced)",
+ "train_folds": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "test_fold": 0,
+ "n_train": 279,
+ "n_test": 79,
+ "locked_fold": {
+  "accuracy": 0.6835,
+  "macro_f1": 0.5004,
+  "per_class": {
+   "aluminum": {
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "f1-score": 0.4,
+    "support": 4.0
+   },
+   "brass": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 4.0
+   },
+   "bricks": {
+    "precision": 0.75,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.7058823529411765,
+    "support": 9.0
+   },
+   "copper": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1-score": 0.5,
+    "support": 2.0
+   },
+   "plain_structural_steel": {
+    "precision": 0.7692307692307693,
+    "recall": 0.8333333333333334,
+    "f1-score": 0.8,
+    "support": 12.0
+   },
+   "plastics_pvc": {
+    "precision": 0.5,
+    "recall": 0.8571428571428571,
+    "f1-score": 0.631578947368421,
+    "support": 7.0
+   },
+   "rebar_steel": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 1.0
+   },
+   "rusty_iron_scrap": {
+    "precision": 0.6363636363636364,
+    "recall": 0.6363636363636364,
+    "f1-score": 0.6363636363636364,
+    "support": 11.0
+   },
+   "wood_mdf_plywood": {
+    "precision": 0.9166666666666666,
+    "recall": 0.7586206896551724,
+    "f1-score": 0.8301886792452831,
+    "support": 29.0
+   },
+   "accuracy": 0.6835443037974683,
+   "macro avg": {
+    "precision": 0.48951048951048953,
+    "recall": 0.5280141314624074,
+    "f1-score": 0.5004459573242797,
+    "support": 79.0
+   },
+   "weighted avg": {
+    "precision": 0.7012333657903278,
+    "recall": 0.6835443037974683,
+    "f1-score": 0.6841704494450981,
+    "support": 79.0
+   }
+  }
+ },
+ "gate": {
+  "threshold": 0.6,
+  "coverage": 0.519,
+  "n_answered": 41,
+  "accuracy_answered": 0.9268,
+  "macro_f1_answered": 0.6905
+ },
+ "images_not_distributed": true,
+ "finetune_reference": {
+  "model": "ConvNeXt-small 224, stem+stages0-2 frozen (2 CPU / 2 GB box), 20 epochs",
+  "note": "did not beat the frozen head; kept only as a recorded negative result",
+  "n_test": 62,
+  "temperature": 0.3229932188987732,
+  "acc": 0.5967741935483871,
+  "macro_f1": 0.368806515545646,
+  "abstain_060": {
+   "coverage": 0.3709677419354839,
+   "acc_answered": 0.8695652173913043,
+   "n_answered": 23,
+   "f1_answered": 0.5681818181818182
+  }
+ }
+}
