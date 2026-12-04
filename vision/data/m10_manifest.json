@@ -1,0 +1,3902 @@
+{
+ "classes": [
+  "aluminum",
+  "brass",
+  "bricks",
+  "copper",
+  "plain_structural_steel",
+  "plastics_pvc",
+  "rebar_steel",
+  "rusty_iron_scrap",
+  "wood_mdf_plywood"
+ ],
+ "protocol": {
+  "phash_max_hamming": 8,
+  "embedding_dedup_cosine": 0.9,
+  "embedding_group_cosine": 0.88,
+  "backbone": "facebook/dinov2-small",
+  "split": "StratifiedGroupKFold(5, shuffle, seed 0); fold 0 locked, folds 1-4 train",
+  "images_not_distributed": true
+ },
+ "counts": {
+  "kept": 221,
+  "dropped": 182,
+  "per_class": {
+   "rebar_steel": 10,
+   "plain_structural_steel": 3,
+   "rusty_iron_scrap": 52,
+   "copper": 16,
+   "brass": 20,
+   "aluminum": 10,
+   "bricks": 22,
+   "wood_mdf_plywood": 72,
+   "plastics_pvc": 16
+  },
+  "per_class_source": {
+   "aluminum": {
+    "commons": 10
+   },
+   "brass": {
+    "commons": 13,
+    "egypt_supplier_site": 7
+   },
+   "bricks": {
+    "commons": 20,
+    "egypt_supplier_site": 2
+   },
+   "copper": {
+    "commons": 16
+   },
+   "plain_structural_steel": {
+    "commons": 3
+   },
+   "plastics_pvc": {
+    "commons": 16
+   },
+   "rebar_steel": {
+    "commons": 10
+   },
+   "rusty_iron_scrap": {
+    "commons": 38,
+    "egypt_supplier_site": 14
+   },
+   "wood_mdf_plywood": {
+    "commons": 42,
+    "egypt_supplier_site": 30
+   }
+  },
+  "per_fold": {
+   "0": 40,
+   "1": 38,
+   "2": 44,
+   "3": 52,
+   "4": 47
+  }
+ },
+ "items": [
+  {
+   "path": "iron_steel_01.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "38f616bb20bcd5cda35351c0fc40a4c422b23cf201cbfc1437815548f176479e",
+   "phash": "f3e4868ed454ccca",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AA_bunch_of_rebar.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 746,
+   "group": 0,
+   "fold": 2
+  },
+  {
+   "path": "iron_steel_02.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "18cfb34a393e9579a82927f5178e8b64442233689871110690751df7f707f751",
+   "phash": "c5007fafec6c4949",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AArianRebar.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 557,
+   "group": 1,
+   "fold": 1
+  },
+  {
+   "path": "iron_steel_03.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "bbb9013ea0aa869ba190f4ca12642a621bdb62eed3f84433909f2ab8c13549a4",
+   "phash": "c7e8f9972ec0e092",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABring_reinforcements%5E_-_geograph.org.uk_-_7198904.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 2.0",
+   "width": 960,
+   "height": 659,
+   "group": 2,
+   "fold": 4
+  },
+  {
+   "path": "iron_steel_04.jpg",
+   "fine": "iron_steel",
+   "label": "plain_structural_steel",
+   "sha": "0405ccfca787890533a457ef9892db9b2f36abf4b1cfcc70b4bbe8ab2a4a5eaa",
+   "phash": "e989b5651c304ef9",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABaiersbronn_Friedrichstal_-_Wilhelm-Heusel-Stra%C3%9Fe_-_SHW_10_ies.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 640,
+   "group": 3,
+   "fold": 2
+  },
+  {
+   "path": "rusted_iron_01.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "3d784e1e90a84b975c1066b5564d7d092398d4460faf5c06c95b97e49f8b7205",
+   "phash": "af6ee02fa923e160",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AA_crate_of_bent_rebar.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 658,
+   "group": 4,
+   "fold": 0
+  },
+  {
+   "path": "rusted_iron_02.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "accbc584ed3cfac899b71b47ad49d327827c7cf49f6645b8a155e11d5500aeb6",
+   "phash": "d2a89b36cd165555",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAngled_rebar.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 966,
+   "group": 5,
+   "fold": 1
+  },
+  {
+   "path": "rusted_iron_03.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "2dbc54c101ff67d74b312152e5fe9c26a081eb791777bf047c03720bd40f46b7",
+   "phash": "984ef749d3a604f8",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABaustahl_-_construction_steel.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 719,
+   "group": 6,
+   "fold": 1
+  },
+  {
+   "path": "rusted_iron_04.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "214f9eb2f117bfac2935f246340d77f149af7236f10cebfa198e8585dd3d315c",
+   "phash": "c94bca0ac535de5a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABewehrungsstahl_Boden_Trogbauwerk.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 7,
+   "fold": 4
+  },
+  {
+   "path": "rusted_iron_05.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "3b9b5592e36ed6c768b760e3f939bf3732fef9785d51f2d713074b86199f4316",
+   "phash": "c02f23986fb54aad",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2015-365-306_Rusty_Bars_%2822709287906%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 640,
+   "group": 8,
+   "fold": 1
+  },
+  {
+   "path": "rusted_iron_06.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "758af3c0a7c9e8111cae0828910a12f3cd3e371cefcf127e182df16dd0bcad7b",
+   "phash": "edf5e180a58eb5a0",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A3_Rusty_tools.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 693,
+   "group": 9,
+   "fold": 0
+  },
+  {
+   "path": "rusted_iron_07.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "d68822f6be4431fcec3ee143966ed673aa86f9a8b7f40eab400ff9102c7efae3",
+   "phash": "ac9353e3640cec1f",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAdlikon-Ossingen_-_Thurbr%C3%BCcke_2011-09-26_13-56-50.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 1445,
+   "group": 10,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_08.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "c1d6a72f68a1727e3b9c6542f1df53d3e047fd8a4cc57cd431092067f47b83c4",
+   "phash": "eec3d53e0bd53402",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2013_e_visiting-scrap-metal-site-at-akaa-finland_ore-e-refineries_c-none_q_4416x3312_scrap-metal-recycle_img.JPG",
+   "source_type": "commons",
+   "license": "Public domain",
+   "width": 960,
+   "height": 720,
+   "group": 11,
+   "fold": 2
+  },
+  {
+   "path": "rusted_iron_09.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "d218c99e9a0f71e1f1324fde96a9347bca9ff07f0c5a1665f9cefea69af310d8",
+   "phash": "e3dc4ad592b98583",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2016_-_Schrott_%2827634625384%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 2.0",
+   "width": 960,
+   "height": 636,
+   "group": 12,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_10.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "fa6c895546ccf83fc2df351fc6687a73bab71bd39f2a19fe8ce646e7c808d8c9",
+   "phash": "dbcc6b6c5d341432",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2016_-_Schrott_%2828249934295%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 2.0",
+   "width": 960,
+   "height": 636,
+   "group": 13,
+   "fold": 2
+  },
+  {
+   "path": "rusted_iron_11.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "5b9d5dba384b68cf3db343385e46be5dacfde35c3369f6ad9316c4d68f52e7f4",
+   "phash": "94335f6b25b10979",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2016_Poznan_Weinahtmarkt_%288%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 587,
+   "group": 14,
+   "fold": 4
+  },
+  {
+   "path": "copper_01.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "dd78599fea578126acd1754c6fd577350274a4e37ef16df99587ac1f9b0bdaf7",
+   "phash": "ecab93d397ccc480",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A100_1871.jpg",
+   "source_type": "commons",
+   "license": "Public domain",
+   "width": 960,
+   "height": 1243,
+   "group": 15,
+   "fold": 1
+  },
+  {
+   "path": "copper_02.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "32a5b34e2b6102ea36071288b55a9173a7cb2c45a8c079a0155833a68774eb93",
+   "phash": "f3cc9933664d3982",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAlambre_de_cobre.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 1245,
+   "group": 16,
+   "fold": 4
+  },
+  {
+   "path": "copper_03.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "1d617331c5d131810af934941ab9240209a283591a0272f156d45b2129bb5d18",
+   "phash": "d3652c1ecbc16663",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACopper_Rod.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 17,
+   "fold": 2
+  },
+  {
+   "path": "copper_04.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "dd0ec4b1322fcb24012e2d28065d738feecb8d535e50741ef59b61b77fe023d1",
+   "phash": "8a2aaba1e0cfd476",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACopper_wire_rod_produced_by_LS_Cable_%26_System.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 720,
+   "group": 18,
+   "fold": 2
+  },
+  {
+   "path": "copper_05.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "fec0db7a76bd919209290888cad8028ebad0af452eeb8af8e9da64b2d3e3b0e5",
+   "phash": "ebfa844d1a3093a7",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACopper_wire%2C_1_mm_thick%2C_5.5_cm_long.jpg",
+   "source_type": "commons",
+   "license": "CC BY 3.0",
+   "width": 948,
+   "height": 948,
+   "group": 19,
+   "fold": 1
+  },
+  {
+   "path": "copper_06.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "78a422e2fc56747d63e993bb312275afeac02690ff2adf3aaa5dcd225e0afe16",
+   "phash": "9e1e8060f0fc4fa7",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AElegance_..._-_Flickr_-_Rosmarie_Voegtli.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 720,
+   "group": 20,
+   "fold": 4
+  },
+  {
+   "path": "copper_07.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "7bda631c4c114c0a961e2b7d44a22e95877a529cbbe6b17afe1179c40435ff22",
+   "phash": "d0660f2d7cb96436",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AFil.png",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 581,
+   "height": 601,
+   "group": 21,
+   "fold": 2
+  },
+  {
+   "path": "copper_08.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "64bc5e04930188393cf0eb41893ed73def5c0ef0eef09a3bece36da26f82a8f5",
+   "phash": "b8071d3a127579e3",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AIndian_folk_culture_224.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 780,
+   "height": 1040,
+   "group": 22,
+   "fold": 0
+  },
+  {
+   "path": "copper_09.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "4e795cc7bad02a78aef3ad7462dd1b9c5feaa45f1d13237c488bd799f6f3910f",
+   "phash": "e699933618857b3c",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AKupferblume_%2847098840204%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 720,
+   "group": 23,
+   "fold": 1
+  },
+  {
+   "path": "copper_10.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "82d90545e8d25bb7218b2336055232df3236848ad6cb044773eb34b633cafe3e",
+   "phash": "a993866dd9656592",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AKupferdraht_f%C3%BCr_die_Bonsai-Aufzucht.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 24,
+   "fold": 3
+  },
+  {
+   "path": "copper_11.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "2b31dfdc199789efcf9947902dafbfae234c5570028c7b9eb64fbacbdce76125",
+   "phash": "bfdf8060bd299921",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AKupferlackdraht_rolle.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 1138,
+   "group": 25,
+   "fold": 4
+  },
+  {
+   "path": "copper_12.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "c77414e43131c051bcd1623103b9121fb6bee423412765e2f0a395bb1e4570ad",
+   "phash": "9c3c1e0f47c72333",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AKupferlitze.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 1324,
+   "group": 26,
+   "fold": 0
+  },
+  {
+   "path": "copper_13.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "2cd5bf0a102e3555482e9ad35f0dd23aa315eac15cb997e2c69f533a3028eb87",
+   "phash": "b90d87e0c696c96b",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALinnam%C3%A4e_37_-_copper_wires_for_sinle-phase_circuits.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 720,
+   "group": 27,
+   "fold": 1
+  },
+  {
+   "path": "copper_14.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "84a0db239ef777becec74536bfb0cac4d0fb72a86be14bad18b9109ac94d6133",
+   "phash": "e4d450ebb6148bb6",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALME_Copper.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 683,
+   "height": 444,
+   "group": 28,
+   "fold": 2
+  },
+  {
+   "path": "copper_15.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "e776272c54e47ede2e6bfd120a5825ad1b07994403cc67ec72f5df8a922b9543",
+   "phash": "b8b78e440a2ff0d9",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABrasure_sur_tube_cuivre%2C_la_chauffe.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 686,
+   "group": 29,
+   "fold": 4
+  },
+  {
+   "path": "brass_02.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "ed8bb3d30f5e7f14b91b6749eca4706e4b83cd63fc3b3ba7213df53bc9f76008",
+   "phash": "c3df5861c1b5349a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AA_pure_copper_water_storer_pot%2C_4.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 1280,
+   "group": 30,
+   "fold": 0
+  },
+  {
+   "path": "brass_03.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "67adc9ba81da7ed26665009603a2c307043fff1eda565ee6e5313631fe0412ec",
+   "phash": "c1b03f1f7cda2960",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABrass_Sandukdi_or_Jewellery_Box%2C_circa_19th_century_CE%2C_Hamirpur%2C_Himachal_Pradesh.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 519,
+   "height": 516,
+   "group": 31,
+   "fold": 1
+  },
+  {
+   "path": "brass_04.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "0eaafb09b5a372b3e2e73d31dc2c7abadafe7d56d63784a48cb550b911754578",
+   "phash": "e8b4de4c89c1b3c3",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AC464-various-1024x652.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 611,
+   "group": 32,
+   "fold": 2
+  },
+  {
+   "path": "brass_05.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "e84c6716d0b948c298f28cb8f3e4c883fbf03f5b7ad8de6c3b726c295a8bed9d",
+   "phash": "afc0309ec46939d7",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADrop_creates_waves.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 685,
+   "group": 33,
+   "fold": 3
+  },
+  {
+   "path": "brass_06.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "8dab49ba0f7f5623f94b11d6f33d88649f88227b3348160de47397e9a812909f",
+   "phash": "c3c83e2fb0b2e2c9",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AGamkharu_made_of_Brass_19th-20th_Century._National_Museum_New_Delhi.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 736,
+   "height": 981,
+   "group": 34,
+   "fold": 4
+  },
+  {
+   "path": "brass_07.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "72ba49e73072914e801c1891da9e125ea15568b572857f4b372f3a735dc5652d",
+   "phash": "ef90fac5c88cc03e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AA_brass_tray_with_Mother_Armenia_among_the_ruins_of_Sis%2C_Qajar_Iran%2C_ca._1880_-_1920.jpg",
+   "source_type": "commons",
+   "license": "Public domain",
+   "width": 960,
+   "height": 640,
+   "group": 35,
+   "fold": 3
+  },
+  {
+   "path": "aluminum_01.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "07f0ff5e3711efcb6df37b32a4a9346926fde878093faf09cc93e170cc769403",
+   "phash": "ccb08cef828cdd8e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAluprofil_f%C3%BCr_Werbetafel_Kunststoff1.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 36,
+   "fold": 0
+  },
+  {
+   "path": "aluminum_02.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "c56c1b7d9b1b70fec56d08c57b087f3f11966d07288bba262c31a8af72dcb6db",
+   "phash": "c9b63349486c667e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAluprofil_f%C3%BCr_Werbetafel_Kunststoff2.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 37,
+   "fold": 1
+  },
+  {
+   "path": "aluminum_03.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "0cb03f85d3ba8b1520f4db3b02ffb09f1548adb182a48c25da5f6ba3316ec25b",
+   "phash": "bebb8fdae1707000",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAluprofil_und_Dichtlippe_Gew%C3%A4chshaus_Eck.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 38,
+   "fold": 3
+  },
+  {
+   "path": "aluminum_04.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "6994e560b82acf71a38f9548d4ae57af388c08e081311a92fc37e1fbbe2607a6",
+   "phash": "af2f94b662943a61",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AGlasscheibenmontageprofil_Alu.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 407,
+   "group": 39,
+   "fold": 4
+  },
+  {
+   "path": "aluminum_05.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "2c6841bb70d7f0212dc574ded7cf037cd887ab0e7318a6de86f550ab68419601",
+   "phash": "f8c8cf274752aa54",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAlba%27s_Products.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 40,
+   "fold": 2
+  },
+  {
+   "path": "aluminum_06.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "c5c092af65ee84339ce403ef49b4b39fcc90a6af5c4ae8a0f723a4d9641f9ebc",
+   "phash": "91a5473e29c6353d",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAluminij_Ingots.png",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 657,
+   "group": 41,
+   "fold": 0
+  },
+  {
+   "path": "aluminum_07.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "968acdf673a8bc5245f55d17152f367c7d1c95c96f8e0982c713a2f9342c6984",
+   "phash": "d12ffa7e68c182c1",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABasel_2012-10-13_Batch_1_%2835%29.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 2.0",
+   "width": 960,
+   "height": 720,
+   "group": 42,
+   "fold": 1
+  },
+  {
+   "path": "brick_03.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "47eb19a01cd9dc5616682f2e372d631f90b0d4eaffc3eea9f097326043da8996",
+   "phash": "a89f1f386b183569",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2019-01-18_The_Brexit_Brick.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 640,
+   "group": 43,
+   "fold": 2
+  },
+  {
+   "path": "brick_05.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "48d42dc5f90c77f0721ee9fd877536cd1f4e7810f3b9df64471dfe47b033ae18",
+   "phash": "84c45ce4e44ebc7d",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A20200910-TransfoAbbruch114.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 44,
+   "fold": 4
+  },
+  {
+   "path": "wood_01.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "ba1e1dd3c3985be4424e126ab825cac5d456ddcb380c803028814cabacea332e",
+   "phash": "986ca75826d758ad",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2026-07-11_Opwaardering_Maaslijn_bouwterrein_viaduct_Heumensebaan_in_Molenhoek_%281%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 721,
+   "group": 45,
+   "fold": 3
+  },
+  {
+   "path": "wood_02.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "0d0c6ab178f7bc0eb1861417cbe0c36fb91f928dd422dc0fb8bfffcbcfc2cb6d",
+   "phash": "9487e3ba8d153b4a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABleached_Timber_-_geograph.org.uk_-_475412.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 2.0",
+   "width": 640,
+   "height": 480,
+   "group": 46,
+   "fold": 2
+  },
+  {
+   "path": "wood_03.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "cfc8c6ac24bcdb8d9aeee675cb787cc7523bbcc7310905bc6cc5da3e79625033",
+   "phash": "afebc08091373f34",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABois_la_Pallice.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 666,
+   "group": 47,
+   "fold": 0
+  },
+  {
+   "path": "wood_04.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "aec82c54cca0f922122c8268e70c547ad7ab579d5468b31817306d39a907266d",
+   "phash": "859d7842de34a5cd",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABuilding_Shop_Towel_Holder_%2815448246440%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 540,
+   "group": 48,
+   "fold": 1
+  },
+  {
+   "path": "wood_05.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "13957b99d62e9712f82378f529b7387bd98bb10c2ee39a91e45e810ff8cf7395",
+   "phash": "92ed649acd66b219",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABuilding_Shop_Towel_Holder_%2815631149421%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 540,
+   "group": 49,
+   "fold": 0
+  },
+  {
+   "path": "wood_06.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "7f4af4a00a64845f245909878138dc7a7db03d61d46ba035bc78938a3f597e02",
+   "phash": "c2bdf9cb0e2601e5",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACALIFORNIA-NEAR_SANTA_CRUZ_-_NARA_-_543259.jpg",
+   "source_type": "commons",
+   "license": "Public domain",
+   "width": 960,
+   "height": 655,
+   "group": 50,
+   "fold": 1
+  },
+  {
+   "path": "wood_07.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "6ba3661a0303ed7c7acb7808f257a6a2ffeb72098cfc673f789d42ea50ee944f",
+   "phash": "d4d5bcaa13830b67",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACLS_Wood.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 51,
+   "fold": 3
+  },
+  {
+   "path": "wood_08.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "21e45d647a3eafc1c7994b0deb27a146326ea2ef61aae82098853d77bd51373a",
+   "phash": "c0bc7e99964cc647",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AConstruction_de_carrelets_sur_ponton_%C3%A0_l%27Anse_de_Godechaud_%2816%29.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 641,
+   "group": 52,
+   "fold": 2
+  },
+  {
+   "path": "wood_09.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "59c2f50d0f5d2968ee425143c4580c0da83673bc1df38d6937f5948ced8403bd",
+   "phash": "82feedeea1908aa1",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AConstruction_de_carrelets_sur_ponton_%C3%A0_l%27Anse_de_Godechaud_%2817%29.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 641,
+   "group": 53,
+   "fold": 1
+  },
+  {
+   "path": "wood_10.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "93c6b537411fd6757500356b9d991295f895db04b23ff5d60220013fb6578272",
+   "phash": "f88e876970e69e44",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AConstruction_de_carrelets_sur_ponton_%C3%A0_l%27Anse_de_Godechaud_%289%29.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 641,
+   "group": 54,
+   "fold": 4
+  },
+  {
+   "path": "wood_11.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "8ec5a1c0d5b419bd0062b8db29ed24e437aa389c848f20c5392ecda06e2a0970",
+   "phash": "bd82d06fb51acc26",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AConstruction_de_carreletssur_ponton_%C3%A0_l%27Anse_de_Godechaud_%288%29.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 641,
+   "group": 55,
+   "fold": 3
+  },
+  {
+   "path": "wood_12.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "2d78458c5e59530f5da3351b81da53a7ec9d4cc17673483efcb809d1be298dda",
+   "phash": "8481777c9ae4cd87",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACut_tree_trunk_in_Tamil_Nadu.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 1275,
+   "group": 56,
+   "fold": 3
+  },
+  {
+   "path": "wood_13.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "fe57383599978bb3398445cec79e48850f7ddaff32f2c52edaf02ab93fcd2611",
+   "phash": "f5b5d1d0152d2933",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACut-_wood-_logs.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 721,
+   "group": 57,
+   "fold": 1
+  },
+  {
+   "path": "wood_14.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "1174bdd253c6048fde5b84080c5dd96e3c92691d9dfe30aecd9b84419e522dae",
+   "phash": "8ebd7c74b990894a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AElectric_Cars_at_NAIAS_2013_%288485660656%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 800,
+   "height": 534,
+   "group": 58,
+   "fold": 4
+  },
+  {
+   "path": "wood_15.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "56d282ae989c92fa18b38a39f02a4c514631a1e30a9a60b124695c3779542eb0",
+   "phash": "839dbcc3e283b09e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A500px_photo_%28191435939%29.jpeg",
+   "source_type": "commons",
+   "license": "CC BY 3.0",
+   "width": 960,
+   "height": 640,
+   "group": 59,
+   "fold": 0
+  },
+  {
+   "path": "plywood_01.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "c7a00875e2e06433ffb3b62a16655cf9031f4b15f2e1b7973c049c8611b9ede5",
+   "phash": "eb16cde0b8cc86c3",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A3splatte-accoya.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 398,
+   "group": 60,
+   "fold": 2
+  },
+  {
+   "path": "plywood_02.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "b87f107907476b680c640108b689421e5a3d47db9acecb0a0f43346b6948222c",
+   "phash": "f1f02e8c0ede50e5",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A47194198881_-_Flickr_-_joostmarkerink.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 720,
+   "group": 61,
+   "fold": 0
+  },
+  {
+   "path": "plywood_03.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "bd365bdfb424c4286bf5e98409470112fe232cfc507bf464446cc53634b92ed6",
+   "phash": "b28de07a9f05a378",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABirch_plywood.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 905,
+   "height": 629,
+   "group": 62,
+   "fold": 4
+  },
+  {
+   "path": "plywood_04.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "ebfede0e50addd52b804538b821435440fbd16c0121c42e4ceffe450d4c901aa",
+   "phash": "d8983cc34739f874",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABirke_Multiplex.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 720,
+   "group": 63,
+   "fold": 3
+  },
+  {
+   "path": "plywood_05.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "c7b0c4d7cab8fbff147218cb4b901ec0d47026a51c76c3e0597d399e1ce81192",
+   "phash": "c23c6827b31b599e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADefense.gov_News_Photo_101112-N-7743H-024_-_Capt._John_DeBerard_commanding_officer_of_Naval_Mobile_Construction_Battalion_18_and_Chief_Petty_Officer_Joseph_Zaleski_confer_about_safety_as.jpg",
+   "source_type": "commons",
+   "license": "Public domain",
+   "width": 960,
+   "height": 1280,
+   "group": 64,
+   "fold": 4
+  },
+  {
+   "path": "plywood_06.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "fdddf7dcae356c432a30c7b2aabb4c2b1908503e9bb7dbc1eb4a3de727955ff4",
+   "phash": "b7ad7d885292cc68",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADentelle_d%27impacts.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 728,
+   "height": 729,
+   "group": 65,
+   "fold": 1
+  },
+  {
+   "path": "plastic_01.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "3db95f33b9555df6942dce7d1dc8d95565108072e574a7213d130b5cf2e138bf",
+   "phash": "bf3feba0913ac009",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2021_%E2%80%94_Erste_Julireise_Mateus2019_%E2%80%94_Batch_%28229%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 720,
+   "group": 66,
+   "fold": 2
+  },
+  {
+   "path": "plastic_02.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "f0f9b847ce3430ceb4a7af768d57848748e8bd4969829852273d42bb91e8ac7a",
+   "phash": "f656c5b1b4a51a58",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABottle.agr.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 1106,
+   "group": 67,
+   "fold": 4
+  },
+  {
+   "path": "plastic_03.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "737eb7578af9dc009ad2ed37aceae04a57e4e84d9fcfad973d4e67e765229827",
+   "phash": "908e10ee6f751e1d",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACLOVER1178.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 68,
+   "fold": 4
+  },
+  {
+   "path": "plastic_04.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "6cc4393c30bf14ceb899a009f61c9260c6ab24cc0fa733c918c14276ce801996",
+   "phash": "82ee6f423a0bc373",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AA_glove_made_of_%22plarn%22%2C_%22plastic_yarn%22%2C_yarn_made_from_plastic_bags.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 1280,
+   "group": 69,
+   "fold": 0
+  },
+  {
+   "path": "iron_steel_05.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "9f6eb6bbd47109d8adaab78ca1957e34926afce86219350272e1a2f9a39b0cd2",
+   "phash": "b2db755255aaaa50",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AA_bunch_of_rebar_up_close.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 591,
+   "group": 70,
+   "fold": 4
+  },
+  {
+   "path": "iron_steel_06.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "0c2f675a36539caf60a8d1391cc996de414fe1c3bf054fafa17a35dc1342d35f",
+   "phash": "fff5a1a280009baf",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABaustelle-H%C3%B6lzla-Rebar-4141399.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 902,
+   "group": 71,
+   "fold": 0
+  },
+  {
+   "path": "iron_steel_07.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "396bd269c9bb7ffb00bf1e60a81f442070ec1c53b544ef10ad80373e43eb2ba8",
+   "phash": "a2cf7f7b0f00e118",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABaustelle-H%C3%B6lzla-Rebar-6228085.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 72,
+   "fold": 2
+  },
+  {
+   "path": "iron_steel_08.jpg",
+   "fine": "iron_steel",
+   "label": "plain_structural_steel",
+   "sha": "797e9e66b2bfa28f7f3298c04852723e69c3d2b248362bfe7af7e5a8c1561f5d",
+   "phash": "c49226e79c4e39c7",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABuger_Br%C3%BCcke_Neubau_Armierungseisen_HRS-20240310-RM-151311.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 548,
+   "group": 73,
+   "fold": 3
+  },
+  {
+   "path": "iron_steel_09.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "c3a04b69b3168f943940e680bb71bb8fb449a76989e4e82c8d235a8333e70f4d",
+   "phash": "ec46c73b90793ac2",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMoscow%2C_Scania_truck%2C_rebar_for_columns%2C_June_2026_01.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 592,
+   "group": 74,
+   "fold": 3
+  },
+  {
+   "path": "iron_steel_10.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "32431383180b6df6e9e355ad36e791fd047d2f311cb999f5e1e7d63158e661c7",
+   "phash": "fe3c950fd050c09f",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARebar_01.JPG",
+   "source_type": "commons",
+   "license": "CC BY 3.0",
+   "width": 960,
+   "height": 720,
+   "group": 75,
+   "fold": 1
+  },
+  {
+   "path": "iron_steel_11.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "d75bb14352f2ba9dbc811471045fcfe1aae0f2fdeaf00ea2b1ec4ae4f0af7fcd",
+   "phash": "824cb76a88dc7567",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARebar_Tying_in_Rawanduz.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 76,
+   "fold": 4
+  },
+  {
+   "path": "iron_steel_12.jpg",
+   "fine": "iron_steel",
+   "label": "rebar_steel",
+   "sha": "14a6952f409c8d56879ecb93ec17ef71152088eccb45995f6967b3df36b5e5ae",
+   "phash": "c1d6dc41053777d2",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARebar_and_shingles.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 761,
+   "height": 942,
+   "group": 77,
+   "fold": 2
+  },
+  {
+   "path": "iron_steel_13.jpg",
+   "fine": "iron_steel",
+   "label": "plain_structural_steel",
+   "sha": "019faf8c96e4551dcbe06a65d7ec032abb94c66522f8ff1cb1b42418789d051c",
+   "phash": "fed082c9dd6c8c2c",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ASteel_beams_stacked_beside_a_building_in_a_construction_yard.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 640,
+   "group": 78,
+   "fold": 1
+  },
+  {
+   "path": "rusted_iron_12.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "b41932e3726de679dd86150079ddbf376ee02d07bfd68c0c6b5cefcefb580abb",
+   "phash": "bfafa5afa2815500",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARebar_on_a_pallet.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 517,
+   "group": 79,
+   "fold": 4
+  },
+  {
+   "path": "rusted_iron_13.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "c6660dc4484f296494631d6865f3aaa94582fb721b8666c9ab7eeebea14c58ba",
+   "phash": "91cb35ffc5ff0000",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARusty_rebar_nets.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 688,
+   "group": 80,
+   "fold": 0
+  },
+  {
+   "path": "rusted_iron_14.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "f7fb7598f49ab1a06d5cb3d83eabcb557ecac089687a72aeac36e933c6b4fc7b",
+   "phash": "f380d5c9582c877e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARusty_bands_of_scrap_iron.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 81,
+   "fold": 3
+  },
+  {
+   "path": "aluminum_08.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "3e8d91760196ecfd958b68db7e68c74c4c2603cde47dd61ebb087ae011f619e9",
+   "phash": "e794a85b97391865",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ANovacel_aluminium_profiles_protection.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 648,
+   "group": 82,
+   "fold": 3
+  },
+  {
+   "path": "aluminum_09.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "049cd1b8285c55f9f4cb96a382b8c42e0a6a954b09ccf93131401fe8a3830878",
+   "phash": "ff0960bf80f01ace",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAluminum_five_bars_plate_%285669206194%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 640,
+   "group": 83,
+   "fold": 1
+  },
+  {
+   "path": "aluminum_10.jpg",
+   "fine": "aluminum",
+   "label": "aluminum",
+   "sha": "f2c25b809e4f00ee9e0735925fb93bada474cf22e0f01cf14e7d18bcd7c319dc",
+   "phash": "c43d3a8a74aa4b9d",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACrinkled_Aluminum_Foil_%2845451376615%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 2.0",
+   "width": 960,
+   "height": 640,
+   "group": 84,
+   "fold": 0
+  },
+  {
+   "path": "copper_16.jpg",
+   "fine": "copper",
+   "label": "copper",
+   "sha": "962e31a16161c34de5f03c52a486f542d0c16698eacd5ef935678b5d7672f05a",
+   "phash": "dbd2963605ed6d01",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALa_empresa.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 85,
+   "fold": 2
+  },
+  {
+   "path": "brass_09.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "e49c4170d9337045abd081cf59b791ce76f51daec653c42ab29ff1a92482f864",
+   "phash": "b333cd30cc8e6ccc",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AWeights_%28AM_1968.113-1%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 86,
+   "fold": 4
+  },
+  {
+   "path": "brass_10.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "21287f4e0a13a0cae23609688cfb0636767745c1d98af290fbfa7c8d9fbefe05",
+   "phash": "fe668190253c3ee3",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AWeights_%28AM_1968.113-2%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 87,
+   "fold": 0
+  },
+  {
+   "path": "brass_12.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "27acd6d478087dc7dc81edf27f583ef48bba87393c3831af0aac0a4acde4554b",
+   "phash": "f87e879147873834",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AWeights_%28AM_1968.113-4%29.jpg",
+   "source_type": "commons",
+   "license": "CC BY 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 88,
+   "fold": 2
+  },
+  {
+   "path": "brass_14.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "35483bdac56ff989b3ae1434a38569e2a7527e4288fbd0a3284d92e792e3826c",
+   "phash": "ff80807f7b80947a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAkan_MHNT.ETH.2010.25.176.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 618,
+   "group": 89,
+   "fold": 3
+  },
+  {
+   "path": "brass_15.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "636250961f9bcc98872357657c19b47eba0917687ffe03a419085bc85b3d5d42",
+   "phash": "ef90906f6f80ca95",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAkan_MHNT.ETH.2010.25.179.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 562,
+   "group": 90,
+   "fold": 1
+  },
+  {
+   "path": "brass_16.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "3c6bd8fc1d041cd8036846abb2703b02b1d33bf5fac284be614d5610edb1743b",
+   "phash": "ffc0803f7ec0803f",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAkan_MHNT.ETH.2010.25.180.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 518,
+   "group": 91,
+   "fold": 4
+  },
+  {
+   "path": "brass_17.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "9bc37a6a58d580501d539bd2254e0693dc7c76d8459721a168ef407d765988e0",
+   "phash": "af97c0682b35349e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAkan_MHNT.ETH.2010.25.187.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 502,
+   "group": 92,
+   "fold": 0
+  },
+  {
+   "path": "plastic_05.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "01ed14b1e695bd913b9af1c14dbd2b302b7d0a7bcf8b35aa8be67be6e0ed178d",
+   "phash": "d98d29e0f529e4b2",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABales_of_PET_bottles_closeup.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 93,
+   "fold": 2
+  },
+  {
+   "path": "plastic_06.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "8b471d287754421c976a86981836c9c057fe7db541ce1afd4915b0f7739188f5",
+   "phash": "d1c188d0c9c2ceff",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABales_of_PET_bottles_stacked.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 94,
+   "fold": 3
+  },
+  {
+   "path": "plastic_07.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "fbf3d77826771fc73e8059d0380d84da660ba4928a06382e13d9be869c46c790",
+   "phash": "8590d8a3e7ec2b6a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABales_of_Plastic.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 95,
+   "fold": 1
+  },
+  {
+   "path": "plastic_08.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "2a3800454b8258edd28fdfe48c30a5f7539c49a44ccb7df05d33022146439fc0",
+   "phash": "8978621ed35ac39d",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AIndustrial_baler.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 96,
+   "fold": 4
+  },
+  {
+   "path": "plastic_09.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "1b9d3b90a30a49d548106799ca415eaea557414770b99d0fa098c70ae5fc6701",
+   "phash": "86f95e836cae1790",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMaking_a_difference%2C_One_plastic_bottle_at_a_time_140417-A-LU698-067.jpg",
+   "source_type": "commons",
+   "license": "Public domain",
+   "width": 960,
+   "height": 598,
+   "group": 97,
+   "fold": 1
+  },
+  {
+   "path": "plastic_10.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "33f6a87908654800ea1875fab7a685d27621e7e37f8dcc6858bc2557f260197f",
+   "phash": "e5ccca1a10e17d6e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ATorbay_waste_transfer_and_recycling_centre_-_geograph.org.uk_-_67285.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 2.0",
+   "width": 640,
+   "height": 383,
+   "group": 98,
+   "fold": 2
+  },
+  {
+   "path": "plastic_11.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "ab294e4e9e30b8a2264e4d808c02519b075889b913eaaaf67078f4f689518523",
+   "phash": "8ad5aaec73705117",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AUSMC-110307-M-AU542-006.jpg",
+   "source_type": "commons",
+   "license": "Public domain",
+   "width": 960,
+   "height": 1360,
+   "group": 99,
+   "fold": 3
+  },
+  {
+   "path": "plastic_12.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "8f80cbe2542f2ba59861406ad5a35add62d7e3fa9cb21f17e28a9120306b38f5",
+   "phash": "e46c93974dc9303e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AClean_Shredded_Plastic_Foils.jpg",
+   "source_type": "commons",
+   "license": "CC BY 3.0",
+   "width": 960,
+   "height": 641,
+   "group": 100,
+   "fold": 4
+  },
+  {
+   "path": "plastic_13.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "ac83b7a6c69a88e2fdc596a6c28d69ae82838b4d91507b757bebb4456d224253",
+   "phash": "ed36d2c16c9e3168",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AClean_Shredded_Rigid_Plastic.jpg",
+   "source_type": "commons",
+   "license": "CC BY 3.0",
+   "width": 960,
+   "height": 641,
+   "group": 101,
+   "fold": 0
+  },
+  {
+   "path": "plastic_14.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "bc56e4bfa261b8db54b97b48830c92701c8c9fc76909326ec65be2d01880dfc3",
+   "phash": "aaa7acd8f0d39443",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADirty_Plastic_Foils.jpg",
+   "source_type": "commons",
+   "license": "CC BY 3.0",
+   "width": 960,
+   "height": 1280,
+   "group": 102,
+   "fold": 1
+  },
+  {
+   "path": "plastic_15.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "373d9878c6e7f054446d1b897b0f2d15c4e5d18a460baf8cbe5b4036c6ac3b71",
+   "phash": "e12faa484952d3db",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APlastic_recycling_process.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 1280,
+   "group": 103,
+   "fold": 3
+  },
+  {
+   "path": "plastic_16.jpg",
+   "fine": "plastic",
+   "label": "plastics_pvc",
+   "sha": "bd7cdf6921753f9639b260a6b822fce81096785effba49d0e7f605718cb39c69",
+   "phash": "e9a5b150799f9682",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AShredded_Plastic_Mix.jpg",
+   "source_type": "commons",
+   "license": "CC BY 3.0",
+   "width": 960,
+   "height": 1280,
+   "group": 104,
+   "fold": 0
+  },
+  {
+   "path": "brick_08.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "d9e99544c541ea9b70cbda82e367a9860491a56789ddd415051352c5137e2644",
+   "phash": "c46e44ce6913fe49",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABayford_Green_red_brick_wall_Bayford_Hertfordshire_England_02.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 613,
+   "group": 105,
+   "fold": 2
+  },
+  {
+   "path": "brick_09.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "a7bed141cef333846838b63eeb185ff243d00ed1da2024e9f8f2a8ff10d1c75d",
+   "phash": "917031f051ede6ce",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABayford_Green_red_brick_wall_Bayford_Hertfordshire_England_03.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 601,
+   "group": 106,
+   "fold": 0
+  },
+  {
+   "path": "brick_10.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "9afe24d2d2a128bba9121bb9569fd3e7b99237ad96f10d9b737a3ea773ee872f",
+   "phash": "c66129a8bda8fdc2",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABrick_wall_Hatfield_Forest_Lake_visitor_hub.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 107,
+   "fold": 2
+  },
+  {
+   "path": "brick_11.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "c0b2566d6c0ccde5a548317d28cd2f4ad7bf20b5e54e0d04c938740438415aa3",
+   "phash": "908d7a81bfdc145e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABrick_wall_Philip_Lane_Tottenham_London_England_01.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 540,
+   "group": 108,
+   "fold": 4
+  },
+  {
+   "path": "brick_12.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "422da4a2dbf4f7eab4f94efd2b0b1282c563ce20d9d104824e2e25161674ddec",
+   "phash": "95a451b95a4cd65e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AFlemish_bond_weathered_brick_wall_Harlow_Museum_%26_Walled_Gardens%2C_Essex_01.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 540,
+   "group": 109,
+   "fold": 4
+  },
+  {
+   "path": "brick_14.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "7fc1b025e3a705ce69ed3f36d598b7982f88e7b46683592db385a716861038b7",
+   "phash": "9be05d99c7c0c335",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARed_brick_wall_with_white_stripes.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 1280,
+   "group": 110,
+   "fold": 1
+  },
+  {
+   "path": "wood_16.jpg",
+   "fine": "wood",
+   "label": "wood_mdf_plywood",
+   "sha": "4e4968d0a090b1a4c537fbb93df92d62c781fd5f76a4903deb31add1ec10cd72",
+   "phash": "dad6c0d495b1b52c",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ARyde_Pier_planks_at_Ryde_Esplanade.JPG",
+   "source_type": "commons",
+   "license": "CC BY 3.0",
+   "width": 960,
+   "height": 720,
+   "group": 111,
+   "fold": 2
+  },
+  {
+   "path": "mdf_01.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "2fbaeeef046187414d1916c13e626c4bfa3fdeff5656786f3b00ac60b2c16126",
+   "phash": "c0c03d2d3f3d183f",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAcacia_Fibre_Boards_%C2%A9_Clara_Schnack.png",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 923,
+   "group": 112,
+   "fold": 4
+  },
+  {
+   "path": "mdf_02.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "54005824e5d1f89039900e8f0de5ea4fa4a0612298e36c8f4c4ec95ca32e4434",
+   "phash": "fb61b01e47b1d04e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AFibreboard_07872.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 720,
+   "group": 113,
+   "fold": 3
+  },
+  {
+   "path": "mdf_03.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "eef01acf069a261da125b5e84309e0160d3049b9bbcbecee868bb74b2913069e",
+   "phash": "ae0bc2f0996278de",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AFibreboard_07880.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 720,
+   "group": 114,
+   "fold": 0
+  },
+  {
+   "path": "mdf_04.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "9e0fffd14d0bb749f762db2de0f304a4e1a9bda104e40e1cf4dd6dd4cf18d146",
+   "phash": "95cf6a3ee0b09193",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AFormline_DHF_2009.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 532,
+   "group": 115,
+   "fold": 0
+  },
+  {
+   "path": "mdf_05.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "ecc00decbc006b80472b108cd18df80554fbc3965147f9a98a7228f25fc15928",
+   "phash": "85fe2f807f18c43a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHolzwerkstoffplatte_%28beschichtet%29.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 2.5",
+   "width": 960,
+   "height": 484,
+   "group": 116,
+   "fold": 3
+  },
+  {
+   "path": "mdf_08.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "4e5f8532131fe816f809994cd2e6a9700e52b20cab184c29f7bcd1e898354d43",
+   "phash": "9e9434ca6a9d9734",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMDF_Sample.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 720,
+   "group": 117,
+   "fold": 1
+  },
+  {
+   "path": "mdf_09.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "e28d442c6bfbfd541db3a387c702731769c3241ce9d9786c8a7895327c291cbc",
+   "phash": "a377ba7ad509c580",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMdf-plaat-zijaanzicht.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 865,
+   "height": 334,
+   "group": 118,
+   "fold": 2
+  },
+  {
+   "path": "mdf_10.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "a060b7a345862cd62769013274c0d36b895138323b74e8a1752ccbbef603f406",
+   "phash": "968d6d3ae0619787",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMdf_platte.jpg",
+   "source_type": "commons",
+   "license": "Public domain",
+   "width": 960,
+   "height": 720,
+   "group": 119,
+   "fold": 4
+  },
+  {
+   "path": "mdf_12.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "37a39f66c806465a114aa8fc491005e97111a0b4f7610ea8b9484e23da1bf82c",
+   "phash": "d5a037b57ad90a91",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AParticle_board_close_up-big-plane_face_PNr%C2%B00099.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0 at",
+   "width": 960,
+   "height": 922,
+   "group": 120,
+   "fold": 0
+  },
+  {
+   "path": "mdf_13.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "384aacbd7335c6f4f432d3863e5f00aeb7f7fd326f28c50aa55609922cff8658",
+   "phash": "aa857a95943ec18f",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AParticle_board_close_up-cut_face_PNr%C2%B00095.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0 at",
+   "width": 960,
+   "height": 422,
+   "group": 121,
+   "fold": 1
+  },
+  {
+   "path": "mdf_14.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "c6408a8eaaaa9bd380a4bc3bb651978a5d23205fd341072094b7c3e4e8e515e6",
+   "phash": "aa01ff77956ac10a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AParticle_board_close_up-horizontal-f22_PNr%C2%B00101.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0 at",
+   "width": 960,
+   "height": 794,
+   "group": 122,
+   "fold": 2
+  },
+  {
+   "path": "plywood_07.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "6e4672ee0153275354e3412b8acf3b5edd4df8563e746c05534ad88f805f69be",
+   "phash": "a56f68c919d06e96",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADodge_Grand_Caravan_%28RT%29_with_4x8_foot_plywood_inside.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 720,
+   "group": 123,
+   "fold": 1
+  },
+  {
+   "path": "plywood_08.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "b16d0b27198139b07898baafe60a792e32711abc25d2869d79fbd831b607596f",
+   "phash": "e41b926d9e664996",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APlywood.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 718,
+   "group": 124,
+   "fold": 1
+  },
+  {
+   "path": "plywood_09.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "b15999823cbd292952c19e6850060006f1ef639e02a98288556669005bd821b2",
+   "phash": "d3496cb6598bc364",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APlywood_and_other_home_renovation_detritus_left_on_the_curb_for_passersby_to_take.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 1280,
+   "group": 125,
+   "fold": 3
+  },
+  {
+   "path": "plywood_10.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "d85be8674d4953304c7e566e953146f4ea5458c34c7101cede640b7a5c804742",
+   "phash": "c262ff2f049b93a1",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APlywood_panels_for_new_construction.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 126,
+   "fold": 2
+  },
+  {
+   "path": "plywood_11.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "984888290c6c75aeb04f09868eba9776bca068823c547fb79d665d09606905c6",
+   "phash": "91893f7f962e940a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APlywood_panorama.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 277,
+   "group": 127,
+   "fold": 0
+  },
+  {
+   "path": "plywood_12.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "a5cbdd6025602726dcc40a2416d55a80e0ad31f7fc95403a17581c6364616b4f",
+   "phash": "847a6ef445577a42",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3APlywood_texture.JPG",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 715,
+   "group": 128,
+   "fold": 3
+  },
+  {
+   "path": "plywood_13.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "bb280f6606e7d50f4b931d507a2f5fe8d3177394fbc4fea8e6d94f6ccc142f6f",
+   "phash": "80ab2e646475db9b",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ASandakan_Sabah_Plywood-Factory-21.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 640,
+   "group": 129,
+   "fold": 2
+  },
+  {
+   "path": "plywood_15.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "c29b80e16a5d91502d1f588244025b0998ebcdd0db8b59736703c15251225b78",
+   "phash": "e0f46fe4cc81162f",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AWeatherworn_plywood_table_1.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 777,
+   "group": 130,
+   "fold": 4
+  },
+  {
+   "path": "plywood_16.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "747e29a8ab0752cb5611301d923a5bddd13abfdcb9885c061f9f11343e601666",
+   "phash": "8e8991fdcb8216e5",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AWeatherworn_plywood_table_3.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 599,
+   "group": 131,
+   "fold": 1
+  },
+  {
+   "path": "brass_36.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "041553ddf24fc9206c08342b6b9e1da64b6b9b8b50bcbcf3e6d75f3fe6998ce6",
+   "phash": "b04759b8e61447f9",
+   "source_page": "https://khourdah.com/listings.php",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1538,
+   "height": 688,
+   "group": 132,
+   "fold": 3
+  },
+  {
+   "path": "brass_37.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "5c14d762ffdb5797cd51b8b1a6a62da26e254184d01c5a7dbe41c5647cca7714",
+   "phash": "b14cfeb30d2df0c0",
+   "source_page": "https://khourdah.com/view_listing.php?id=16",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1351,
+   "height": 768,
+   "group": 133,
+   "fold": 0
+  },
+  {
+   "path": "brass_38.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "29500a832f28a18a0a54b6eed467a31bd1bb37afe614a1192f5afccac210abbe",
+   "phash": "c4511b2e3c2c6f6b",
+   "source_page": "https://khourdah.com/view_listing.php?id=16",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1538,
+   "height": 688,
+   "group": 133,
+   "fold": 0
+  },
+  {
+   "path": "brass_58.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "13008f250d95a4b22cdf75115b2d030dddd79da1bfaca32c6b42ddb2df79dcd2",
+   "phash": "a324f423ce9c9bca",
+   "source_page": "https://huaye-egy.com/ar/product-category/%d8%ae%d9%84%d8%a7%d8%b7%d8%a7%d8%aa-%d9%87%d9%88%d8%a7%d9%8a%d9%8a/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 2560,
+   "height": 1707,
+   "group": 135,
+   "fold": 4
+  },
+  {
+   "path": "brass_59.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "0c7d8a84cd812c0f64e11a68942e87360da958b9f8db9750c5b08cb2713a2b04",
+   "phash": "f324b5738c85cacc",
+   "source_page": "https://huaye-egy.com/ar/product-category/%d8%ae%d9%84%d8%a7%d8%b7%d8%a7%d8%aa-%d9%87%d9%88%d8%a7%d9%8a%d9%8a/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 2560,
+   "height": 1707,
+   "group": 135,
+   "fold": 4
+  },
+  {
+   "path": "brass_60.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "6b522eb8482c9ab2a3be0e9bb2f5c874e58237ed93c38aa23ecf5e1d6e02ecc2",
+   "phash": "eb21a4665b988ecb",
+   "source_page": "https://huaye-egy.com/ar/product-category/%d8%ae%d9%84%d8%a7%d8%b7%d8%a7%d8%aa-%d9%87%d9%88%d8%a7%d9%8a%d9%8a/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1536,
+   "height": 1024,
+   "group": 135,
+   "fold": 4
+  },
+  {
+   "path": "brass_66.jpg",
+   "fine": "brass",
+   "label": "brass",
+   "sha": "92a5cf38534bfc48618b3bd371576805e1a072821eb68260d98bfda076563d15",
+   "phash": "f326b12446499b9f",
+   "source_page": "https://huaye-egy.com/ar/product-category/%d8%ae%d9%84%d8%a7%d8%b7%d8%a7%d8%aa-%d9%87%d9%88%d8%a7%d9%8a%d9%8a/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1536,
+   "height": 1024,
+   "group": 135,
+   "fold": 4
+  },
+  {
+   "path": "rusted_iron_15.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "ba86071fd4f3c92175443ca99dab867c2e4b755aa18b840e377c16f40d21868e",
+   "phash": "d33bd033ad807acc",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2013.06_-_%27Street_still-life_of_piles_of_reinforcement_bars%27%2C_in_concrete_and_iron_struts_at_the_metro_construction_Vijzelgracht_in_Amsterdam%3B_urban_photography_in_the_Netherlands%2C_Fons_Heijnsbroek_%2810351027425%29.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 720,
+   "group": 139,
+   "fold": 1
+  },
+  {
+   "path": "rusted_iron_16.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "e0933f421f4c315f5163f2cc482e33e13c5f2d6257945b64ee0b1b1898ad9367",
+   "phash": "ed0cc1898dcc9dcb",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A2025_-_free_image_of_a_building_worker_at_a_construction_site_-_drilling_rusty_piles_in_the_peat_soil_for_the_foundation._Construction_photography_Amsterdam_city_by_Fons_Heijnsbroek%3B_free_download_urban_photo%2C_The_Netherlands.tif",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 721,
+   "group": 140,
+   "fold": 2
+  },
+  {
+   "path": "rusted_iron_18.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "51d1d394d2fd8def616559becd730839c92195eb9f8f6ffe497e064a931d7651",
+   "phash": "9511031fb19f1fb2",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAssortment_of_rusty_pipes_1.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 592,
+   "group": 142,
+   "fold": 0
+  },
+  {
+   "path": "rusted_iron_19.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "ee1351c992a9d57ecf7a298fa520a210ce97a6099962812c9ff2468a738e0ce6",
+   "phash": "dd55ebc88c1b34b0",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAssortment_of_rusty_pipes_2.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 640,
+   "group": 142,
+   "fold": 0
+  },
+  {
+   "path": "rusted_iron_21.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "dcde104c0dc700ea654e10dad36a687adade940a993d7047c81ce891f3a682d4",
+   "phash": "ea6ad5d582ca1ae2",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AAssortment_of_rusty_pipes_4.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 640,
+   "group": 143,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_22.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "db7725d3795bcb239c789477c6b5f6e7925d4fe6f3e9e1cc64d8a831822e0d0e",
+   "phash": "bfdec8c161636252",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ACanadian_Steel_Improvement%2C_Ltd.%2C_Etobicoke%2C_Ontario%2C_Canada.jpg",
+   "source_type": "commons",
+   "license": "CC BY 4.0",
+   "width": 960,
+   "height": 530,
+   "group": 144,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_23.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "aaacafdd4d8bd3a2f4d8fdd71eff74612a59370e47b8bc8442291685dd24af13",
+   "phash": "8eb13d60261df16e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADemir.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 145,
+   "fold": 4
+  },
+  {
+   "path": "rusted_iron_25.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "297489197cbdb48dbcbeea09e4fbd10628345b7f7da55ea067e0e68c9a766eb1",
+   "phash": "806517967f9b6878",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADry_Pipe_Supply_Main.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 1005,
+   "group": 146,
+   "fold": 2
+  },
+  {
+   "path": "rusted_iron_29.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "3a6cf68b6699526610b394a2e636c0ee20abb9a6a44afc58f22de9a8dafb7622",
+   "phash": "bb14d43bc0cb1d3a",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADuisburg%2C_Landschaftspark_Duisburg-Nord_--_2020_--_7824-6.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 147,
+   "fold": 2
+  },
+  {
+   "path": "rusted_iron_31.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "d687671ef1b321d8c18a3047be5724657117873ac41d5a4fa2a2bd522bc662d2",
+   "phash": "a07a27a31a9de19d",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ADuisburg%2C_Landschaftspark_Duisburg-Nord%2C_Hochofen_5_--_2016_--_1149.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 686,
+   "group": 148,
+   "fold": 0
+  },
+  {
+   "path": "rusted_iron_32.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "398a8668dc0e2b2f6aa3ef949fc86fe51bd26a9f403c5f9e3e32e8fa13e6f9f6",
+   "phash": "c4d84decf8b1b2b0",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AGER_%E2%80%94_BY_%E2%80%93_Landkreis_Oberallg%C3%A4u_%E2%80%93_Immenstadt_%E2%80%93_N%C3%A4he_Mittagstra%C3%9Fe_%28uraltes_Fallrohr_f%C3%BCr_Quellwasser%29_2020.JPG",
+   "source_type": "commons",
+   "license": "CC BY 3.0 de",
+   "width": 960,
+   "height": 1280,
+   "group": 149,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_33.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "256ece2800e50df983df53ffda50c4f8205373412bd11b80c470391ea65e9cef",
+   "phash": "ceb9713a0d0d361b",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHaltern_am_See%2C_Rohrleitung_am_Silbersee_III_--_2020_--_7720.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 150,
+   "fold": 0
+  },
+  {
+   "path": "rusted_iron_34.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "65037e8c811855a12b3d21bef36391074ac0e5af8a18d09fe57bc97f2e95784a",
+   "phash": "f174c4f8bc4e7092",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHaltern_am_See%2C_Silbersee_III%2C_Rohr_--_2020_--_7066.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 151,
+   "fold": 1
+  },
+  {
+   "path": "rusted_iron_35.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "ea438e2b90f72554bb04ea287e5b400ef6cf1f2b275ca3fe68fe5161bbcf2901",
+   "phash": "ccadbad0652a1cb9",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHaltern_am_See%2C_Silbersee_III%2C_Rohre_--_2021_--_4533.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 152,
+   "fold": 4
+  },
+  {
+   "path": "rusted_iron_36.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "286a1f979a52aa06768b3b1e03aa849b25400c9dd369c76f05c8ff40cf02ba43",
+   "phash": "ccd556696b0d6525",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHaltern_am_See%2C_Silbersee_III%2C_Rohre_--_2025_--_8549.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 153,
+   "fold": 1
+  },
+  {
+   "path": "rusted_iron_37.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "f62cc4c9832c0627e33a08742b961eee497962ba0d1b8565bd4380c249f0d4f7",
+   "phash": "c567ad89d2d821d6",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHaltern_am_See%2C_Silbersee_III%2C_Rohre_--_2025_--_8555.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 154,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_38.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "3ee5cbd38daca73cf6aaf652a439eac0e8f97b12c2aa4a72615f1395f5b1d3b2",
+   "phash": "9ecea2bccdc2184e",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AKomsomol_pond%2C_Belebey.jpg",
+   "source_type": "commons",
+   "license": "CC BY 3.0",
+   "width": 960,
+   "height": 720,
+   "group": 155,
+   "fold": 2
+  },
+  {
+   "path": "rusted_iron_39.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "ae921a68d5b74762bb3f1d337adc3ece5dabb5f17d6ef64b2cc64ff9a293b6e1",
+   "phash": "8685eb2a9878b277",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALarge_steel_tubes%2C_Etobicoke%2C_Ontario.jpg",
+   "source_type": "commons",
+   "license": "CC BY 4.0",
+   "width": 960,
+   "height": 643,
+   "group": 156,
+   "fold": 1
+  },
+  {
+   "path": "rusted_iron_40.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "975256cf84c7362df4c39a8ac9cf1e7ac89a2ba38d3acb4a5b5eaf81c00aa5c5",
+   "phash": "8919849b93acfd56",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALimestones_by_the_pier_on_Furilden_3.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 157,
+   "fold": 4
+  },
+  {
+   "path": "rusted_iron_41.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "f86bc475cf12108b893bd576d49746a97acafaa7c057bee50859f0b59e2b7d42",
+   "phash": "f0413dc33cd22fac",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMauves-sur-Loire_Ch%C3%A2teau_de_la_Droiti%C3%A8re_Basement_pipes.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 2.0",
+   "width": 960,
+   "height": 720,
+   "group": 158,
+   "fold": 4
+  },
+  {
+   "path": "rusted_iron_42.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "709a2235c55ab622e26800efb229bee299bc52591808f385c4cff2a6dc0d27e7",
+   "phash": "ffb09342e65888d5",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMinas_de_Riotinto%2C_Pozo_Rotilio_5.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 637,
+   "group": 159,
+   "fold": 0
+  },
+  {
+   "path": "rusted_iron_43.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "aae27a4e21b96b8bf2edec5763dc8d22397dcc8c7b1709c3aab4e9efca8e8be0",
+   "phash": "b8c08feec839e097",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ANorderney%2C_Strandaufsp%C3%BClung_--_2025_--_091626.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 160,
+   "fold": 2
+  },
+  {
+   "path": "rusted_iron_44.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "fe7a0af25519428e3c3b67c633e8a07c85d94c8121985fff2a765bab36b60d54",
+   "phash": "c2ad956a27174a6d",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ANorderney%2C_Strandaufsp%C3%BClung_--_2025_--_092820.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 600,
+   "group": 161,
+   "fold": 2
+  },
+  {
+   "path": "rusted_iron_45.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "0bc4458a4e23a3341cbb31f8ab6666ffc7f5a1e34ba45b359876cb04de619043",
+   "phash": "93ee95c40a338db6",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ANorderney%2C_Strandaufsp%C3%BClung_--_2025_--_093009.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 162,
+   "fold": 1
+  },
+  {
+   "path": "rusted_iron_46.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "22a6d450338202cf7671b08dee9c579ccd01cf4c6c74edd5f4578b4b1286d6f0",
+   "phash": "a398d7f71c2318b1",
+   "source_page": "https://khourdah.com/listings.php",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1080,
+   "height": 810,
+   "group": 132,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_47.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "ced3f8f9229d7b6c057f5227c324127e4a6cadc17870625709384b2a0d6f5938",
+   "phash": "aadad3d141213f2e",
+   "source_page": "https://khourdah.com/listings.php",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 2048,
+   "height": 1536,
+   "group": 132,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_48.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "3eac0ea1681cb0fd7373c65e68a0d7b75e6f5959a0326d4441086f1ec62a78a1",
+   "phash": "e698fb9ac080e667",
+   "source_page": "https://khourdah.com/listings.php",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 2048,
+   "height": 1152,
+   "group": 132,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_49.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "a371d032c5bfd3e9d1cfb9d7679c46119c26287ce8bb5556de4603261e095335",
+   "phash": "f2b409d927fc80a7",
+   "source_page": "https://khourdah.com/listings.php",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1600,
+   "height": 654,
+   "group": 132,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_50.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "280e4d7acad1f120d1af74466065b0373d3d3a7e3aa57d411a94bdf345fc895e",
+   "phash": "c202bc6eb466e5e9",
+   "source_page": "https://khourdah.com/listings.php",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1600,
+   "height": 654,
+   "group": 132,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_51.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "a9c37b19516135cb27bf3993d0d93ffb4238535fa224d7267fb25956fd843ac0",
+   "phash": "fb36e22784569cc8",
+   "source_page": "https://khourdah.com/listings.php",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 928,
+   "height": 1524,
+   "group": 132,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_52.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "274bfb5d80af265882ff1c9e10c15a98566ae5784fb4fe52f66b722b27fbb805",
+   "phash": "abc2a14bde2c35c9",
+   "source_page": "https://khourdah.com/listings.php",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 928,
+   "height": 1896,
+   "group": 132,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_53.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "3828acb6c72a4f2e81554505f7ad73428b94791289d2d143edd379baac0c46ac",
+   "phash": "9ada32239a5eb991",
+   "source_page": "https://khourdah.com/view_listing.php?id=12",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 738,
+   "height": 1360,
+   "group": 170,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_54.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "dda02c26eae18318b14940f1d82cc5002933627cbefa4c0e267c17413c1081f9",
+   "phash": "a5a4a4ac79a7c45b",
+   "source_page": "https://khourdah.com/view_listing.php?id=12",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 738,
+   "height": 1516,
+   "group": 170,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_55.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "dec921ec281355f0088b394384089031d4696a23d6d3e21d0fb65f168971dcc9",
+   "phash": "fcf5a1e3870a02ea",
+   "source_page": "https://khourdah.com/view_listing.php?id=12",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 738,
+   "height": 1276,
+   "group": 170,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_56.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "96ad3ea84da00b13856fef2b70813a3b640bd0c457eabc97acc141393cdc4c58",
+   "phash": "96a56a7acdc9c941",
+   "source_page": "https://khourdah.com/view_listing.php?id=13",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1600,
+   "height": 651,
+   "group": 173,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_57.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "351ac5ab765a3ea5c307fe4c2401b2bf2c985119331bc573e495c290299c1216",
+   "phash": "fa8a88617dd0e54e",
+   "source_page": "https://khourdah.com/view_listing.php?id=13",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 738,
+   "height": 1199,
+   "group": 173,
+   "fold": 3
+  },
+  {
+   "path": "rusted_iron_58.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "8f6c1e7ef8e5660e936eda6d04d74fbc12d5947096e651a832b4d9ace3c3a2e1",
+   "phash": "e7b498eb4a623c0d",
+   "source_page": "https://khourdah.com/view_listing.php?id=24",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1080,
+   "height": 810,
+   "group": 175,
+   "fold": 0
+  },
+  {
+   "path": "rusted_iron_59.jpg",
+   "fine": "rusted_iron",
+   "label": "rusty_iron_scrap",
+   "sha": "6ce4d250c5c5026d81fdb5b3e10e3316c7875730cd4cac105b9536dfe25fd1a3",
+   "phash": "ace8ce81869d955b",
+   "source_page": "https://khourdah.com/view_listing.php?id=24",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1080,
+   "height": 810,
+   "group": 175,
+   "fold": 0
+  },
+  {
+   "path": "brick_16.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "15c7cccedc6934817f7eabd3f92041eadebefedc19711a12234b525714a17eaf",
+   "phash": "d71f9037ee1c804d",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ANuevo_Gurna_1999_21.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 624,
+   "group": 177,
+   "fold": 4
+  },
+  {
+   "path": "brick_17.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "c9782e7d00747ad6159c7e1d31c7cbcd05f68d94f20a247f790ecc79afb6e61c",
+   "phash": "cfe373f129ab0a80",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ANuevo_Gurna_1999_22.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 704,
+   "height": 1085,
+   "group": 178,
+   "fold": 3
+  },
+  {
+   "path": "brick_21.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "ff3fa9346d5039628ea5e9754feb599812d148deab0600884ced2557c674cf99",
+   "phash": "9f8de1721c467265",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABrick_burr_at_Lower_Halstow_-_geograph.org.uk_-_115430.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 2.0",
+   "width": 640,
+   "height": 480,
+   "group": 179,
+   "fold": 0
+  },
+  {
+   "path": "brick_37.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "255c5db7e78f50c4e2b3bb0095a68f72f676e704ceeb7f87b6ce918a043ed94d",
+   "phash": "afd4924acd31d887",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABrick_Kiln_Workers_06.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 180,
+   "fold": 1
+  },
+  {
+   "path": "brick_45.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "f5326831f3cc4118de683dce533eab42868ba3709facca97e326fd90e66a54fa",
+   "phash": "d0aeb549d6a821de",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABrick_Field_Workers_1033_47.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 181,
+   "fold": 4
+  },
+  {
+   "path": "brick_46.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "a4420e52fa6ebe488b297430ad625799be9077ded08b48be1cd0a17da59c03e0",
+   "phash": "e6b31deb94648a31",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ABrick_Field_Workers_1047_48.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 640,
+   "group": 182,
+   "fold": 3
+  },
+  {
+   "path": "brick_54.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "ac03b3a8299d5f3aa8613daa0821b4991f6ab0f868e2445addaf335014bbc95f",
+   "phash": "d1b294b96cd256d1",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AHorno_ladrillero_artesanal%2C_interior.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 1280,
+   "group": 183,
+   "fold": 1
+  },
+  {
+   "path": "brick_57.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "391a9d8f993984f8eace4f781e071d60d237a43fc4408c5d83cd1606cd69d900",
+   "phash": "bf44bf601d230e72",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALadrillos_de_barro_sec%C3%A1ndose.jpg",
+   "source_type": "commons",
+   "license": "CC BY-SA 4.0",
+   "width": 960,
+   "height": 720,
+   "group": 184,
+   "fold": 2
+  },
+  {
+   "path": "brick_60.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "5c0dac1148d06c643787b94242bbabb825e82e5afd774500d9c1a6ccfb600a64",
+   "phash": "87d0b80f447e85af",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3A0203Poblacion_Baliuag%2C_Bulacan_51.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 720,
+   "group": 185,
+   "fold": 3
+  },
+  {
+   "path": "brick_62.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "2ca9ad4b97752aad40bed8136da4e8cda2b780a7c6e3865385b21978d36a4e5c",
+   "phash": "bee3be96808fa8a0",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AClay_block_bricks_in_Angolan_village.jpg",
+   "source_type": "commons",
+   "license": "CC0",
+   "width": 960,
+   "height": 720,
+   "group": 186,
+   "fold": 0
+  },
+  {
+   "path": "brick_64.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "1f54cd6c167856c5dfec8d8896f9c82f3c9681d65d8c4d96edc8fc3ca26ad0a8",
+   "phash": "90b2ea3be59a548d",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3ALotsofbricks.JPG",
+   "source_type": "commons",
+   "license": "Public domain",
+   "width": 960,
+   "height": 720,
+   "group": 187,
+   "fold": 1
+  },
+  {
+   "path": "brick_65.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "3ffc3f21c98adfe5a6c389b321704b1b4ab3959f657710c1660bf946421a7a8a",
+   "phash": "d54f3c674315ad18",
+   "source_page": "https://commons.wikimedia.org/wiki/File%3AMadrid_-_Ladrillos.JPG",
+   "source_type": "commons",
+   "license": "CC BY-SA 3.0",
+   "width": 960,
+   "height": 640,
+   "group": 188,
+   "fold": 2
+  },
+  {
+   "path": "brick_69.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "ea8934a03e831b22683b452c6e4f363668427552f59f50abb3d55f947e12bf6a",
+   "phash": "bb91c47bc478c057",
+   "source_page": "https://mawanmasr.com/product-category/building-materials/red-brick/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 720,
+   "height": 773,
+   "group": 189,
+   "fold": 0
+  },
+  {
+   "path": "brick_71.jpg",
+   "fine": "brick",
+   "label": "bricks",
+   "sha": "a16cdc6bdd8e5055a5d0ded1a72d7462552d5a9c093fc5b97faf5b607b86b1af",
+   "phash": "ee84955b5ae4219e",
+   "source_page": "https://mawanmasr.com/product/%d8%b7%d9%86-%d8%a7%d8%b3%d9%85%d9%86%d8%aa-%d8%a7%d9%84%d8%b3%d9%87%d9%85/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 430,
+   "height": 430,
+   "group": 190,
+   "fold": 4
+  },
+  {
+   "path": "plywood_17.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "329ee13e2bf0c9e4607c355ffc6509f234e6a0afb19ec8ba3ce49a19eab68ede",
+   "phash": "ce6c6332799338c9",
+   "source_page": "https://www.egyptplywood.com/ar/depart.php?cat=16&cat_name=PlyWood",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 900,
+   "group": 191,
+   "fold": 2
+  },
+  {
+   "path": "plywood_19.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "43d7f52425c34ae51532c076718dedff66f5a55efd631c138a353d5588bcfa60",
+   "phash": "d2873d7c2878292f",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=82",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 1324,
+   "group": 192,
+   "fold": 2
+  },
+  {
+   "path": "plywood_20.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "c3576fdbf2bdc4bddc7541b01cebebfa0db4d464cd324767db93249355a9b9b4",
+   "phash": "b0d3f4f8db870185",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=82",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 675,
+   "group": 192,
+   "fold": 2
+  },
+  {
+   "path": "plywood_21.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "3bc94d0f85144a06edf0768ea135dabe941020ae70537d577b9ea7f90fdd1ca7",
+   "phash": "d296b4fd2d332530",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=82",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 1226,
+   "group": 192,
+   "fold": 2
+  },
+  {
+   "path": "plywood_22.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "c5ef1fc50a84e88bb959283787422a00c112224eaeda15ec49b95c60cc3ec8de",
+   "phash": "e518d6daf0e0c0be",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=82",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 675,
+   "group": 192,
+   "fold": 2
+  },
+  {
+   "path": "plywood_23.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "8cd78ce4c7bde63b08c0c50af5a097bf48a1708fa12b1ffdf37b89cf6214250a",
+   "phash": "9a7861d66cc73c49",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=83",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 900,
+   "group": 196,
+   "fold": 3
+  },
+  {
+   "path": "plywood_24.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "d3b764e6b065b225176d828caf063f06e9973a3640839a512dda8a9a5d3a58e2",
+   "phash": "ec969bc0e1e4f074",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=83",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 1066,
+   "group": 196,
+   "fold": 3
+  },
+  {
+   "path": "plywood_25.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "eb69146efa725371f1119d739beb7f8b26c98242827eba83dbac65a70835b2d4",
+   "phash": "e2fb6fd1481076a4",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=83",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 1200,
+   "group": 196,
+   "fold": 3
+  },
+  {
+   "path": "plywood_26.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "8d54616c155275bac71e2431ca9f377cdd00e1b71cd709a5d30f3e6f9100ae28",
+   "phash": "d5a954ab7f55aa00",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=83",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 1200,
+   "group": 196,
+   "fold": 3
+  },
+  {
+   "path": "plywood_27.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "9690532285bb83015fe2e10b2b3ead7e156a54bf5c0cf484a3f578292a6e95e0",
+   "phash": "d67c697838d23c83",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=84",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 900,
+   "group": 200,
+   "fold": 4
+  },
+  {
+   "path": "plywood_28.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "26140c7872f7e0e194da9f26961496ad9bdd3484a70aaa1c2f0ba8990a8fe621",
+   "phash": "9e716078786a2b57",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=84",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 675,
+   "group": 200,
+   "fold": 4
+  },
+  {
+   "path": "plywood_29.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "0c78f73f41eb96385174e76af6a8e283d97ee14bc71e3f06e43040c79ece90f5",
+   "phash": "d54568e87e682d5a",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=84",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 1081,
+   "group": 200,
+   "fold": 4
+  },
+  {
+   "path": "plywood_31.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "8f9bc012c8c46cf1d1b65060568c147bb9bc0561bb08cb1bea2a960dfd4438ef",
+   "phash": "bf99c0663b95e058",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=87",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 900,
+   "group": 203,
+   "fold": 2
+  },
+  {
+   "path": "plywood_32.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "0604595f758bc58ad69c4f852c54d51431d33b8facc7eebb56c5d1f807f558b8",
+   "phash": "b13cc7938ac398ce",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=87",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 900,
+   "group": 203,
+   "fold": 2
+  },
+  {
+   "path": "plywood_33.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "ff2c487e354c17a5c99638f94045ade6c5ae26704dfb39e3bbf040e8387a7bd3",
+   "phash": "b863c39d83968c9b",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=87",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 900,
+   "group": 203,
+   "fold": 2
+  },
+  {
+   "path": "plywood_34.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "444405cda698e8e26a465758a57087e0b6c403631b0eb9df0f9cd8eb3f09ef4e",
+   "phash": "e896653ec2a03e57",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=90",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 675,
+   "group": 206,
+   "fold": 0
+  },
+  {
+   "path": "plywood_35.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "050da35e7dd2844bb258843fef251429f81b44b360a23187ee2af50ae090b9b4",
+   "phash": "c0807fbc7f3a2a2a",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=90",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 554,
+   "group": 206,
+   "fold": 0
+  },
+  {
+   "path": "plywood_36.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "5422fd2cd040326e970b9353567b37bf01f866a36c051f57105c947ddd008c8c",
+   "phash": "fedcfe747e048080",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=90",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 674,
+   "group": 206,
+   "fold": 0
+  },
+  {
+   "path": "plywood_37.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "17c6dfcac459b6598caf5fb542bd19cf3d548c193c8553a76c7f46e55882abf2",
+   "phash": "ffc0d42f0238c59d",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=90",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 675,
+   "group": 206,
+   "fold": 0
+  },
+  {
+   "path": "plywood_38.png",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "84b4eed5984b558a5b9fb5955331032c48176f60933d58be8d0bb6730b09dd84",
+   "phash": "af68db32ce30e518",
+   "source_page": "https://www.egyptplywood.com/ar/products_article.php?id=93",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 900,
+   "height": 890,
+   "group": 210,
+   "fold": 1
+  },
+  {
+   "path": "plywood_41.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "ed8527a162c2c9d844111727288a9273898d630d62147ddcbc71ca2353840e24",
+   "phash": "e95921fb98de9980",
+   "source_page": "https://futureforimport.com/plywood/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1000,
+   "height": 563,
+   "group": 211,
+   "fold": 3
+  },
+  {
+   "path": "plywood_42.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "1a5f55bf664759b3b8013b395c0cc33a7f04557807b4607886d855625dd59eba",
+   "phash": "aa94e51a457d82fa",
+   "source_page": "https://futureforimport.com/plywood/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1000,
+   "height": 667,
+   "group": 211,
+   "fold": 3
+  },
+  {
+   "path": "plywood_43.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "18557efdd6ff2f2e2d3b552a54753d4965cb4d9e6de70fe152fbd0e58a0c346c",
+   "phash": "ea3a95e9e9f21205",
+   "source_page": "https://futureforimport.com/plywood/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1000,
+   "height": 667,
+   "group": 211,
+   "fold": 3
+  },
+  {
+   "path": "plywood_44.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "90f8815b76f353d818065495234ccfb11e546ec83a8f8658c63c519dcc39658f",
+   "phash": "d45552ea6aa9e1a5",
+   "source_page": "https://futureforimport.com/plywood/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1000,
+   "height": 667,
+   "group": 211,
+   "fold": 3
+  },
+  {
+   "path": "plywood_45.jpg",
+   "fine": "plywood",
+   "label": "wood_mdf_plywood",
+   "sha": "cf7061d1cff63a4b4c7e9d120fffecb1e54a28666f7092df39f49f123bfc8943",
+   "phash": "c5aa4169296d2ded",
+   "source_page": "https://futureforimport.com/plywood/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 1000,
+   "height": 667,
+   "group": 211,
+   "fold": 3
+  },
+  {
+   "path": "mdf_15.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "595403fd9a19a55d3e16125f5ac699496964b7d9f309984e88b1bd99d57b2672",
+   "phash": "dc54546435b595d5",
+   "source_page": "https://woodshop.com.eg/ar/panels/mdf/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 600,
+   "height": 563,
+   "group": 216,
+   "fold": 4
+  },
+  {
+   "path": "mdf_16.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "728e919471d1d2efc7201d65e1618ae89b5d21c3d0541834bc4d189da3857bc3",
+   "phash": "98381cc4791f671f",
+   "source_page": "https://woodshop.com.eg/ar/panels/mdf/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 600,
+   "height": 600,
+   "group": 216,
+   "fold": 4
+  },
+  {
+   "path": "mdf_17.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "105dd64bd01e6385284eeca44805f805ac41c358b35a5a266f7b293f106ce0ae",
+   "phash": "d59a255a259b613e",
+   "source_page": "https://woodshop.com.eg/ar/panels/mdf/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 600,
+   "height": 600,
+   "group": 216,
+   "fold": 4
+  },
+  {
+   "path": "mdf_18.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "9b6b5c3429e24afd672fa26bec3ecf753d61836d547cccda7fda462c2d90d484",
+   "phash": "aae5d532940bd2b6",
+   "source_page": "https://woodshop.com.eg/ar/panels/mdf/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 600,
+   "height": 600,
+   "group": 216,
+   "fold": 4
+  },
+  {
+   "path": "mdf_19.jpg",
+   "fine": "mdf",
+   "label": "wood_mdf_plywood",
+   "sha": "77e3733c3a26bf43709fd820ed6e3979069ce0d38de63fc600a8ffbfdfd54f51",
+   "phash": "ec9516934b2db585",
+   "source_page": "https://woodshop.com.eg/ar/panels/mdf/",
+   "source_type": "egypt_supplier_site",
+   "license": "unknown - supplier site, private testing",
+   "width": 600,
+   "height": 600,
+   "group": 216,
+   "fold": 4
+  }
+ ],
+ "dropped": [
+  {
+   "path": "brass_01.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brick_01.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_02.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_04.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_06.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_07.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "cement_01.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_02.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_03.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_04.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_05.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_06.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_07.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_01.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_02.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_03.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_04.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_05.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_06.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_07.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_08.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_09.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_10.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_11.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "brass_08.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "cement_08.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_09.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_10.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_11.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_12.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_13.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "cement_14.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "brass_18.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_19.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_20.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_21.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_22.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_23.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_24.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_25.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_26.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_27.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_28.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_29.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_30.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_31.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_32.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_33.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_34.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_35.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_39.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_40.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_41.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_42.png",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_43.png",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_44.png",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_45.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_46.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_47.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_48.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_49.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_50.png",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_51.png",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_52.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_53.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_54.png",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_55.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_56.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_57.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_61.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_62.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_65.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_69.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "brass_71.jpg",
+   "reason": "review:not_scrap_brass:faucet_valve_fixture_or_bazaar_scene"
+  },
+  {
+   "path": "rusted_iron_17.jpg",
+   "reason": "review:not_rusty_scrap:tap_valve_painted_pipe_wood_grain_or_stainless_tank"
+  },
+  {
+   "path": "rusted_iron_24.jpg",
+   "reason": "review:not_rusty_scrap:tap_valve_painted_pipe_wood_grain_or_stainless_tank"
+  },
+  {
+   "path": "rusted_iron_26.jpg",
+   "reason": "review:not_rusty_scrap:tap_valve_painted_pipe_wood_grain_or_stainless_tank"
+  },
+  {
+   "path": "rusted_iron_27.jpg",
+   "reason": "review:not_rusty_scrap:tap_valve_painted_pipe_wood_grain_or_stainless_tank"
+  },
+  {
+   "path": "rusted_iron_28.jpg",
+   "reason": "review:not_rusty_scrap:tap_valve_painted_pipe_wood_grain_or_stainless_tank"
+  },
+  {
+   "path": "rusted_iron_30.jpg",
+   "reason": "review:not_rusty_scrap:tap_valve_painted_pipe_wood_grain_or_stainless_tank"
+  },
+  {
+   "path": "rusted_iron_61.jpg",
+   "reason": "review:not_rusty_scrap:tap_valve_painted_pipe_wood_grain_or_stainless_tank"
+  },
+  {
+   "path": "rusted_iron_62.jpg",
+   "reason": "review:not_rusty_scrap:tap_valve_painted_pipe_wood_grain_or_stainless_tank"
+  },
+  {
+   "path": "rusted_iron_63.jpg",
+   "reason": "review:not_rusty_scrap:tap_valve_painted_pipe_wood_grain_or_stainless_tank"
+  },
+  {
+   "path": "brick_15.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_18.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_19.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_20.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_22.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_23.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_24.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_25.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_26.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_27.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_28.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_29.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_30.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_31.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_32.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_33.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_34.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_35.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_36.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_38.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_39.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_40.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_41.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_42.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_43.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_44.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_47.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_48.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_49.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_50.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_51.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_52.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_53.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_55.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_56.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_58.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_59.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_61.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_63.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_66.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_67.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "brick_68.jpg",
+   "reason": "review:not_a_brick_product_photo:kiln_landscape_worker_or_concrete_block"
+  },
+  {
+   "path": "sand_gravel_12.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_13.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_14.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_15.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_16.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_17.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_18.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_19.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_20.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_21.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_22.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_23.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_24.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_25.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_26.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_27.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_28.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_29.webp",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_30.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_31.webp",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_32.webp",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_33.webp",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_34.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_35.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_36.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_37.png",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_38.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_39.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_40.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "sand_gravel_41.jpg",
+   "reason": "out_of_scope_class"
+  },
+  {
+   "path": "mdf_06.jpg",
+   "reason": "near_duplicate_phash:mdf_04.jpg"
+  },
+  {
+   "path": "mdf_07.jpg",
+   "reason": "near_duplicate_phash:mdf_04.jpg"
+  },
+  {
+   "path": "mdf_11.jpg",
+   "reason": "near_duplicate_phash:mdf_04.jpg"
+  },
+  {
+   "path": "brass_63.jpg",
+   "reason": "near_duplicate_phash:brass_60.jpg"
+  },
+  {
+   "path": "brass_68.jpg",
+   "reason": "near_duplicate_phash:brass_67.jpg"
+  },
+  {
+   "path": "brass_72.jpg",
+   "reason": "near_duplicate_phash:brass_70.jpg"
+  },
+  {
+   "path": "brass_73.jpg",
+   "reason": "near_duplicate_phash:brass_60.jpg"
+  },
+  {
+   "path": "brick_70.jpg",
+   "reason": "near_duplicate_phash:brick_69.jpg"
+  },
+  {
+   "path": "plywood_18.jpg",
+   "reason": "near_duplicate_phash:plywood_17.jpg"
+  },
+  {
+   "path": "plywood_39.png",
+   "reason": "near_duplicate_phash:plywood_32.jpg"
+  },
+  {
+   "path": "plywood_46.jpg",
+   "reason": "near_duplicate_phash:plywood_41.jpg"
+  },
+  {
+   "path": "plywood_14.jpg",
+   "reason": "near_duplicate_embedding:plywood_03.jpg"
+  },
+  {
+   "path": "brass_13.jpg",
+   "reason": "near_duplicate_embedding:brass_09.jpg"
+  },
+  {
+   "path": "brass_11.jpg",
+   "reason": "near_duplicate_embedding:brass_10.jpg"
+  },
+  {
+   "path": "brick_13.jpg",
+   "reason": "near_duplicate_embedding:brick_12.jpg"
+  },
+  {
+   "path": "brass_64.jpg",
+   "reason": "near_duplicate_embedding:brass_58.jpg"
+  },
+  {
+   "path": "brass_67.jpg",
+   "reason": "near_duplicate_embedding:brass_58.jpg"
+  },
+  {
+   "path": "brass_70.jpg",
+   "reason": "near_duplicate_embedding:brass_58.jpg"
+  },
+  {
+   "path": "brass_74.jpg",
+   "reason": "near_duplicate_embedding:brass_59.jpg"
+  },
+  {
+   "path": "rusted_iron_20.jpg",
+   "reason": "near_duplicate_embedding:rusted_iron_19.jpg"
+  },
+  {
+   "path": "rusted_iron_60.jpg",
+   "reason": "near_duplicate_embedding:rusted_iron_59.jpg"
+  },
+  {
+   "path": "plywood_30.jpg",
+   "reason": "near_duplicate_embedding:plywood_28.jpg"
+  },
+  {
+   "path": "plywood_40.png",
+   "reason": "near_duplicate_embedding:plywood_33.jpg"
+  },
+  {
+   "path": "plywood_47.jpg",
+   "reason": "near_duplicate_embedding:plywood_42.jpg"
+  },
+  {
+   "path": "plywood_48.jpg",
+   "reason": "near_duplicate_embedding:plywood_43.jpg"
+  },
+  {
+   "path": "plywood_49.jpg",
+   "reason": "near_duplicate_embedding:plywood_44.jpg"
+  },
+  {
+   "path": "plywood_50.jpg",
+   "reason": "near_duplicate_embedding:plywood_45.jpg"
+  }
+ ]
+}

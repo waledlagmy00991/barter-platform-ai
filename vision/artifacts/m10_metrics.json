@@ -1,0 +1,208 @@
+{
+ "model": "frozen DINOv2-small (CLS + mean patch, L2) + LogisticRegression(C=10, balanced)",
+ "n_train": 181,
+ "n_test": 40,
+ "locked_fold_0": {
+  "n": 40,
+  "accuracy": 0.85,
+  "macro_f1": 0.8067,
+  "per_class": {
+   "aluminum": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 3
+   },
+   "brass": {
+    "precision": 0.8333,
+    "recall": 1.0,
+    "f1-score": 0.9091,
+    "support": 5
+   },
+   "bricks": {
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1-score": 0.8889,
+    "support": 4
+   },
+   "copper": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 2
+   },
+   "plain_structural_steel": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 0
+   },
+   "plastics_pvc": {
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1-score": 0.8571,
+    "support": 3
+   },
+   "rebar_steel": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 1
+   },
+   "rusty_iron_scrap": {
+    "precision": 0.8889,
+    "recall": 0.8,
+    "f1-score": 0.8421,
+    "support": 10
+   },
+   "wood_mdf_plywood": {
+    "precision": 1.0,
+    "recall": 0.9167,
+    "f1-score": 0.9565,
+    "support": 12
+   }
+  },
+  "gate": {
+   "threshold": 0.6,
+   "coverage": 0.625,
+   "n_answered": 25,
+   "accuracy_answered": 1.0,
+   "per_class_answered": {
+    "aluminum": 0,
+    "brass": 4,
+    "bricks": 3,
+    "copper": 2,
+    "plain_structural_steel": 0,
+    "plastics_pvc": 2,
+    "rebar_steel": 1,
+    "rusty_iron_scrap": 5,
+    "wood_mdf_plywood": 8
+   }
+  }
+ },
+ "oof_all_folds": {
+  "n": 221,
+  "accuracy": 0.8552,
+  "macro_f1": 0.7179,
+  "per_class": {
+   "aluminum": {
+    "precision": 0.4444,
+    "recall": 0.4,
+    "f1-score": 0.4211,
+    "support": 10
+   },
+   "brass": {
+    "precision": 0.875,
+    "recall": 0.7,
+    "f1-score": 0.7778,
+    "support": 20
+   },
+   "bricks": {
+    "precision": 0.9565,
+    "recall": 1.0,
+    "f1-score": 0.9778,
+    "support": 22
+   },
+   "copper": {
+    "precision": 1.0,
+    "recall": 0.8125,
+    "f1-score": 0.8966,
+    "support": 16
+   },
+   "plain_structural_steel": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 3
+   },
+   "plastics_pvc": {
+    "precision": 0.8421,
+    "recall": 1.0,
+    "f1-score": 0.9143,
+    "support": 16
+   },
+   "rebar_steel": {
+    "precision": 0.6154,
+    "recall": 0.8,
+    "f1-score": 0.6957,
+    "support": 10
+   },
+   "rusty_iron_scrap": {
+    "precision": 0.8462,
+    "recall": 0.8462,
+    "f1-score": 0.8462,
+    "support": 52
+   },
+   "wood_mdf_plywood": {
+    "precision": 0.9189,
+    "recall": 0.9444,
+    "f1-score": 0.9315,
+    "support": 72
+   }
+  },
+  "gate": {
+   "threshold": 0.6,
+   "coverage": 0.6471,
+   "n_answered": 143,
+   "accuracy_answered": 0.979,
+   "per_class_answered": {
+    "aluminum": 3,
+    "brass": 12,
+    "bricks": 15,
+    "copper": 12,
+    "plain_structural_steel": 0,
+    "plastics_pvc": 12,
+    "rebar_steel": 4,
+    "rusty_iron_scrap": 31,
+    "wood_mdf_plywood": 54
+   }
+  }
+ },
+ "oof_by_source": {
+  "commons": {
+   "n": 168,
+   "accuracy": 0.8452,
+   "macro_f1": 0.7319,
+   "gate": {
+    "threshold": 0.6,
+    "coverage": 0.631,
+    "n_answered": 106,
+    "accuracy_answered": 0.9717,
+    "per_class_answered": {
+     "aluminum": 3,
+     "brass": 9,
+     "bricks": 15,
+     "copper": 12,
+     "plain_structural_steel": 0,
+     "plastics_pvc": 12,
+     "rebar_steel": 4,
+     "rusty_iron_scrap": 23,
+     "wood_mdf_plywood": 28
+    }
+   }
+  },
+  "egypt_supplier_site": {
+   "n": 53,
+   "accuracy": 0.8868,
+   "macro_f1": 0.8727,
+   "gate": {
+    "threshold": 0.6,
+    "coverage": 0.6981,
+    "n_answered": 37,
+    "accuracy_answered": 1.0,
+    "per_class_answered": {
+     "aluminum": 0,
+     "brass": 3,
+     "bricks": 0,
+     "copper": 0,
+     "plain_structural_steel": 0,
+     "plastics_pvc": 0,
+     "rebar_steel": 0,
+     "rusty_iron_scrap": 8,
+     "wood_mdf_plywood": 26
+    }
+   }
+  }
+ },
+ "images_not_distributed": true
+}
