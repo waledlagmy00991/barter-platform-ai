@@ -1,0 +1,17 @@
+name: apply6
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -oq *small6.zip
+          rm -f *small6.zip
+          git config user.name "waledlagmy00991"
+          git config user.email "waledlagmy00991@users.noreply.github.com"
+          git add -A
+          git commit -m "Add m10 vision manifest, head and metrics"
+          git push
