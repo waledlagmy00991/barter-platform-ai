@@ -100,7 +100,12 @@ def head():
 
 
 def hint_for(path):
-    """Run the owner-approved hint (integration.vision_hint). No labels or gate of our own."""
-    os.environ.setdefault('VISION_HINT', '1')
+    """Run the owner-approved hint (integration.vision_hint). Off unless VISION_ENABLED=1 is set explicitly."""
+    if os.environ.get('VISION_ENABLED') == '1':
+        os.environ['VISION_HINT'] = '1'
+    else:
+        os.environ.pop('VISION_HINT', None)
     from integration.vision_hint import hint
+    if os.environ.get('VISION_HINT') != '1':
+        return hint(path)
     return hint(path, head=head(), embed_fn=embed)

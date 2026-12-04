@@ -66,9 +66,20 @@ def test_error_never_raises(monkeypatch):
     assert r["status"] == "error" and r["material"] is None
 
 
-def test_pipeline_and_bot_do_not_import_it():
+def test_pipeline_does_not_import_it_and_bot_reaches_it_only_through_vision_gate():
     from pathlib import Path
     root = Path(vh.ROOT)
-    for f in list((root / "integration").glob("*.py")) + list((root / "telegram_demo").glob("*.py")):
-        if f.name != "vision_hint.py":
-            assert "vision_hint" not in f.read_text(encoding="utf-8")
+    users = [f.relative_to(root).as_posix() for d in ("integration", "telegram_demo")
+             for f in (root / d).glob("*.py") if "vision_hint" in f.read_text(encoding="utf-8") and f.name != "vision_hint.py"]
+    assert users == ["telegram_demo/vision_gate.py"]
+
+
+def test_bot_flag_is_off_unless_explicit(monkeypatch):
+    from telegram_demo import vision_gate
+    monkeypatch.delenv("VISION_ENABLED", raising=False)
+    monkeypatch.setenv("VISION_HINT", "1")
+    assert vision_gate.hint_for("p.jpg")["status"] == "disabled"
+    import os
+    assert "VISION_HINT" not in os.environ
+    src = (vh.ROOT / "telegram_demo" / "server.py").read_text(encoding="utf-8")
+    assert "VISION_ENABLED','1'" not in src and "setdefault('VISION_HINT'" not in (vh.ROOT / "telegram_demo" / "vision_gate.py").read_text(encoding="utf-8")

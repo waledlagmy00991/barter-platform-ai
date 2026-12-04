@@ -27,11 +27,11 @@ OWNER=os.getenv('TELEGRAM_OWNER_ID','')
 @app.get('/')
 @app.get('/health')
 def health():
-    return {'status':'test_simulation','production_ready':False,'vision_enabled':False,
+    return {'status':'test_simulation','production_ready':False,
             'private_tester_only':True,'configured':bool(TOKEN and SECRET and OWNER and os.getenv('GROQ_API_KEY')),
             'chatbot':'user_spacy_NER_Groq_draft_pricing_reference','generative_llm':bool(os.getenv('GROQ_API_KEY')),
             'voice_enabled':bool(os.getenv('GROQ_API_KEY')),'price_is_live_market':False,'ui_version':'vision-hint-v5',
-            'vision_enabled':os.getenv('VISION_ENABLED','1')=='1','vision_model':'dinov2-small-int8 + m11 head','vision_gate':0.6}
+            'vision_enabled':os.getenv('VISION_ENABLED','0')=='1','vision_model':'dinov2-small-int8 + m11 head','vision_gate':0.6}
 
 @app.middleware('http')
 async def body_limit(request,call_next):
@@ -134,7 +134,7 @@ def webhook(payload:dict,request:Request):
                 response=conversation.callback(state_key,callback.get('data',''))
             elif photos:
                 best=max(photos,key=lambda p:(p.get('width',0)*p.get('height',0),p.get('file_size',0)))
-                if os.getenv('VISION_ENABLED','1')!='1':
+                if os.getenv('VISION_ENABLED','0')!='1':
                     response=conversation.photo(state_key,None)
                 else:
                     try:
