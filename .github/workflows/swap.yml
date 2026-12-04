@@ -1,0 +1,22 @@
+name: swap
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/new && unzip -q bundle.zip -d /tmp/new
+          git rm -r -q pricing chatbot bundle.zip
+          find vision -mindepth 1 -maxdepth 1 ! -name integrity_guard.py ! -name evaluation -exec git rm -r -q {} +
+          rm -rf pricing chatbot
+          cp -r /tmp/new/pricing /tmp/new/chatbot .
+          cp -r /tmp/new/vision/. vision/
+          find . -name __pycache__ -not -path './.git/*' -prune -exec rm -rf {} + || true
+          git add -A
+          git config user.name swap
+          git config user.email swap@users.noreply.github.com
+          git commit -m "Replace pricing, vision and chatbot with the source-grouped builds"
+          git push
