@@ -15,6 +15,8 @@ pytest>=8.0
 torch>=2.2
 transformers>=4.40
 Pillow>=10.0
+imagehash>=4.3
+cleanlab>=2.6
 
 # Evaluation figures only (vision/src/ev.py, vision/src/evc.py).
 matplotlib>=3.8
