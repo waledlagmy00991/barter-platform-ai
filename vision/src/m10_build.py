@@ -59,7 +59,7 @@ def main():
                 dropped.append({"path": name, "reason": "review:" + review[sha]}); continue
             items.append({"path": name, "fine": row["class"], "label": label_of(row), "sha": sha,
                           "phash": str(imagehash.phash(im)), "source_page": row["source_page"].strip(),
-                          "source_type": source_type(row), "license": row["license"].strip(),
+                          "source_type": source_type(row), "batch": os.path.splitext(os.path.basename(lab))[0], "license": row["license"].strip(),
                           "width": im.size[0], "height": im.size[1], "_full": full})
     kept, emb, sim = b.dedupe(items, dropped, b.dino_embedder())
     groups = b.groups_for(kept, sim)

@@ -1,0 +1,287 @@
+{
+ "model": "frozen DINOv2-small (CLS + mean patch, L2) + LogisticRegression(C=10, balanced)",
+ "n_train": 217,
+ "n_test": 50,
+ "locked_fold_0": {
+  "n": 50,
+  "accuracy": 0.84,
+  "macro_f1": 0.8165,
+  "per_class": {
+   "aluminum": {
+    "precision": 0.6667,
+    "recall": 0.6,
+    "f1-score": 0.6316,
+    "support": 10
+   },
+   "brass": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 2
+   },
+   "bricks": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 7
+   },
+   "copper": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 3
+   },
+   "plain_structural_steel": {
+    "precision": 0.5,
+    "recall": 0.3333,
+    "f1-score": 0.4,
+    "support": 3
+   },
+   "plastics_pvc": {
+    "precision": 0.6667,
+    "recall": 1.0,
+    "f1-score": 0.8,
+    "support": 4
+   },
+   "rebar_steel": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1-score": 0.6667,
+    "support": 2
+   },
+   "rusty_iron_scrap": {
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1-score": 0.9333,
+    "support": 7
+   },
+   "wood_mdf_plywood": {
+    "precision": 0.9167,
+    "recall": 0.9167,
+    "f1-score": 0.9167,
+    "support": 12
+   }
+  },
+  "gate": {
+   "threshold": 0.6,
+   "coverage": 0.6,
+   "n_answered": 30,
+   "accuracy_answered": 0.9667,
+   "per_class_answered": {
+    "aluminum": 2,
+    "brass": 1,
+    "bricks": 5,
+    "copper": 3,
+    "plain_structural_steel": 1,
+    "plastics_pvc": 4,
+    "rebar_steel": 1,
+    "rusty_iron_scrap": 5,
+    "wood_mdf_plywood": 8
+   }
+  }
+ },
+ "locked_fold_0_trained_without_newest_batch": {
+  "n_train": 182,
+  "n": 50,
+  "accuracy": 0.82,
+  "macro_f1": 0.785,
+  "per_class": {
+   "aluminum": {
+    "precision": 0.8333,
+    "recall": 0.5,
+    "f1-score": 0.625,
+    "support": 10
+   },
+   "brass": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 2
+   },
+   "bricks": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 7
+   },
+   "copper": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 3
+   },
+   "plain_structural_steel": {
+    "precision": 0.5,
+    "recall": 0.3333,
+    "f1-score": 0.4,
+    "support": 3
+   },
+   "plastics_pvc": {
+    "precision": 0.6667,
+    "recall": 1.0,
+    "f1-score": 0.8,
+    "support": 4
+   },
+   "rebar_steel": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1-score": 0.5,
+    "support": 2
+   },
+   "rusty_iron_scrap": {
+    "precision": 0.7,
+    "recall": 1.0,
+    "f1-score": 0.8235,
+    "support": 7
+   },
+   "wood_mdf_plywood": {
+    "precision": 0.9167,
+    "recall": 0.9167,
+    "f1-score": 0.9167,
+    "support": 12
+   }
+  },
+  "gate": {
+   "threshold": 0.6,
+   "coverage": 0.6,
+   "n_answered": 30,
+   "accuracy_answered": 0.9667,
+   "per_class_answered": {
+    "aluminum": 2,
+    "brass": 1,
+    "bricks": 5,
+    "copper": 3,
+    "plain_structural_steel": 0,
+    "plastics_pvc": 4,
+    "rebar_steel": 1,
+    "rusty_iron_scrap": 6,
+    "wood_mdf_plywood": 8
+   }
+  }
+ },
+ "oof_all_folds": {
+  "n": 267,
+  "accuracy": 0.8052,
+  "macro_f1": 0.7335,
+  "per_class": {
+   "aluminum": {
+    "precision": 0.6316,
+    "recall": 0.7273,
+    "f1-score": 0.6761,
+    "support": 33
+   },
+   "brass": {
+    "precision": 0.875,
+    "recall": 0.7,
+    "f1-score": 0.7778,
+    "support": 20
+   },
+   "bricks": {
+    "precision": 1.0,
+    "recall": 0.9615,
+    "f1-score": 0.9804,
+    "support": 26
+   },
+   "copper": {
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1-score": 0.8571,
+    "support": 16
+   },
+   "plain_structural_steel": {
+    "precision": 0.5455,
+    "recall": 0.4615,
+    "f1-score": 0.5,
+    "support": 13
+   },
+   "plastics_pvc": {
+    "precision": 0.7647,
+    "recall": 0.8125,
+    "f1-score": 0.7879,
+    "support": 16
+   },
+   "rebar_steel": {
+    "precision": 0.3333,
+    "recall": 0.3,
+    "f1-score": 0.3158,
+    "support": 10
+   },
+   "rusty_iron_scrap": {
+    "precision": 0.7636,
+    "recall": 0.8077,
+    "f1-score": 0.785,
+    "support": 52
+   },
+   "wood_mdf_plywood": {
+    "precision": 0.9048,
+    "recall": 0.9383,
+    "f1-score": 0.9212,
+    "support": 81
+   }
+  },
+  "gate": {
+   "threshold": 0.6,
+   "coverage": 0.6105,
+   "n_answered": 163,
+   "accuracy_answered": 0.9509,
+   "per_class_answered": {
+    "aluminum": 12,
+    "brass": 12,
+    "bricks": 20,
+    "copper": 12,
+    "plain_structural_steel": 1,
+    "plastics_pvc": 12,
+    "rebar_steel": 4,
+    "rusty_iron_scrap": 30,
+    "wood_mdf_plywood": 60
+   }
+  }
+ },
+ "oof_by_source": {
+  "commons": {
+   "n": 168,
+   "accuracy": 0.8095,
+   "macro_f1": 0.7085,
+   "gate": {
+    "threshold": 0.6,
+    "coverage": 0.631,
+    "n_answered": 106,
+    "accuracy_answered": 0.9528,
+    "per_class_answered": {
+     "aluminum": 2,
+     "brass": 9,
+     "bricks": 17,
+     "copper": 12,
+     "plain_structural_steel": 0,
+     "plastics_pvc": 11,
+     "rebar_steel": 4,
+     "rusty_iron_scrap": 23,
+     "wood_mdf_plywood": 28
+    }
+   }
+  },
+  "egypt_supplier_site": {
+   "n": 99,
+   "accuracy": 0.798,
+   "macro_f1": 0.7591,
+   "gate": {
+    "threshold": 0.6,
+    "coverage": 0.5758,
+    "n_answered": 57,
+    "accuracy_answered": 0.9474,
+    "per_class_answered": {
+     "aluminum": 10,
+     "brass": 3,
+     "bricks": 3,
+     "copper": 0,
+     "plain_structural_steel": 1,
+     "plastics_pvc": 1,
+     "rebar_steel": 0,
+     "rusty_iron_scrap": 7,
+     "wood_mdf_plywood": 32
+    }
+   }
+  }
+ },
+ "images_not_distributed": true
+}

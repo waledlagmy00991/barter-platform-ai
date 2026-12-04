@@ -42,6 +42,7 @@ def main():
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--images", default=None)
+    ap.add_argument("--tag", default="m10")
     a = ap.parse_args()
     man = json.load(open(a.manifest, encoding="utf-8"))
     classes, items = man["classes"], man["items"]
@@ -63,6 +64,12 @@ def main():
     for f in range(5):
         t = fold == f
         oof[t] = fit_predict(emb, y, ~t, t, len(classes))[1]
+    batches = np.array([i.get("batch", "") for i in items])
+    if len(set(batches)) > 1:
+        older = tr & np.isin(batches, ["labels", "labels_batch2"])
+        _, p_old = fit_predict(emb, y, older, te, len(classes))
+        res["locked_fold_0_trained_without_newest_batch"] = dict(
+            n_train=int(older.sum()), **block(y[te], p_old, labels, classes))
     res["oof_all_folds"] = block(y, oof, labels, classes)
     res["oof_by_source"] = {s: block(y[src == s], oof[src == s], labels, classes) for s in sorted(set(src))}
     for s in res["oof_by_source"].values():
@@ -71,8 +78,8 @@ def main():
     final = LogisticRegression(C=10, class_weight="balanced", max_iter=3000).fit(emb, y)
     os.makedirs(a.out_dir, exist_ok=True)
     pickle.dump({"clf": final, "classes": classes, "gate": GATE, "backbone": man["protocol"]["backbone"]},
-                open(os.path.join(a.out_dir, "m10_head.pkl"), "wb"))
-    json.dump(res, open(os.path.join(a.out_dir, "m10_metrics.json"), "w", encoding="utf-8"), indent=1)
+                open(os.path.join(a.out_dir, f"{a.tag}_head.pkl"), "wb"))
+    json.dump(res, open(os.path.join(a.out_dir, f"{a.tag}_metrics.json"), "w", encoding="utf-8"), indent=1)
     L, O = res["locked_fold_0"], res["oof_all_folds"]
     print("locked", L["n"], L["accuracy"], L["macro_f1"], L["gate"]["coverage"], L["gate"]["accuracy_answered"])
     print("oof", O["n"], O["accuracy"], O["macro_f1"], O["gate"]["coverage"], O["gate"]["accuracy_answered"])
