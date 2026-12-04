@@ -30,7 +30,7 @@ def health():
     return {'status':'test_simulation','production_ready':False,'vision_enabled':False,
             'private_tester_only':True,'configured':bool(TOKEN and SECRET and OWNER and os.getenv('GROQ_API_KEY')),
             'chatbot':'user_spacy_NER_Groq_draft_pricing_reference','generative_llm':bool(os.getenv('GROQ_API_KEY')),
-            'voice_enabled':bool(os.getenv('GROQ_API_KEY')),'price_is_live_market':False,'ui_version':'vision-photo-v4',
+            'voice_enabled':bool(os.getenv('GROQ_API_KEY')),'price_is_live_market':False,'ui_version':'vision-hint-v5',
             'vision_enabled':os.getenv('VISION_ENABLED','1')=='1','vision_model':'dinov2-small-int8 + m11 head','vision_gate':0.6}
 
 @app.middleware('http')
@@ -77,15 +77,15 @@ def internal_check(payload:dict,request:Request):
                 with tempfile.NamedTemporaryFile(suffix='.jpg',delete=False) as fh:
                     fh.write(raw); path=fh.name
                 try:
-                    label,prob=vision_gate.classify(path)
+                    res=vision_gate.hint_for(path)
                 finally:
                     try:_os.unlink(path)
                     except OSError:pass
-                replies.append(str(test.photo('internal-test',label,prob)))
-                cards.append({'photo':{'label':label,'probability':round(prob,4)}})
+                replies.append(str(test.photo('internal-test',res)))
+                cards.append({'photo':{'status':res.get('status'),'material':res.get('material'),'confidence':res.get('confidence'),'production_validated':False}})
             except Exception:
-                replies.append(str(test.photo('internal-test',None,0.0,unavailable=True)))
-                cards.append({'photo':{'label':None,'probability':None,'error':'vision_unavailable'}})
+                replies.append(str(test.photo('internal-test',None)))
+                cards.append({'photo':{'status':'error','error':'vision_unavailable'}})
         for text in messages:
             if isinstance(text,dict) and isinstance(text.get('action'),str):
                 state=test.sessions.get('internal-test')
@@ -135,7 +135,7 @@ def webhook(payload:dict,request:Request):
             elif photos:
                 best=max(photos,key=lambda p:(p.get('width',0)*p.get('height',0),p.get('file_size',0)))
                 if os.getenv('VISION_ENABLED','1')!='1':
-                    response=conversation.photo(state_key,None,0.0,unavailable=True)
+                    response=conversation.photo(state_key,None)
                 else:
                     try:
                         raw=download_photo(best.get('file_id',''))
@@ -143,13 +143,13 @@ def webhook(payload:dict,request:Request):
                         with tempfile.NamedTemporaryFile(suffix='.jpg',delete=False) as fh:
                             fh.write(raw); path=fh.name
                         try:
-                            label,prob=vision_gate.classify(path)
+                            res=vision_gate.hint_for(path)
                         finally:
                             try: os.unlink(path)
                             except OSError: pass
-                        response=conversation.photo(state_key,label,prob)
+                        response=conversation.photo(state_key,res)
                     except Exception:
-                        response=conversation.photo(state_key,None,0.0,unavailable=True)
+                        response=conversation.photo(state_key,None)
             elif voice:
                 duration=voice.get('duration',999)
                 size=voice.get('file_size',0)
