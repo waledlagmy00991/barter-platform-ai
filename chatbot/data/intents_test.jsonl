@@ -1,0 +1,207 @@
+{"text": "لو سمحت عايز اعمل اعلان بيع لبلاط", "intent": "create_listing"}
+{"text": "لو سمحت عايز اعمل اعلان بيع لرمل ناعم", "intent": "create_listing"}
+{"text": "لو سمحت عايز اعمل اعلان بيع لخردة حديد", "intent": "create_listing"}
+{"text": "لو سمحت عايز اعمل اعلان بيع لحديد بشاي", "intent": "create_listing"}
+{"text": "في عندي 12 طن سبيكة نحاس واحب اطرحهم", "intent": "create_listing"}
+{"text": "في عندي 400 كيلو خردة حديد واحب اطرحهم", "intent": "create_listing"}
+{"text": "في عندي 7 متر مكعب اسمنت مقاوم واحب اطرحهم", "intent": "create_listing"}
+{"text": "في عندي 2 طن سبيكة نحاس واحب اطرحهم", "intent": "create_listing"}
+{"text": "اطرح سيراميك ارضيات للبيع", "intent": "create_listing"}
+{"text": "اطرح بلاط للبيع", "intent": "create_listing"}
+{"text": "اطرح اسمنت مقاوم للبيع", "intent": "create_listing"}
+{"text": "اطرح سبيكة نحاس للبيع", "intent": "create_listing"}
+{"text": "نزلي عرض جديد حديد المراكبي", "intent": "create_listing"}
+{"text": "نزلي عرض جديد رمل ناعم", "intent": "create_listing"}
+{"text": "نزلي عرض جديد جبس البلاح", "intent": "create_listing"}
+{"text": "نزلي عرض جديد رخام", "intent": "create_listing"}
+{"text": "حابب اسجل منتج عندي اسمنت مقاوم", "intent": "create_listing"}
+{"text": "حابب اسجل منتج عندي حديد المراكبي", "intent": "create_listing"}
+{"text": "حابب اسجل منتج عندي اسمنت حلوان", "intent": "create_listing"}
+{"text": "حابب اسجل منتج عندي زلط سن", "intent": "create_listing"}
+{"text": "ممكن تساعدني انشر سبيكة نحاس اللي عندي", "intent": "create_listing"}
+{"text": "ممكن تساعدني انشر رخام اللي عندي", "intent": "create_listing"}
+{"text": "ممكن تساعدني انشر زلط سن اللي عندي", "intent": "create_listing"}
+{"text": "ممكن تساعدني انشر اسمنت مقاوم اللي عندي", "intent": "create_listing"}
+{"text": "اعلان جديد من فضلك", "intent": "create_listing"}
+{"text": "المخزن عندي فيه 12 طن رمل ناعم عايز اصرفهم", "intent": "create_listing"}
+{"text": "المخزن عندي فيه 400 كيلو جبس البلاح عايز اصرفهم", "intent": "create_listing"}
+{"text": "المخزن عندي فيه 400 كيلو اسمنت حلوان عايز اصرفهم", "intent": "create_listing"}
+{"text": "المخزن عندي فيه 400 كيلو حديد المراكبي عايز اصرفهم", "intent": "create_listing"}
+{"text": "لو سمحت سعر بلاط كام", "intent": "price_lookup"}
+{"text": "لو سمحت سعر زلط سن كام", "intent": "price_lookup"}
+{"text": "لو سمحت سعر سيراميك ارضيات كام", "intent": "price_lookup"}
+{"text": "لو سمحت سعر جبس البلاح كام", "intent": "price_lookup"}
+{"text": "ايه السعر الحالي لاسمنت حلوان", "intent": "price_lookup"}
+{"text": "ايه السعر الحالي لرخام", "intent": "price_lookup"}
+{"text": "ايه السعر الحالي لحديد بشاي", "intent": "price_lookup"}
+{"text": "ايه السعر الحالي لبلاط", "intent": "price_lookup"}
+{"text": "عايز اسعار خردة حديد المنشوره", "intent": "price_lookup"}
+{"text": "عايز اسعار حديد بشاي المنشوره", "intent": "price_lookup"}
+{"text": "عايز اسعار اسمنت مقاوم المنشوره", "intent": "price_lookup"}
+{"text": "عايز اسعار سبيكة نحاس المنشوره", "intent": "price_lookup"}
+{"text": "حديد المراكبي تمنه كام في السوق", "intent": "price_lookup"}
+{"text": "اسمنت مقاوم تمنه كام في السوق", "intent": "price_lookup"}
+{"text": "اسمنت حلوان تمنه كام في السوق", "intent": "price_lookup"}
+{"text": "زلط سن تمنه كام في السوق", "intent": "price_lookup"}
+{"text": "ممكن اعرف تسعيره بلاط", "intent": "price_lookup"}
+{"text": "ممكن اعرف تسعيره حديد بشاي", "intent": "price_lookup"}
+{"text": "ممكن اعرف تسعيره سيراميك ارضيات", "intent": "price_lookup"}
+{"text": "ممكن اعرف تسعيره رمل ناعم", "intent": "price_lookup"}
+{"text": "قدر ايه اسمنت مقاوم النهارده", "intent": "price_lookup"}
+{"text": "قدر ايه زلط سن النهارده", "intent": "price_lookup"}
+{"text": "قدر ايه سيراميك ارضيات النهارده", "intent": "price_lookup"}
+{"text": "قدر ايه حديد بشاي النهارده", "intent": "price_lookup"}
+{"text": "سعر 15 لفة حديد بشاي كام", "intent": "price_lookup"}
+{"text": "سعر 7 متر مكعب رمل ناعم كام", "intent": "price_lookup"}
+{"text": "سعر 60 متر مربع رمل ناعم كام", "intent": "price_lookup"}
+{"text": "سعر 400 كيلو حديد بشاي كام", "intent": "price_lookup"}
+{"text": "بكام الطن لسيراميك ارضيات", "intent": "price_lookup"}
+{"text": "بكام الطن لسبيكة نحاس", "intent": "price_lookup"}
+{"text": "بكام الطن لرمل ناعم", "intent": "price_lookup"}
+{"text": "بكام الطن لجبس البلاح", "intent": "price_lookup"}
+{"text": "تفتكر 41000 جنيه مناسب رمل ناعم", "intent": "price_check"}
+{"text": "تفتكر 36000 جنيه مناسب رخام", "intent": "price_check"}
+{"text": "تفتكر 55000 جنيه مناسب سبيكة نحاس", "intent": "price_check"}
+{"text": "تفتكر 36000 جنيه مناسب سبيكة نحاس", "intent": "price_check"}
+{"text": "انا بعرض سيراميك ارضيات ب41000 ده سعر كويس", "intent": "price_check"}
+{"text": "انا بعرض حديد المراكبي ب36000 ده سعر كويس", "intent": "price_check"}
+{"text": "انا بعرض حديد بشاي ب300 ده سعر كويس", "intent": "price_check"}
+{"text": "انا بعرض رمل ناعم ب300 ده سعر كويس", "intent": "price_check"}
+{"text": "سعر 55000 على سبيكة نحاس فوق السوق", "intent": "price_check"}
+{"text": "سعر 1800 على حديد المراكبي فوق السوق", "intent": "price_check"}
+{"text": "سعر 41000 على بلاط فوق السوق", "intent": "price_check"}
+{"text": "سعر 41000 على رخام فوق السوق", "intent": "price_check"}
+{"text": "قولي لو زلط سن ب36000 غالي ولا رخيص", "intent": "price_check"}
+{"text": "قولي لو بلاط ب41000 غالي ولا رخيص", "intent": "price_check"}
+{"text": "قولي لو زلط سن ب41000 غالي ولا رخيص", "intent": "price_check"}
+{"text": "قولي لو بلاط ب36000 غالي ولا رخيص", "intent": "price_check"}
+{"text": "عايز اعرف اعلاني ب36000 اسمنت حلوان مظبوط ولا لا", "intent": "price_check"}
+{"text": "عايز اعرف اعلاني ب1800 رخام مظبوط ولا لا", "intent": "price_check"}
+{"text": "عايز اعرف اعلاني ب36000 خردة حديد مظبوط ولا لا", "intent": "price_check"}
+{"text": "عايز اعرف اعلاني ب1800 سيراميك ارضيات مظبوط ولا لا", "intent": "price_check"}
+{"text": "السعر ده 1800 للزلط سن منطقي", "intent": "price_check"}
+{"text": "السعر ده 1800 للحديد المراكبي منطقي", "intent": "price_check"}
+{"text": "السعر ده 1800 للبلاط منطقي", "intent": "price_check"}
+{"text": "السعر ده 36000 للرخام منطقي", "intent": "price_check"}
+{"text": "اقدر اطلب 41000 في اسمنت حلوان", "intent": "price_check"}
+{"text": "اقدر اطلب 36000 في جبس البلاح", "intent": "price_check"}
+{"text": "اقدر اطلب 55000 في سبيكة نحاس", "intent": "price_check"}
+{"text": "اقدر اطلب 300 في حديد بشاي", "intent": "price_check"}
+{"text": "هل ال41000 معقول ل12 طن رخام", "intent": "price_check"}
+{"text": "هل ال41000 معقول ل60 متر مربع اسمنت حلوان", "intent": "price_check"}
+{"text": "هل ال1800 معقول ل400 كيلو رمل ناعم", "intent": "price_check"}
+{"text": "هل ال36000 معقول ل12 طن رخام", "intent": "price_check"}
+{"text": "بدور على اسمنت مقاوم", "intent": "search_buy"}
+{"text": "بدور على بلاط", "intent": "search_buy"}
+{"text": "بدور على رخام", "intent": "search_buy"}
+{"text": "بدور على اسمنت حلوان", "intent": "search_buy"}
+{"text": "لو في حديد المراكبي متاح عايزه", "intent": "search_buy"}
+{"text": "لو في حديد بشاي متاح عايزه", "intent": "search_buy"}
+{"text": "لو في اسمنت حلوان متاح عايزه", "intent": "search_buy"}
+{"text": "لو في رمل ناعم متاح عايزه", "intent": "search_buy"}
+{"text": "محتاج اجيب 15 لفة زلط سن بسرعه", "intent": "search_buy"}
+{"text": "محتاج اجيب 7 متر مكعب حديد بشاي بسرعه", "intent": "search_buy"}
+{"text": "محتاج اجيب 15 لفة خردة حديد بسرعه", "intent": "search_buy"}
+{"text": "محتاج اجيب 60 متر مربع بلاط بسرعه", "intent": "search_buy"}
+{"text": "ممكن تشوفلي حد بيبيع سيراميك ارضيات", "intent": "search_buy"}
+{"text": "ممكن تشوفلي حد بيبيع بلاط", "intent": "search_buy"}
+{"text": "ممكن تشوفلي حد بيبيع حديد المراكبي", "intent": "search_buy"}
+{"text": "ممكن تشوفلي حد بيبيع خردة حديد", "intent": "search_buy"}
+{"text": "عايز اطلب خردة حديد", "intent": "search_buy"}
+{"text": "عايز اطلب اسمنت حلوان", "intent": "search_buy"}
+{"text": "عايز اطلب جبس البلاح", "intent": "search_buy"}
+{"text": "عايز اطلب سيراميك ارضيات", "intent": "search_buy"}
+{"text": "مين بيوفر حديد المراكبي", "intent": "search_buy"}
+{"text": "مين بيوفر سبيكة نحاس", "intent": "search_buy"}
+{"text": "مين بيوفر خردة حديد", "intent": "search_buy"}
+{"text": "مين بيوفر اسمنت حلوان", "intent": "search_buy"}
+{"text": "ورني المعروض من حديد المراكبي", "intent": "search_buy"}
+{"text": "ورني المعروض من سبيكة نحاس", "intent": "search_buy"}
+{"text": "ورني المعروض من خردة حديد", "intent": "search_buy"}
+{"text": "ورني المعروض من بلاط", "intent": "search_buy"}
+{"text": "لازم اشتري 60 متر مربع حديد بشاي", "intent": "search_buy"}
+{"text": "لازم اشتري 60 متر مربع سبيكة نحاس", "intent": "search_buy"}
+{"text": "لازم اشتري 15 لفة سبيكة نحاس", "intent": "search_buy"}
+{"text": "لازم اشتري 400 كيلو اسمنت مقاوم", "intent": "search_buy"}
+{"text": "حابب اقايض بلاط مع اسمنت مقاوم", "intent": "barter_swap"}
+{"text": "حابب اقايض زلط سن مع رخام", "intent": "barter_swap"}
+{"text": "حابب اقايض حديد بشاي مع رخام", "intent": "barter_swap"}
+{"text": "حابب اقايض حديد بشاي مع اسمنت مقاوم", "intent": "barter_swap"}
+{"text": "عندي 7 متر مكعب زلط سن واقبل بدلهم جبس البلاح", "intent": "barter_swap"}
+{"text": "عندي 2 طن رخام واقبل بدلهم اسمنت مقاوم", "intent": "barter_swap"}
+{"text": "عندي 400 كيلو سيراميك ارضيات واقبل بدلهم حديد المراكبي", "intent": "barter_swap"}
+{"text": "عندي 60 متر مربع زلط سن واقبل بدلهم جبس البلاح", "intent": "barter_swap"}
+{"text": "هل ينفع تبادل حديد بشاي بـ سبيكة نحاس", "intent": "barter_swap"}
+{"text": "هل ينفع تبادل سبيكة نحاس بـ حديد المراكبي", "intent": "barter_swap"}
+{"text": "هل ينفع تبادل رخام بـ اسمنت حلوان", "intent": "barter_swap"}
+{"text": "هل ينفع تبادل حديد بشاي بـ خردة حديد", "intent": "barter_swap"}
+{"text": "ابغى مبادله سيراميك ارضيات على حديد بشاي", "intent": "barter_swap"}
+{"text": "ابغى مبادله رخام على زلط سن", "intent": "barter_swap"}
+{"text": "ابغى مبادله سيراميك ارضيات على جبس البلاح", "intent": "barter_swap"}
+{"text": "ابغى مبادله رمل ناعم على خردة حديد", "intent": "barter_swap"}
+{"text": "مين يقبل يستبدل بلاط بسبيكة نحاس", "intent": "barter_swap"}
+{"text": "مين يقبل يستبدل اسمنت مقاوم بحديد بشاي", "intent": "barter_swap"}
+{"text": "مين يقبل يستبدل سيراميك ارضيات باسمنت حلوان", "intent": "barter_swap"}
+{"text": "مين يقبل يستبدل رخام ببلاط", "intent": "barter_swap"}
+{"text": "اقترح مقايضه 7 متر مكعب سيراميك ارضيات مقابل بلاط", "intent": "barter_swap"}
+{"text": "اقترح مقايضه 60 متر مربع سبيكة نحاس مقابل بلاط", "intent": "barter_swap"}
+{"text": "اقترح مقايضه 15 لفة سيراميك ارضيات مقابل حديد بشاي", "intent": "barter_swap"}
+{"text": "اقترح مقايضه 400 كيلو سبيكة نحاس مقابل جبس البلاح", "intent": "barter_swap"}
+{"text": "في مقايضه ممكنه سيراميك ارضيات رخام", "intent": "barter_swap"}
+{"text": "في مقايضه ممكنه سيراميك ارضيات خردة حديد", "intent": "barter_swap"}
+{"text": "في مقايضه ممكنه اسمنت مقاوم حديد بشاي", "intent": "barter_swap"}
+{"text": "في مقايضه ممكنه سبيكة نحاس رمل ناعم", "intent": "barter_swap"}
+{"text": "عايز اتبادل بضاعه", "intent": "barter_swap"}
+{"text": "لو سمحت عدلي السعر", "intent": "edit"}
+{"text": "اغيرلي الكميه ل7 متر مكعب", "intent": "edit"}
+{"text": "اغيرلي الكميه ل12 طن", "intent": "edit"}
+{"text": "اغيرلي الكميه ل60 متر مربع", "intent": "edit"}
+{"text": "اغيرلي الكميه ل400 كيلو", "intent": "edit"}
+{"text": "ممكن اعدل الحاله", "intent": "edit"}
+{"text": "المدينه غلط عدلها", "intent": "edit"}
+{"text": "حابب اغير السعر 300", "intent": "edit"}
+{"text": "حابب اغير السعر 36000", "intent": "edit"}
+{"text": "حابب اغير السعر 41000", "intent": "edit"}
+{"text": "حابب اغير السعر 55000", "intent": "edit"}
+{"text": "عدل المنتج", "intent": "edit"}
+{"text": "غيرلي الوحده", "intent": "edit"}
+{"text": "السعر مش صح عدله", "intent": "edit"}
+{"text": "الغي الطلب", "intent": "cancel"}
+{"text": "مش محتاج كمل", "intent": "cancel"}
+{"text": "سيب كل ده", "intent": "cancel"}
+{"text": "اقفل الموضوع ده", "intent": "cancel"}
+{"text": "كفايه كده", "intent": "cancel"}
+{"text": "الغاء", "intent": "cancel"}
+{"text": "بطل", "intent": "cancel"}
+{"text": "لا مش عايز كمل", "intent": "cancel"}
+{"text": "اهلا وسهلا", "intent": "greeting"}
+{"text": "صباح النور", "intent": "greeting"}
+{"text": "السلام عليكم ورحمه الله", "intent": "greeting"}
+{"text": "مساء النور", "intent": "greeting"}
+{"text": "ازيك يا باشا", "intent": "greeting"}
+{"text": "هلو", "intent": "greeting"}
+{"text": "ايه يا معلم", "intent": "greeting"}
+{"text": "مشكور", "intent": "thanks"}
+{"text": "الله يبارك فيك", "intent": "thanks"}
+{"text": "شكرا جدا ليك", "intent": "thanks"}
+{"text": "تسلم يا غالي", "intent": "thanks"}
+{"text": "شكرا على المساعده", "intent": "thanks"}
+{"text": "بارك الله فيك", "intent": "thanks"}
+{"text": "مرسي اوي", "intent": "thanks"}
+{"text": "تعمل ايه بالظبط", "intent": "help"}
+{"text": "محتاج مساعده في الاستخدام", "intent": "help"}
+{"text": "ازاي اتعامل معاك", "intent": "help"}
+{"text": "ايه الخدمات اللي عندك", "intent": "help"}
+{"text": "اشرحلي المنصه", "intent": "help"}
+{"text": "عايز دليل استخدام", "intent": "help"}
+{"text": "تقدر تعمل ايه", "intent": "help"}
+{"text": "الدنيا برد النهارده", "intent": "out_of_scope"}
+{"text": "قولي حاجه مضحكه", "intent": "out_of_scope"}
+{"text": "نتيجه ماتش الزمالك", "intent": "out_of_scope"}
+{"text": "علمني الطبخ", "intent": "out_of_scope"}
+{"text": "سعر اليورو كام", "intent": "out_of_scope"}
+{"text": "احجزلي فندق", "intent": "out_of_scope"}
+{"text": "ايه احسن لابتوب", "intent": "out_of_scope"}
+{"text": "اشرحلي الفيزياء", "intent": "out_of_scope"}
+{"text": "اتصل بمحمد", "intent": "out_of_scope"}
+{"text": "رشحلي فيلم", "intent": "out_of_scope"}

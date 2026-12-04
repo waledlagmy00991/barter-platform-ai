@@ -1,0 +1,105 @@
+"""HTTP service and adapter entry point (standard library only).
+
+Adapter contract (what a platform backend or a Telegram/WhatsApp relay calls):
+    handle_message(session_id: str, text: str, button: str | None = None) -> dict
+    {"replies": [str], "buttons": [{"id", "label"}], "intent": str|None, "confidence": float|None,
+     "action": None | {"type": "create_listing"|"search_listings"|"barter_offer"|"price_reference", ...},
+     "state": str}
+`action` is the structured result for the backend to act on; the bot itself never publishes anything.
+
+HTTP:  POST /message  {"session_id": "...", "text": "...", "button": "optional id"}   GET /health
+Message text is never logged. Sessions live in memory only and expire after SESSION_TTL seconds.
+"""
+import json
+import os
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from .dialogue import Bot, Session
+from .intent import IntentClassifier
+from .retrieval import PriceRetriever
+
+ROOT = Path(__file__).resolve().parent.parent
+SESSION_TTL = 1800
+MAX_SESSIONS = 5000
+MAX_BODY = 8 * 1024
+MAX_ID = 128
+
+
+class Engine:
+    def __init__(self, prices=None, model=None):
+        self.bot = Bot(PriceRetriever(prices or ROOT / "data" / "prices.csv"),
+                       IntentClassifier.load(model or ROOT / "barter_bot" / "intent_model.json"))
+        self.sessions = {}
+        self.lock = threading.Lock()
+
+    def _session(self, sid):
+        now = time.time()
+        if len(self.sessions) >= MAX_SESSIONS:
+            for k in [k for k, v in self.sessions.items() if now - v.touched > SESSION_TTL]:
+                del self.sessions[k]
+            if len(self.sessions) >= MAX_SESSIONS:
+                oldest = min(self.sessions, key=lambda k: self.sessions[k].touched)
+                del self.sessions[oldest]
+        s = self.sessions.get(sid)
+        if s is None or now - s.touched > SESSION_TTL:
+            s = self.sessions[sid] = Session()
+        return s
+
+    def handle_message(self, session_id, text, button=None):
+        if not isinstance(session_id, str) or not session_id or len(session_id) > MAX_ID:
+            raise ValueError("session_id must be a non-empty string up to 128 chars")
+        if not isinstance(text, str) or (button is not None and not isinstance(button, str)):
+            raise ValueError("text and button must be strings")
+        with self.lock:
+            return self.bot.handle(self._session(session_id), text, button).to_dict()
+
+
+def make_handler(engine):
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a):          # no access log: bodies and ids stay out of logs
+            pass
+
+        def _send(self, code, obj):
+            body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self):
+            self._send(200, {"status": "ok"}) if self.path == "/health" else self._send(404, {"error": "not found"})
+
+        def do_POST(self):
+            if self.path != "/message":
+                return self._send(404, {"error": "not found"})
+            try:
+                n = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                return self._send(400, {"error": "bad content-length"})
+            if n <= 0 or n > MAX_BODY:
+                return self._send(413 if n > MAX_BODY else 400, {"error": "body size"})
+            try:
+                data = json.loads(self.rfile.read(n).decode("utf-8"))
+                if not isinstance(data, dict):
+                    raise ValueError("body must be an object")
+                out = engine.handle_message(data.get("session_id"), data.get("text", ""), data.get("button"))
+            except (ValueError, UnicodeDecodeError) as e:
+                return self._send(400, {"error": str(e)[:200]})
+            self._send(200, out)
+    return H
+
+
+def main():
+    host = os.environ.get("BARTER_BOT_HOST", "127.0.0.1")
+    port = int(os.environ.get("BARTER_BOT_PORT", "8080"))
+    srv = ThreadingHTTPServer((host, port), make_handler(Engine()))
+    print(f"barter-bot listening on {host}:{port}")
+    srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

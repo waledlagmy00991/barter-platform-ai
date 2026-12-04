@@ -1,0 +1,445 @@
+{"text": "عايز ابيع 3 طن نحاس", "intent": "create_listing"}
+{"text": "عايز ابيع 100 كجم حديد عز", "intent": "create_listing"}
+{"text": "عايز ابيع 100 كجم الومنيوم", "intent": "create_listing"}
+{"text": "عايز ابيع 3 طن حديد عز", "intent": "create_listing"}
+{"text": "عايز ابيع 5 طن حديد تسليح", "intent": "create_listing"}
+{"text": "عايز ابيع 5 طن جبس", "intent": "create_listing"}
+{"text": "عندي 10 طن حديد عز للبيع", "intent": "create_listing"}
+{"text": "عندي 1000 طوبة حديد عز للبيع", "intent": "create_listing"}
+{"text": "عندي 1000 طوبة اسمنت السويس للبيع", "intent": "create_listing"}
+{"text": "عندي 30 متر مكعب اسمنت ابيض للبيع", "intent": "create_listing"}
+{"text": "عندي 10 طن اسمنت للبيع", "intent": "create_listing"}
+{"text": "عندي 100 كجم رمل للبيع", "intent": "create_listing"}
+{"text": "ضيف اعلان نحاس", "intent": "create_listing"}
+{"text": "ضيف اعلان طوب اسمنتي", "intent": "create_listing"}
+{"text": "ضيف اعلان زلط", "intent": "create_listing"}
+{"text": "ضيف اعلان خشب", "intent": "create_listing"}
+{"text": "ضيف اعلان حديد تسليح", "intent": "create_listing"}
+{"text": "ضيف اعلان اسمنت ابيض", "intent": "create_listing"}
+{"text": "عاوز انزل اعلان جديد", "intent": "create_listing"}
+{"text": "محتاج اعرض نحاس على المنصه", "intent": "create_listing"}
+{"text": "محتاج اعرض خشب على المنصه", "intent": "create_listing"}
+{"text": "محتاج اعرض طوب احمر على المنصه", "intent": "create_listing"}
+{"text": "محتاج اعرض طوب اسمنتي على المنصه", "intent": "create_listing"}
+{"text": "محتاج اعرض سيراميك على المنصه", "intent": "create_listing"}
+{"text": "محتاج اعرض الومنيوم على المنصه", "intent": "create_listing"}
+{"text": "هبيع حديد عز", "intent": "create_listing"}
+{"text": "هبيع زلط", "intent": "create_listing"}
+{"text": "هبيع حديد تسليح", "intent": "create_listing"}
+{"text": "هبيع اسمنت المصريين", "intent": "create_listing"}
+{"text": "هبيع سيراميك", "intent": "create_listing"}
+{"text": "هبيع اسمنت ابيض", "intent": "create_listing"}
+{"text": "انا تاجر وعندي زلط عايز اعرضه", "intent": "create_listing"}
+{"text": "انا تاجر وعندي اسمنت ابيض عايز اعرضه", "intent": "create_listing"}
+{"text": "انا تاجر وعندي اسمنت السويس عايز اعرضه", "intent": "create_listing"}
+{"text": "انا تاجر وعندي نحاس عايز اعرضه", "intent": "create_listing"}
+{"text": "انا تاجر وعندي حديد عز عايز اعرضه", "intent": "create_listing"}
+{"text": "انا تاجر وعندي سيراميك عايز اعرضه", "intent": "create_listing"}
+{"text": "اعملي اعلان بيع خشب", "intent": "create_listing"}
+{"text": "اعملي اعلان بيع حديد تسليح", "intent": "create_listing"}
+{"text": "اعملي اعلان بيع اسمنت", "intent": "create_listing"}
+{"text": "اعملي اعلان بيع حديد", "intent": "create_listing"}
+{"text": "اعملي اعلان بيع الومنيوم", "intent": "create_listing"}
+{"text": "اعملي اعلان بيع سيراميك", "intent": "create_listing"}
+{"text": "عندي فايض الومنيوم في المخزن", "intent": "create_listing"}
+{"text": "عندي فايض خشب في المخزن", "intent": "create_listing"}
+{"text": "عندي فايض طوب اسمنتي في المخزن", "intent": "create_listing"}
+{"text": "عندي فايض نحاس في المخزن", "intent": "create_listing"}
+{"text": "عندي فايض اسمنت ابيض في المخزن", "intent": "create_listing"}
+{"text": "عندي فايض حديد عطية في المخزن", "intent": "create_listing"}
+{"text": "ممكن انشر اعلان لاسمنت المصريين", "intent": "create_listing"}
+{"text": "ممكن انشر اعلان لحديد تسليح", "intent": "create_listing"}
+{"text": "ممكن انشر اعلان لاسمنت ابيض", "intent": "create_listing"}
+{"text": "ممكن انشر اعلان لزلط", "intent": "create_listing"}
+{"text": "ممكن انشر اعلان لالومنيوم", "intent": "create_listing"}
+{"text": "ممكن انشر اعلان لخشب", "intent": "create_listing"}
+{"text": "كنت عايز اضيف عرض بيع", "intent": "create_listing"}
+{"text": "ابيع 5 طن حديد تسليح ازاي", "intent": "create_listing"}
+{"text": "ابيع 50 متر خشب ازاي", "intent": "create_listing"}
+{"text": "ابيع 20 لوح خشب ازاي", "intent": "create_listing"}
+{"text": "ابيع 5 طن الومنيوم ازاي", "intent": "create_listing"}
+{"text": "ابيع 200 كيلو رمل ازاي", "intent": "create_listing"}
+{"text": "ابيع 3 طن نحاس ازاي", "intent": "create_listing"}
+{"text": "عايز انشر سيراميك للبيع", "intent": "create_listing"}
+{"text": "عايز انشر اسمنت السويس للبيع", "intent": "create_listing"}
+{"text": "عايز انشر دهانات للبيع", "intent": "create_listing"}
+{"text": "عايز انشر الومنيوم للبيع", "intent": "create_listing"}
+{"text": "عايز انشر اسمنت للبيع", "intent": "create_listing"}
+{"text": "عايز انشر رمل للبيع", "intent": "create_listing"}
+{"text": "اعمل اعلان", "intent": "create_listing"}
+{"text": "عاوز اضيف منتج جديد", "intent": "create_listing"}
+{"text": "عايز انزل عرض", "intent": "create_listing"}
+{"text": "سعر حديد عطية كام النهارده", "intent": "price_lookup"}
+{"text": "سعر اسمنت المصريين كام النهارده", "intent": "price_lookup"}
+{"text": "سعر حديد كام النهارده", "intent": "price_lookup"}
+{"text": "سعر خشب كام النهارده", "intent": "price_lookup"}
+{"text": "سعر نحاس كام النهارده", "intent": "price_lookup"}
+{"text": "سعر زلط كام النهارده", "intent": "price_lookup"}
+{"text": "بكام اسمنت", "intent": "price_lookup"}
+{"text": "بكام حديد", "intent": "price_lookup"}
+{"text": "بكام حديد عطية", "intent": "price_lookup"}
+{"text": "بكام طوب احمر", "intent": "price_lookup"}
+{"text": "بكام خشب", "intent": "price_lookup"}
+{"text": "بكام دهانات", "intent": "price_lookup"}
+{"text": "كام سعر طن سيراميك", "intent": "price_lookup"}
+{"text": "كام سعر طن زلط", "intent": "price_lookup"}
+{"text": "كام سعر طن طوب اسمنتي", "intent": "price_lookup"}
+{"text": "كام سعر طن الومنيوم", "intent": "price_lookup"}
+{"text": "كام سعر طن دهانات", "intent": "price_lookup"}
+{"text": "كام سعر طن خشب", "intent": "price_lookup"}
+{"text": "قولي سعر جبس", "intent": "price_lookup"}
+{"text": "قولي سعر حديد تسليح", "intent": "price_lookup"}
+{"text": "قولي سعر اسمنت المصريين", "intent": "price_lookup"}
+{"text": "قولي سعر حديد", "intent": "price_lookup"}
+{"text": "قولي سعر طوب اسمنتي", "intent": "price_lookup"}
+{"text": "قولي سعر زلط", "intent": "price_lookup"}
+{"text": "السعر المنشور لطوب احمر كام", "intent": "price_lookup"}
+{"text": "السعر المنشور لاسمنت السويس كام", "intent": "price_lookup"}
+{"text": "السعر المنشور لنحاس كام", "intent": "price_lookup"}
+{"text": "السعر المنشور لاسمنت ابيض كام", "intent": "price_lookup"}
+{"text": "السعر المنشور لحديد كام", "intent": "price_lookup"}
+{"text": "السعر المنشور لزلط كام", "intent": "price_lookup"}
+{"text": "دهانات بكام دلوقتي", "intent": "price_lookup"}
+{"text": "جبس بكام دلوقتي", "intent": "price_lookup"}
+{"text": "حديد عطية بكام دلوقتي", "intent": "price_lookup"}
+{"text": "طوب احمر بكام دلوقتي", "intent": "price_lookup"}
+{"text": "طوب اسمنتي بكام دلوقتي", "intent": "price_lookup"}
+{"text": "اسمنت ابيض بكام دلوقتي", "intent": "price_lookup"}
+{"text": "عايز اعرف سعر طوب احمر", "intent": "price_lookup"}
+{"text": "عايز اعرف سعر حديد عطية", "intent": "price_lookup"}
+{"text": "عايز اعرف سعر زلط", "intent": "price_lookup"}
+{"text": "عايز اعرف سعر جبس", "intent": "price_lookup"}
+{"text": "عايز اعرف سعر نحاس", "intent": "price_lookup"}
+{"text": "عايز اعرف سعر الومنيوم", "intent": "price_lookup"}
+{"text": "سعر السوق لحديد تسليح", "intent": "price_lookup"}
+{"text": "سعر السوق لحديد عز", "intent": "price_lookup"}
+{"text": "سعر السوق لطوب اسمنتي", "intent": "price_lookup"}
+{"text": "سعر السوق لدهانات", "intent": "price_lookup"}
+{"text": "سعر السوق لنحاس", "intent": "price_lookup"}
+{"text": "سعر السوق لحديد", "intent": "price_lookup"}
+{"text": "ايه اسعار خشب", "intent": "price_lookup"}
+{"text": "ايه اسعار رمل", "intent": "price_lookup"}
+{"text": "ايه اسعار حديد تسليح", "intent": "price_lookup"}
+{"text": "ايه اسعار سيراميك", "intent": "price_lookup"}
+{"text": "ايه اسعار طوب اسمنتي", "intent": "price_lookup"}
+{"text": "ايه اسعار حديد عطية", "intent": "price_lookup"}
+{"text": "تمن خشب كام", "intent": "price_lookup"}
+{"text": "تمن اسمنت السويس كام", "intent": "price_lookup"}
+{"text": "تمن جبس كام", "intent": "price_lookup"}
+{"text": "تمن حديد عطية كام", "intent": "price_lookup"}
+{"text": "تمن حديد كام", "intent": "price_lookup"}
+{"text": "تمن الومنيوم كام", "intent": "price_lookup"}
+{"text": "سعر اسمنت المصريين النهارده", "intent": "price_lookup"}
+{"text": "سعر حديد النهارده", "intent": "price_lookup"}
+{"text": "سعر حديد عطية النهارده", "intent": "price_lookup"}
+{"text": "سعر خشب النهارده", "intent": "price_lookup"}
+{"text": "سعر زلط النهارده", "intent": "price_lookup"}
+{"text": "سعر دهانات النهارده", "intent": "price_lookup"}
+{"text": "كام سعر خشب", "intent": "price_lookup"}
+{"text": "كام سعر رمل", "intent": "price_lookup"}
+{"text": "كام سعر طوب احمر", "intent": "price_lookup"}
+{"text": "كام سعر اسمنت", "intent": "price_lookup"}
+{"text": "كام سعر حديد عطية", "intent": "price_lookup"}
+{"text": "كام سعر دهانات", "intent": "price_lookup"}
+{"text": "بكام 20 لوح طوب اسمنتي", "intent": "price_lookup"}
+{"text": "بكام 5 طن طوب اسمنتي", "intent": "price_lookup"}
+{"text": "بكام 3 طن دهانات", "intent": "price_lookup"}
+{"text": "بكام 5 طن رمل", "intent": "price_lookup"}
+{"text": "بكام 50 متر حديد عطية", "intent": "price_lookup"}
+{"text": "بكام 5 طن حديد عطية", "intent": "price_lookup"}
+{"text": "اسعار الومنيوم الاسبوع ده", "intent": "price_lookup"}
+{"text": "اسعار سيراميك الاسبوع ده", "intent": "price_lookup"}
+{"text": "اسعار خشب الاسبوع ده", "intent": "price_lookup"}
+{"text": "اسعار اسمنت السويس الاسبوع ده", "intent": "price_lookup"}
+{"text": "اسعار نحاس الاسبوع ده", "intent": "price_lookup"}
+{"text": "اسعار رمل الاسبوع ده", "intent": "price_lookup"}
+{"text": "عايز اعرف السعر", "intent": "price_lookup"}
+{"text": "عايز اسال عن سعر", "intent": "price_lookup"}
+{"text": "سعر خامه", "intent": "price_lookup"}
+{"text": "هل 2500 جنيه سعر مناسب ل30 متر مكعب طوب اسمنتي", "intent": "price_check"}
+{"text": "هل 38500 جنيه سعر مناسب ل50 متر جبس", "intent": "price_check"}
+{"text": "هل 120 جنيه سعر مناسب ل10 طن الومنيوم", "intent": "price_check"}
+{"text": "هل 37000 جنيه سعر مناسب ل5 طن سيراميك", "intent": "price_check"}
+{"text": "هل 120 جنيه سعر مناسب ل200 كيلو جبس", "intent": "price_check"}
+{"text": "هل 45000 جنيه سعر مناسب ل10 طن طوب اسمنتي", "intent": "price_check"}
+{"text": "بعت اسمنت السويس ب900 الطن ده غالي", "intent": "price_check"}
+{"text": "بعت نحاس ب2500 الطن ده غالي", "intent": "price_check"}
+{"text": "بعت طوب احمر ب2500 الطن ده غالي", "intent": "price_check"}
+{"text": "بعت خشب ب38500 الطن ده غالي", "intent": "price_check"}
+{"text": "بعت اسمنت ابيض ب45000 الطن ده غالي", "intent": "price_check"}
+{"text": "بعت خشب ب2500 الطن ده غالي", "intent": "price_check"}
+{"text": "السعر 45000 للطن دهانات كويس", "intent": "price_check"}
+{"text": "السعر 38500 للطن رمل كويس", "intent": "price_check"}
+{"text": "السعر 38500 للطن نحاس كويس", "intent": "price_check"}
+{"text": "السعر 37000 للطن الومنيوم كويس", "intent": "price_check"}
+{"text": "السعر 120 للطن جبس كويس", "intent": "price_check"}
+{"text": "السعر 2500 للطن حديد عطية كويس", "intent": "price_check"}
+{"text": "راجع سعر اعلاني نحاس 2500", "intent": "price_check"}
+{"text": "راجع سعر اعلاني الومنيوم 45000", "intent": "price_check"}
+{"text": "راجع سعر اعلاني رمل 38500", "intent": "price_check"}
+{"text": "راجع سعر اعلاني سيراميك 900", "intent": "price_check"}
+{"text": "راجع سعر اعلاني طوب اسمنتي 37000", "intent": "price_check"}
+{"text": "راجع سعر اعلاني جبس 37000", "intent": "price_check"}
+{"text": "ده سعر عالي ولا لا 900 حديد تسليح", "intent": "price_check"}
+{"text": "ده سعر عالي ولا لا 38500 دهانات", "intent": "price_check"}
+{"text": "ده سعر عالي ولا لا 120 اسمنت السويس", "intent": "price_check"}
+{"text": "ده سعر عالي ولا لا 45000 اسمنت", "intent": "price_check"}
+{"text": "ده سعر عالي ولا لا 38500 حديد عز", "intent": "price_check"}
+{"text": "ده سعر عالي ولا لا 120 حديد عز", "intent": "price_check"}
+{"text": "قارن سعري 120 بسعر السوق لطوب احمر", "intent": "price_check"}
+{"text": "قارن سعري 2500 بسعر السوق لاسمنت", "intent": "price_check"}
+{"text": "قارن سعري 2500 بسعر السوق لحديد عطية", "intent": "price_check"}
+{"text": "قارن سعري 45000 بسعر السوق لزلط", "intent": "price_check"}
+{"text": "قارن سعري 2500 بسعر السوق لطوب اسمنتي", "intent": "price_check"}
+{"text": "قارن سعري 38500 بسعر السوق لزلط", "intent": "price_check"}
+{"text": "انا حاطط 900 على اسمنت المصريين غالي", "intent": "price_check"}
+{"text": "انا حاطط 38500 على طوب اسمنتي غالي", "intent": "price_check"}
+{"text": "انا حاطط 2500 على خشب غالي", "intent": "price_check"}
+{"text": "انا حاطط 38500 على زلط غالي", "intent": "price_check"}
+{"text": "انا حاطط 120 على خشب غالي", "intent": "price_check"}
+{"text": "انا حاطط 38500 على جبس غالي", "intent": "price_check"}
+{"text": "حديد ب37000 جنيه سعره مظبوط", "intent": "price_check"}
+{"text": "رمل ب2500 جنيه سعره مظبوط", "intent": "price_check"}
+{"text": "رمل ب38500 جنيه سعره مظبوط", "intent": "price_check"}
+{"text": "طوب احمر ب45000 جنيه سعره مظبوط", "intent": "price_check"}
+{"text": "خشب ب900 جنيه سعره مظبوط", "intent": "price_check"}
+{"text": "جبس ب900 جنيه سعره مظبوط", "intent": "price_check"}
+{"text": "سعري 45000 للحديد عز مناسب ولا لا", "intent": "price_check"}
+{"text": "سعري 120 للاسمنت السويس مناسب ولا لا", "intent": "price_check"}
+{"text": "سعري 900 للحديد عز مناسب ولا لا", "intent": "price_check"}
+{"text": "سعري 38500 للنحاس مناسب ولا لا", "intent": "price_check"}
+{"text": "سعري 120 للنحاس مناسب ولا لا", "intent": "price_check"}
+{"text": "سعري 2500 للحديد عطية مناسب ولا لا", "intent": "price_check"}
+{"text": "تقيم سعر 900 للسيراميك", "intent": "price_check"}
+{"text": "تقيم سعر 37000 للاسمنت ابيض", "intent": "price_check"}
+{"text": "تقيم سعر 900 للطوب احمر", "intent": "price_check"}
+{"text": "تقيم سعر 2500 للاسمنت", "intent": "price_check"}
+{"text": "تقيم سعر 37000 للطوب اسمنتي", "intent": "price_check"}
+{"text": "تقيم سعر 45000 للخشب", "intent": "price_check"}
+{"text": "ده غالي دهانات 2500 جنيه", "intent": "price_check"}
+{"text": "ده غالي خشب 38500 جنيه", "intent": "price_check"}
+{"text": "ده غالي سيراميك 37000 جنيه", "intent": "price_check"}
+{"text": "ده غالي رمل 2500 جنيه", "intent": "price_check"}
+{"text": "ده غالي طوب احمر 2500 جنيه", "intent": "price_check"}
+{"text": "ده غالي نحاس 37000 جنيه", "intent": "price_check"}
+{"text": "عايز اقارن سعري", "intent": "price_check"}
+{"text": "اتاكد من سعري", "intent": "price_check"}
+{"text": "شوف سعري مناسب ولا لا", "intent": "price_check"}
+{"text": "قارنلي السعر", "intent": "price_check"}
+{"text": "عايز اتاكد ان سعري مظبوط", "intent": "price_check"}
+{"text": "عايز اشتري 5 طن دهانات", "intent": "search_buy"}
+{"text": "عايز اشتري 200 كيلو رمل", "intent": "search_buy"}
+{"text": "عايز اشتري 10 طن جبس", "intent": "search_buy"}
+{"text": "عايز اشتري 200 كيلو اسمنت المصريين", "intent": "search_buy"}
+{"text": "عايز اشتري 1000 طوبة اسمنت", "intent": "search_buy"}
+{"text": "عايز اشتري 5 طن حديد تسليح", "intent": "search_buy"}
+{"text": "محتاج خشب", "intent": "search_buy"}
+{"text": "محتاج اسمنت السويس", "intent": "search_buy"}
+{"text": "محتاج زلط", "intent": "search_buy"}
+{"text": "محتاج طوب احمر", "intent": "search_buy"}
+{"text": "محتاج اسمنت ابيض", "intent": "search_buy"}
+{"text": "محتاج طوب اسمنتي", "intent": "search_buy"}
+{"text": "دورلي على سيراميك", "intent": "search_buy"}
+{"text": "دورلي على حديد عطية", "intent": "search_buy"}
+{"text": "دورلي على دهانات", "intent": "search_buy"}
+{"text": "دورلي على خشب", "intent": "search_buy"}
+{"text": "دورلي على حديد عز", "intent": "search_buy"}
+{"text": "دورلي على الومنيوم", "intent": "search_buy"}
+{"text": "فين الاقي طوب احمر", "intent": "search_buy"}
+{"text": "فين الاقي الومنيوم", "intent": "search_buy"}
+{"text": "فين الاقي نحاس", "intent": "search_buy"}
+{"text": "فين الاقي طوب اسمنتي", "intent": "search_buy"}
+{"text": "فين الاقي خشب", "intent": "search_buy"}
+{"text": "فين الاقي اسمنت", "intent": "search_buy"}
+{"text": "في حد بيبيع اسمنت المصريين", "intent": "search_buy"}
+{"text": "في حد بيبيع طوب احمر", "intent": "search_buy"}
+{"text": "في حد بيبيع طوب اسمنتي", "intent": "search_buy"}
+{"text": "في حد بيبيع الومنيوم", "intent": "search_buy"}
+{"text": "في حد بيبيع سيراميك", "intent": "search_buy"}
+{"text": "في حد بيبيع اسمنت ابيض", "intent": "search_buy"}
+{"text": "ابحث عن سيراميك في القاهره", "intent": "search_buy"}
+{"text": "ابحث عن اسمنت السويس في القاهره", "intent": "search_buy"}
+{"text": "ابحث عن الومنيوم في القاهره", "intent": "search_buy"}
+{"text": "ابحث عن اسمنت ابيض في القاهره", "intent": "search_buy"}
+{"text": "ابحث عن خشب في القاهره", "intent": "search_buy"}
+{"text": "ابحث عن حديد عز في القاهره", "intent": "search_buy"}
+{"text": "عاوز اشتري سيراميك كميه كبيره", "intent": "search_buy"}
+{"text": "عاوز اشتري زلط كميه كبيره", "intent": "search_buy"}
+{"text": "عاوز اشتري اسمنت ابيض كميه كبيره", "intent": "search_buy"}
+{"text": "عاوز اشتري حديد عطية كميه كبيره", "intent": "search_buy"}
+{"text": "عاوز اشتري اسمنت كميه كبيره", "intent": "search_buy"}
+{"text": "عاوز اشتري رمل كميه كبيره", "intent": "search_buy"}
+{"text": "فيه حديد عز للبيع", "intent": "search_buy"}
+{"text": "فيه دهانات للبيع", "intent": "search_buy"}
+{"text": "فيه زلط للبيع", "intent": "search_buy"}
+{"text": "فيه الومنيوم للبيع", "intent": "search_buy"}
+{"text": "فيه اسمنت ابيض للبيع", "intent": "search_buy"}
+{"text": "فيه خشب للبيع", "intent": "search_buy"}
+{"text": "اعرضلي اعلانات دهانات", "intent": "search_buy"}
+{"text": "اعرضلي اعلانات اسمنت", "intent": "search_buy"}
+{"text": "اعرضلي اعلانات جبس", "intent": "search_buy"}
+{"text": "اعرضلي اعلانات حديد عطية", "intent": "search_buy"}
+{"text": "اعرضلي اعلانات اسمنت السويس", "intent": "search_buy"}
+{"text": "اعرضلي اعلانات سيراميك", "intent": "search_buy"}
+{"text": "عايز اشتري اسمنت", "intent": "search_buy"}
+{"text": "عايز اشتري طوب اسمنتي", "intent": "search_buy"}
+{"text": "عايز اشتري الومنيوم", "intent": "search_buy"}
+{"text": "عايز اشتري طوب احمر", "intent": "search_buy"}
+{"text": "عايز اشتري حديد عطية", "intent": "search_buy"}
+{"text": "عايز اشتري سيراميك", "intent": "search_buy"}
+{"text": "مين عنده نحاس", "intent": "search_buy"}
+{"text": "مين عنده اسمنت", "intent": "search_buy"}
+{"text": "مين عنده الومنيوم", "intent": "search_buy"}
+{"text": "مين عنده سيراميك", "intent": "search_buy"}
+{"text": "مين عنده حديد تسليح", "intent": "search_buy"}
+{"text": "مين عنده حديد عز", "intent": "search_buy"}
+{"text": "دور على 10 طن طوب اسمنتي في الاسكندريه", "intent": "search_buy"}
+{"text": "دور على 200 كيلو حديد عز في الاسكندريه", "intent": "search_buy"}
+{"text": "دور على 100 كجم جبس في الاسكندريه", "intent": "search_buy"}
+{"text": "دور على 20 لوح حديد عز في الاسكندريه", "intent": "search_buy"}
+{"text": "دور على 10 طن حديد عز في الاسكندريه", "intent": "search_buy"}
+{"text": "دور على 5 طن الومنيوم في الاسكندريه", "intent": "search_buy"}
+{"text": "عايز ادور على خامه", "intent": "search_buy"}
+{"text": "ابحثلي عن خامه", "intent": "search_buy"}
+{"text": "عايز اشتري خامه", "intent": "search_buy"}
+{"text": "عايز ابدل زلط باسمنت السويس", "intent": "barter_swap"}
+{"text": "عايز ابدل حديد تسليح باسمنت السويس", "intent": "barter_swap"}
+{"text": "عايز ابدل طوب احمر بحديد", "intent": "barter_swap"}
+{"text": "عايز ابدل اسمنت المصريين بالومنيوم", "intent": "barter_swap"}
+{"text": "عايز ابدل حديد عطية بخشب", "intent": "barter_swap"}
+{"text": "عايز ابدل حديد بحديد عز", "intent": "barter_swap"}
+{"text": "عندي حديد وعايز مقايضه بسيراميك", "intent": "barter_swap"}
+{"text": "عندي اسمنت ابيض وعايز مقايضه بحديد عز", "intent": "barter_swap"}
+{"text": "عندي اسمنت المصريين وعايز مقايضه برمل", "intent": "barter_swap"}
+{"text": "عندي رمل وعايز مقايضه بحديد عطية", "intent": "barter_swap"}
+{"text": "عندي جبس وعايز مقايضه باسمنت ابيض", "intent": "barter_swap"}
+{"text": "عندي حديد تسليح وعايز مقايضه بطوب اسمنتي", "intent": "barter_swap"}
+{"text": "اقايض 3 طن خشب بحديد", "intent": "barter_swap"}
+{"text": "اقايض 20 لوح دهانات بحديد تسليح", "intent": "barter_swap"}
+{"text": "اقايض 1000 طوبة زلط باسمنت", "intent": "barter_swap"}
+{"text": "اقايض 50 متر حديد عز باسمنت", "intent": "barter_swap"}
+{"text": "اقايض 1000 طوبة طوب احمر بحديد عز", "intent": "barter_swap"}
+{"text": "اقايض 100 كجم اسمنت المصريين بجبس", "intent": "barter_swap"}
+{"text": "مين يبدل طوب اسمنتي برمل", "intent": "barter_swap"}
+{"text": "مين يبدل حديد باسمنت ابيض", "intent": "barter_swap"}
+{"text": "مين يبدل رمل باسمنت ابيض", "intent": "barter_swap"}
+{"text": "مين يبدل سيراميك بنحاس", "intent": "barter_swap"}
+{"text": "مين يبدل اسمنت المصريين بخشب", "intent": "barter_swap"}
+{"text": "مين يبدل حديد باسمنت المصريين", "intent": "barter_swap"}
+{"text": "ينفع اتبادل زلط مقابل طوب اسمنتي", "intent": "barter_swap"}
+{"text": "ينفع اتبادل حديد تسليح مقابل اسمنت ابيض", "intent": "barter_swap"}
+{"text": "ينفع اتبادل حديد مقابل اسمنت", "intent": "barter_swap"}
+{"text": "ينفع اتبادل اسمنت ابيض مقابل الومنيوم", "intent": "barter_swap"}
+{"text": "ينفع اتبادل حديد مقابل اسمنت المصريين", "intent": "barter_swap"}
+{"text": "ينفع اتبادل حديد عز مقابل حديد تسليح", "intent": "barter_swap"}
+{"text": "عاوز اعمل مقايضه", "intent": "barter_swap"}
+{"text": "ابدل عندي حديد تسليح بحاجه تانيه", "intent": "barter_swap"}
+{"text": "ابدل عندي رمل بحاجه تانيه", "intent": "barter_swap"}
+{"text": "ابدل عندي حديد عز بحاجه تانيه", "intent": "barter_swap"}
+{"text": "ابدل عندي اسمنت بحاجه تانيه", "intent": "barter_swap"}
+{"text": "ابدل عندي جبس بحاجه تانيه", "intent": "barter_swap"}
+{"text": "ابدل عندي طوب احمر بحاجه تانيه", "intent": "barter_swap"}
+{"text": "عرض مقايضه الومنيوم مقابل نحاس", "intent": "barter_swap"}
+{"text": "عرض مقايضه طوب اسمنتي مقابل حديد", "intent": "barter_swap"}
+{"text": "عرض مقايضه جبس مقابل حديد عطية", "intent": "barter_swap"}
+{"text": "عرض مقايضه خشب مقابل حديد عز", "intent": "barter_swap"}
+{"text": "عرض مقايضه رمل مقابل حديد تسليح", "intent": "barter_swap"}
+{"text": "عرض مقايضه جبس مقابل حديد", "intent": "barter_swap"}
+{"text": "ممكن نبدل 10 طن طوب اسمنتي بحديد عز", "intent": "barter_swap"}
+{"text": "ممكن نبدل 20 لوح خشب باسمنت", "intent": "barter_swap"}
+{"text": "ممكن نبدل 50 متر اسمنت ابيض بخشب", "intent": "barter_swap"}
+{"text": "ممكن نبدل 1000 طوبة طوب احمر باسمنت ابيض", "intent": "barter_swap"}
+{"text": "ممكن نبدل 200 كيلو زلط بخشب", "intent": "barter_swap"}
+{"text": "ممكن نبدل 100 كجم حديد تسليح بخشب", "intent": "barter_swap"}
+{"text": "عندي نحاس وعايز الومنيوم بدله", "intent": "barter_swap"}
+{"text": "عندي سيراميك وعايز حديد تسليح بدله", "intent": "barter_swap"}
+{"text": "عندي حديد وعايز الومنيوم بدله", "intent": "barter_swap"}
+{"text": "عندي طوب احمر وعايز جبس بدله", "intent": "barter_swap"}
+{"text": "عندي اسمنت ابيض وعايز سيراميك بدله", "intent": "barter_swap"}
+{"text": "عندي اسمنت السويس وعايز حديد عز بدله", "intent": "barter_swap"}
+{"text": "عدل السعر", "intent": "edit"}
+{"text": "غير الكميه", "intent": "edit"}
+{"text": "عايز اعدل الاعلان", "intent": "edit"}
+{"text": "غلطت في المدينه", "intent": "edit"}
+{"text": "اغير الحاله", "intent": "edit"}
+{"text": "تعديل", "intent": "edit"}
+{"text": "لا عدلها", "intent": "edit"}
+{"text": "خليها 30 متر مكعب", "intent": "edit"}
+{"text": "خليها 5 طن", "intent": "edit"}
+{"text": "خليها 200 كيلو", "intent": "edit"}
+{"text": "خليها 1000 طوبة", "intent": "edit"}
+{"text": "خليها 10 طن", "intent": "edit"}
+{"text": "خليها 3 طن", "intent": "edit"}
+{"text": "غير السعر ل900", "intent": "edit"}
+{"text": "غير السعر ل120", "intent": "edit"}
+{"text": "غير السعر ل45000", "intent": "edit"}
+{"text": "غير السعر ل2500", "intent": "edit"}
+{"text": "غير السعر ل37000", "intent": "edit"}
+{"text": "غير السعر ل38500", "intent": "edit"}
+{"text": "عدل الخامه", "intent": "edit"}
+{"text": "مش ده السعر الصح", "intent": "edit"}
+{"text": "غيرلي رقم التليفون", "intent": "edit"}
+{"text": "الغي", "intent": "cancel"}
+{"text": "كنسل", "intent": "cancel"}
+{"text": "سيبك من الموضوع", "intent": "cancel"}
+{"text": "مش عايز اكمل", "intent": "cancel"}
+{"text": "وقف", "intent": "cancel"}
+{"text": "لا خلاص", "intent": "cancel"}
+{"text": "الغاء الاعلان", "intent": "cancel"}
+{"text": "ارجع من الاول", "intent": "cancel"}
+{"text": "مش عاوز خلاص", "intent": "cancel"}
+{"text": "بلاش", "intent": "cancel"}
+{"text": "خلاص مش عايز", "intent": "cancel"}
+{"text": "وقف العمليه دي", "intent": "cancel"}
+{"text": "انسي", "intent": "cancel"}
+{"text": "السلام عليكم", "intent": "greeting"}
+{"text": "اهلا", "intent": "greeting"}
+{"text": "صباح الخير", "intent": "greeting"}
+{"text": "ازيك", "intent": "greeting"}
+{"text": "هاي", "intent": "greeting"}
+{"text": "مساء الخير", "intent": "greeting"}
+{"text": "هلا والله", "intent": "greeting"}
+{"text": "ايه الاخبار", "intent": "greeting"}
+{"text": "سلام", "intent": "greeting"}
+{"text": "نورت", "intent": "greeting"}
+{"text": "اهلا بيك", "intent": "greeting"}
+{"text": "يا هلا", "intent": "greeting"}
+{"text": "مرحبا", "intent": "greeting"}
+{"text": "شكرا", "intent": "thanks"}
+{"text": "تسلم", "intent": "thanks"}
+{"text": "متشكر جدا", "intent": "thanks"}
+{"text": "ربنا يكرمك", "intent": "thanks"}
+{"text": "جزاك الله خيرا", "intent": "thanks"}
+{"text": "تمام شكرا", "intent": "thanks"}
+{"text": "ميرسي", "intent": "thanks"}
+{"text": "شكرا ليك يا باشا", "intent": "thanks"}
+{"text": "تسلم ايدك", "intent": "thanks"}
+{"text": "الف شكر", "intent": "thanks"}
+{"text": "كتر خيرك", "intent": "thanks"}
+{"text": "اعمل ايه", "intent": "help"}
+{"text": "ايه اللي تقدر تعمله", "intent": "help"}
+{"text": "ساعدني", "intent": "help"}
+{"text": "مش فاهم ازاي استخدم", "intent": "help"}
+{"text": "انت بتعمل ايه", "intent": "help"}
+{"text": "عايز مساعده", "intent": "help"}
+{"text": "الاوامر", "intent": "help"}
+{"text": "فين التعليمات", "intent": "help"}
+{"text": "تقدر تساعدني في ايه", "intent": "help"}
+{"text": "اشرحلي ازاي اشتغل", "intent": "help"}
+{"text": "ممكن مساعده", "intent": "help"}
+{"text": "الجو عامل ايه", "intent": "out_of_scope"}
+{"text": "احكيلي نكته", "intent": "out_of_scope"}
+{"text": "مين فاز في ماتش الاهلي", "intent": "out_of_scope"}
+{"text": "ايه رايك في السياسه", "intent": "out_of_scope"}
+{"text": "اكتبلي كود بايثون", "intent": "out_of_scope"}
+{"text": "سعر الدولار كام", "intent": "out_of_scope"}
+{"text": "احجزلي تذكره طيران", "intent": "out_of_scope"}
+{"text": "ايه افضل مطعم", "intent": "out_of_scope"}
+{"text": "اشتريلي موبايل", "intent": "out_of_scope"}
+{"text": "قولي وصفه كشري", "intent": "out_of_scope"}
+{"text": "عاصمه فرنسا ايه", "intent": "out_of_scope"}
+{"text": "سعر الدهب النهارده", "intent": "out_of_scope"}
+{"text": "سعر البنزين كام", "intent": "out_of_scope"}
+{"text": "ترجملي الجمله دي", "intent": "out_of_scope"}
+{"text": "عايز اتعلم انجليزي", "intent": "out_of_scope"}
+{"text": "ايه اخبار الكوره", "intent": "out_of_scope"}
