@@ -1,0 +1,17 @@
+name: apply8
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -oq *small8.zip
+          rm -f *small8.zip
+          git config user.name "waledlagmy00991"
+          git config user.email "waledlagmy00991@users.noreply.github.com"
+          git add -A
+          git commit -m "Add private non-validated vision hint behind VISION_HINT flag"
+          git push
