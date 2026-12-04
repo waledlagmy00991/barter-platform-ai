@@ -1,0 +1,17 @@
+name: apply
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -oq *small9.zip
+          rm -f *small9.zip
+          git config user.name waled
+          git config user.email waled@users.noreply.github.com
+          git add -A
+          git commit -m "Bot: vision off by default, photos only through the hint module"
+          git push
