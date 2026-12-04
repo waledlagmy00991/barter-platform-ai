@@ -5,7 +5,7 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from integration.pipeline import analyze_ad, AR_DIGITS, parse_quantity, map_material, detect_condition
-from pricing.predict import estimate_reference, grade_from_text
+from telegram_demo.price_ref import estimate_reference, grade_from_text
 from telegram_demo.groq_provider import draft_proposal, ProviderUnavailable
 
 WELCOME=('أهلاً 👋 ابعت الخامة اللي عندك كتابة أو فويس، وأنا أظبط لك الإعلان.\n\n'
@@ -206,8 +206,8 @@ class ProposalConversation:
             out+='\n\n💰 <b>السعر المحدد منك: '+amount+' جنيه إجمالي</b>'
         if p.get('supported'):
             unit=p['price_unit'];unit_label={'طن':'للطن','كيلو':'للكيلو','متر مكعب':'للمتر المكعب','ألف':'لكل ألف'}.get(unit,'لكل '+unit)
-            if state.asking is None:out+=f"\n\n💰 <b>السعر المقترح تقديريًا: {p['fair_total_price_egp']:,.0f} جنيه إجمالي</b>"
-            else:out+=f"\nتقدير النموذج: {p['fair_total_price_egp']:,.0f} جنيه إجمالي"
+            if state.asking is None:out+=f"\n\n💰 <b>وسيط الأسعار المنشورة: {p['fair_total_price_egp']:,.0f} جنيه إجمالي</b>"
+            else:out+=f"\nوسيط الأسعار المنشورة: {p['fair_total_price_egp']:,.0f} جنيه إجمالي"
             out+=f"\n{p['fair_unit_price_egp']:,.0f} جنيه {escape(unit_label)}"
             note='مرجع أسعار منشورة، مش سوق مباشر'
             if p.get('grade_is_default'):note+=' · درجة افتراضية: '+str(p['grade_used'])
@@ -216,7 +216,7 @@ class ProposalConversation:
         else:
             reason=str(p.get('reason',''))
             note='محتاج بيانات أنسب عشان أقترح سعر موثوق.'
-            if 'quantity_unit' in reason:note='مفيش تقدير للوحدة دي، ومش هفترض وزنها.'
+            if 'unit' in reason:note='مفيش تقدير للوحدة دي، ومش هفترض وزنها.'
             elif 'condition' in reason:note='مفيش بيانات كفاية للحالة دي.'
             elif 'range' in reason:note='التقدير خارج نطاق الأسعار المرصودة، فمش هعرضه.'
             out+='\n\n💰 <b>السعر المقترح: غير متاح</b>\n'+note

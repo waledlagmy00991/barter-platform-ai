@@ -4,8 +4,7 @@ import math
 import pytest
 from fastapi.testclient import TestClient
 from integration import api
-from integration.pipeline import analyze_ad, parse_quantity, verify_image, detect_condition
-from pricing.predict import evaluate_ask, fair_price
+from integration.pipeline import analyze_ad, parse_quantity, verify_image, detect_condition, check_ask
 
 client=TestClient(api.app)
 
@@ -76,59 +75,56 @@ def test_longest_condition_phrase_survives_conservative_guard():
     assert detect_condition('خشب شبه جديد')=='مستعمل'
 
 
-def test_unknown_condition_cannot_become_new_price_verdict():
+def test_unknown_condition_cannot_become_new_price_position():
     result=analyze_ad('عندي ٣٠ طن حديد تسليح في العاشر من رمضان',asking_total_price=1900000)
     assert result['entities']['condition_detected'] is None
-    assert result['pricing']['reason']=='condition_unknown'
-    assert result['pricing']['verdict'] is None
-    assert result['pricing']['is_fair'] is None
-    assert result['pricing']['fair_total_price_egp'] is None
-    assert result['pricing']['reference_price_unit']=='طن'
+    assert result['pricing']['position']=='cannot_say'
+    assert result['pricing']['reason'].startswith('condition')
+    assert result['pricing']['band'] is None
     assert result['production_ready'] is False
 
 
 def test_bag_weight_is_not_assumed():
-    result=evaluate_ask('أسمنت','جديد',None,50,150000,quantity_unit='شيكارة')
-    assert result['verdict'] is None
-    assert result['fair_total_price_egp'] is None
-    assert result['reason']=='quantity_unit_missing_or_unsupported'
+    result=check_ask('أسمنت','جديد',50,'شيكارة',150000)
+    assert result['position']=='cannot_say'
+    assert result['band'] is None
 
 
 def test_missing_unit_is_not_assumed():
-    result=evaluate_ask('حديد تسليح','جديد',None,10,400000)
-    assert result['verdict'] is None
+    assert check_ask('حديد تسليح','جديد',10,None,400000)['position']=='cannot_say'
 
 
-def test_cubic_metres_not_linear_metres():
-    result=evaluate_ask('خشب زان','جديد',None,10,400000,quantity_unit='متر')
-    assert result['verdict'] is None
+def test_linear_metres_are_not_cubic_metres():
+    assert check_ask('رمل','جديد',10,'متر',400000)['position']=='cannot_say'
 
 
-def test_kg_to_tonne_conversion_is_explicit():
-    unit=fair_price('حديد تسليح','جديد')
-    result=evaluate_ask('حديد تسليح','جديد',None,1000,unit,quantity_unit='كيلو')
-    assert result['pricing_quantity']==1.0
-    assert result['price_unit']=='طن'
-    assert result['input_quantity_unit']=='كيلو'
-    assert result['verdict']=='عادل'
+def test_kg_is_not_silently_converted_to_tonnes():
+    result=check_ask('حديد تسليح','جديد',1000,'كيلو',39000)
+    assert result['position']=='cannot_say'
 
 
-def test_generic_material_assumption_cannot_issue_verdict():
-    result=evaluate_ask('حديد تسليح','جديد',None,10,400000,quantity_unit='طن',material_confirmed=False)
-    assert result['reason']=='material_assumed'
-    assert result['verdict'] is None
+def test_generic_material_assumption_cannot_issue_position():
+    result=check_ask('حديد تسليح','جديد',10,'طن',400000,material_confirmed=False)
+    assert result['position']=='cannot_say'
+    assert 'material' in result['reason']
 
 
-@pytest.mark.parametrize('condition',[None,'مستعمل','صدأ'])
-def test_unsupported_condition_cannot_bypass_low_level_guard(condition):
-    with pytest.raises(ValueError):
-        fair_price('حديد تسليح',condition)
+def test_known_slice_returns_neutral_position_not_verdict():
+    result=check_ask('حديد تسليح','جديد',30,'طن',1200000)
+    assert result['position'] in ('below_published_band','within_published_band','above_published_band')
+    assert 'verdict' not in result and 'is_fair' not in result
+    assert result['band']['rows']>=2
+
+
+def test_scrap_condition_does_not_borrow_new_band():
+    result=check_ask('حديد تسليح','هالك',30,'طن',1200000)
+    assert result['position']=='cannot_say'
 
 
 @pytest.mark.parametrize('quantity',[0,-5,True,float('inf'),float('nan')])
 def test_invalid_quantity_rejected(quantity):
     with pytest.raises(ValueError):
-        evaluate_ask('حديد تسليح','جديد',None,quantity,5000,quantity_unit='طن')
+        check_ask('حديد تسليح','جديد',quantity,'طن',5000)
 
 
 @pytest.mark.parametrize('text',['-٥ طن','5e10 طن','1,000 طن','1٬000 طن','9'*400+' طن'])

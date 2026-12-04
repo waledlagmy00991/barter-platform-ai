@@ -33,7 +33,7 @@ def test_one_question_at_a_time_and_memory(c):
 def test_material_clarification_preserves_quantity_location(c):
     assert 'الخامة إيه' in c.reply(1,'عندي ٣٠ طن حديد جديد في القاهرة')
     assert 'رقم تواصل' in c.reply(1,'حديد تسليح')
-    assert '1,158,733' in c.reply(1,'بدون رقم')
+    assert '1,188,000' in c.reply(1,'بدون رقم')
 
 def test_contact_explicit_and_not_sent_to_llm(c,monkeypatch):
     calls=[]
@@ -73,7 +73,7 @@ def test_edit_quantity_reprices_and_keeps_contact(c):
     c.reply(1,'عندي ٣٠ طن حديد تسليح جديد في القاهرة');c.reply(1,'01012345678')
     action(c,'edit_quantity')
     card=c.reply(1,'١٠ طن')
-    assert '10 طن' in card and '01012345678' in card and '386,244' in card
+    assert '10 طن' in card and '01012345678' in card and '396,000' in card
 
 def test_stale_callback_cannot_mutate(c):
     complete(c);old=c.sessions[1].revision
@@ -92,7 +92,7 @@ def test_manual_price_is_labeled_user_choice(c):
     complete(c);action(c,'edit_asking')
     assert 'الإجمالي' in c.reply(1,'40000 للطن')
     card=c.reply(1,'١٢٠٠٠٠٠')
-    assert 'السعر المحدد منك' in card and 'تقدير النموذج' in card
+    assert 'السعر المحدد منك' in card and 'وسيط الأسعار المنشورة' in card
 
 def test_html_is_escaped_for_manual_title(c):
     complete(c);action(c,'edit_title')
@@ -107,7 +107,7 @@ def test_no_llm_until_voice_and_fields_confirmed(c):
     c.voice_preview(1,'عندي ٣٠ طن حديد تسليح جديد')
     assert action(c,'voice_yes')=='الخامة موجودة فين؟'
     assert 'رقم تواصل' in c.reply(1,'القاهرة')
-    assert 'السعر المقترح' in action(c,'skip_phone')
+    assert 'وسيط الأسعار المنشورة' in action(c,'skip_phone')
 
 def test_callbacks_owner_only_before_ack_or_model(monkeypatch):
     monkeypatch.setattr(server,'SECRET','test-secret');monkeypatch.setattr(server,'OWNER','123')

@@ -16,34 +16,34 @@ def legacy_ner_for_legacy_conversation(monkeypatch):
 
 def test_start_discloses_approach_and_simulation():
     out=Conversation().reply(1,'/start')
-    assert 'FAISS' in out and 'محاكاة' in out and 'مش موديل محادثة' in out
+    assert 'أسعار منشورة' in out and 'محاكاة' in out and 'مش موديل محادثة' in out
 
 
 def test_price_multiturn():
     c=Conversation()
     assert 'إجمالي' in c.reply(1,'/price عندي ٣٠ طن حديد تسليح جديد في القاهرة')
     out=c.reply(1,'1200000')
-    assert '1,200,000' in out and '1,158,733' in out
-    assert 'مش سعر سوق مباشر' in out
+    assert '1,200,000' in out and '39,600' in out
+    assert 'داخل نطاق الأسعار المنشورة' in out and 'مش سعر صفقات' in out
 
 
 def test_missing_condition_not_assumed():
     c=Conversation()
     assert 'حالة الخامة' in c.reply(1,'/price عندي ٣٠ طن حديد تسليح في القاهرة')
     assert 'إجمالي' in c.reply(1,'مستعمل')
-    assert 'condition_unsupported' in c.reply(1,'1200000')
+    assert 'condition' in c.reply(1,'1200000')
 
 
 def test_kg_conversion():
     c=Conversation()
     c.reply(1,'/price عندي ٥٠ كيلو حديد خردة هالك في القاهرة')
     out=c.reply(1,'1000')
-    assert '1,024.52' in out
+    assert 'not covered' in out and 'الإجمالي' not in out.split('السبب')[0].split('\n',1)[1]
 
 
 def test_bag_mass_never_guessed():
     c=Conversation();c.reply(1,'/price عندي ٥٠ شيكارة اسمنت جديد في القاهرة')
-    assert 'quantity_unit_missing_or_unsupported' in c.reply(1,'20000')
+    assert 'شيكارة' in c.reply(1,'20000')
 
 
 def test_unknown_material_asks():
@@ -65,10 +65,9 @@ def test_two_sessions_isolated():
     assert '1,200,000' in c.reply(1,'1200000')
 
 
-def test_no_matched_demo_is_not_no_stock():
+def test_no_inventory_message():
     c=Conversation();out=c.reply(1,'عايز ٥ متر مكعب خشب زان مستعمل في القاهرة')
-    assert 'ده مش معناه' in out
-    assert 'مثال ديمو #' not in out
+    assert 'مفيش مخزون تجار متوصل' in out
 
 
 def test_auth_private_and_duplicate(monkeypatch):

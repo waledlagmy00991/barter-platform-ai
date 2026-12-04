@@ -20,13 +20,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "pricing"))
 
 import spacy  # noqa: E402
 
 # ------------------------------------------------------------------ models
 _NER = None
-_VISION = None
 
 CONDITION_KEYWORDS = {
     "هالك": "هالك", "سكراب": "هالك", "سكرابه": "هالك",
@@ -171,6 +169,48 @@ def map_material(material_text):
     return None, False
 
 
+_CATEGORY = {"طوب أحمر": "طوب", "طوب أبيض": "طوب", "بلاستيك مجروش": None}
+_COND = {"جديد": "new", "هالك": "scrap"}
+
+
+def check_ask(material, condition, qty_value, qty_unit, total_price, material_confirmed=True):
+    """Position of an asking total inside the published asking band.
+
+    Uses pricing/src/price_engine.py. It never says fair or overpriced: the
+    answer is below / within / above the published band, or cannot_say.
+    """
+    from pricing.src.pricing_api import handle_check
+    if isinstance(qty_value, bool) or not math.isfinite(float(qty_value)) or float(qty_value) <= 0:
+        raise ValueError("quantity must be finite and positive")
+    out = {"position": "cannot_say", "reason": "", "asking_total_price_egp": total_price,
+           "asking_unit_price_egp": None, "unit": qty_unit, "band": None,
+           "basis": "published asking prices, not transaction prices"}
+    if not material_confirmed:
+        out["reason"] = "generic material word: confirm the material before any price position"
+        return out
+    if condition not in _COND:
+        out["reason"] = "condition missing or unsupported: no price position"
+        return out
+    if not qty_unit:
+        out["reason"] = "quantity unit missing: cannot convert the total to a unit price"
+        return out
+    category = _CATEGORY.get(material, material)
+    if category is None:
+        out["reason"] = "material has no published price slice"
+        return out
+    unit_price = float(total_price) / float(qty_value)
+    out["asking_unit_price_egp"] = round(unit_price, 2)
+    status, body = handle_check({"category": category, "unit": qty_unit,
+                                 "price": unit_price, "condition": _COND[condition]})
+    if status != 200:
+        out["reason"] = body.get("error", "bad request")
+        return out
+    out["position"] = body["position"]
+    out["reason"] = body.get("reason", "")
+    out["band"] = body.get("band") if body["position"] != "cannot_say" else None
+    return out
+
+
 def analyze_ad(text, asking_total_price=None, image_path=None):
     """Full pipeline: text (+ optional price, + optional image) -> JSON."""
     if not isinstance(text, str) or not text.strip() or len(text) > 10000:
@@ -247,13 +287,11 @@ def analyze_ad(text, asking_total_price=None, image_path=None):
 
     if asking_total_price is not None:
         if material and qty_value:
-            from pricing.predict import evaluate_ask
             if condition is None:
                 result["warnings"].append(
-                    "حالة الخامة غير مذكورة؛ مش هنفترض إنها جديدة ومش هنصدر حكم تسعير")
-            result["pricing"] = evaluate_ask(
-                material, condition, location,
-                qty_value, asking_total_price, quantity_unit=qty_unit,
+                    "حالة الخامة غير مذكورة؛ مش هنفترض إنها جديدة ومش هنصدر موقع سعر")
+            result["pricing"] = check_ask(
+                material, condition, qty_value, qty_unit, asking_total_price,
                 material_confirmed=not assumed_material)
             if assumed_material:
                 result["warnings"].append(
@@ -269,8 +307,7 @@ def analyze_ad(text, asking_total_price=None, image_path=None):
 
 
 def verify_image(image_path, expected_material=None):
-    """Run the YOLOv8 model on an ad photo and compare with the NLP result."""
-    global _VISION
+    """Image check. Blocked while the vision execution status is not released; the current model is not wired in."""
     status_path = ROOT / 'vision/evaluation/execution_status.json'
     try:
         state = json.loads(status_path.read_text()).get('state')
@@ -282,43 +319,7 @@ def verify_image(image_path, expected_material=None):
                 'confidence': None, 'match': None,
                 'visual_condition_supported': False, 'production_validated': False,
                 'note': 'التحقق بالصور متوقف لتدقيق سلامة البيانات. لا قبول أو رفض تلقائي، ولا كشف بصري معتمد للحالة.'}
-    weights = ROOT / "vision" / "models" / "material_v2_best.pt"
-    if not weights.exists():
-        return {"available": False,
-                "note": "نموذج الرؤية غير مدرّب بعد"}
-    if _VISION is None:
-        from ultralytics import YOLO
-        _VISION = YOLO(str(weights))
-    preds = _VISION.predict(str(image_path), verbose=False)[0]
-    if not len(preds.boxes):
-        return {"available": True, "detected": None,
-                "match": None, "note": "لم يتم رصد خامة في الصورة"}
-    box = max(preds.boxes, key=lambda b: float(b.conf))
-    cls = preds.names[int(box.cls)]
-    conf = round(float(box.conf), 3)
-    detected_material = cls.split("_")[0]
-    match = None
-    if expected_material:
-        mat_map = {
-            "steel_rebar": "حديد تسليح", "steel_sheet": "صاج",
-            "steel_sections": "قطاعات حديد", "steel_pipes": "مواسير حديد",
-            "steel_scrap": "حديد خردة", "steel": "حديد",
-            "wood_zan": "خشب زان", "wood_swed": "خشب سويد", "wood": "خشب",
-            "plywood": "أبلكاش", "mdf": "MDF",
-            "plastic_jerrican": "جراكن بلاستيك",
-            "plastic_shredded": "بلاستيك مجروش",
-            "plastic_pet": "بلاستيك PET", "plastic": "بلاستيك",
-            "copper_red": "نحاس أحمر", "copper_scrap": "نحاس خردة",
-            "copper": "نحاس", "brass": "نحاس أصفر",
-            "aluminum_soft": "ألومنيوم طري",
-            "aluminum_profile": "ألومنيوم قطاعات",
-            "aluminum_shavings": "رايش ألومنيوم", "aluminum": "ألومنيوم",
-            "cement_bags": "أسمنت", "brick_red": "طوب أحمر",
-            "brick_white": "طوب أبيض", "sand": "رمل", "gravel": "زلط",
-        }
-        ar = mat_map.get(cls, mat_map.get(detected_material, detected_material))
-        match = ar in (expected_material or "") or \
-            any(ar in a for a in MATERIAL_ALIASES
-                if MATERIAL_ALIASES[a] == expected_material)
-    return {"available": True, "detected_class": cls,
-            "confidence": conf, "match": match}
+    return {'available': False, 'operational': False, 'status': 'not_wired',
+            'detected_class': None, 'confidence': None, 'match': None,
+            'visual_condition_supported': False, 'production_validated': False,
+            'note': 'نموذج الرؤية الحالي (vision/src/predict.py) دقته المقاسة مش كفاية للقرار التلقائي'}

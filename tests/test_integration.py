@@ -63,20 +63,16 @@ def test_quantity_parser():
     assert parse_quantity("تلتمية شيكارة") == (300.0, "شيكارة")
 
 
-def test_pricing_flags_overpriced():
+def test_pricing_gives_published_band_position():
     r = analyze_ad("عندي ٣٠ طن حديد تسليح جديد في العاشر من رمضان",
                    asking_total_price=1_900_000)
-    assert r["pricing"]["verdict"] == "مبالغ فيه"
-    assert not r["pricing"]["is_fair"]
+    assert r["pricing"]["position"] == "above_published_band"
 
 
-def test_pricing_accepts_fair():
-    from pricing.predict import fair_price
-    unit = fair_price("حديد تسليح", "جديد", "العاشر من رمضان", 30)
+def test_pricing_within_band():
     r = analyze_ad("عندي ٣٠ طن حديد تسليح جديد في العاشر من رمضان",
-                   asking_total_price=unit * 30 * 1.05)
-    assert r["pricing"]["verdict"] == "عادل"
-    assert r["pricing"]["is_fair"]
+                   asking_total_price=30 * 39_600)
+    assert r["pricing"]["position"] == "within_published_band"
 
 
 def test_missing_fields_warn_not_crash():
@@ -87,9 +83,9 @@ def test_missing_fields_warn_not_crash():
 
 
 def test_final_json_shape():
-    r = analyze_ad("مطلوب ٢٠ طن أسمنت في السويس", asking_total_price=50000)
+    r = analyze_ad("مطلوب ٢٠ طن أسمنت جديد في السويس", asking_total_price=80000)
     assert set(r) >= {"input_text", "entities", "pricing", "warnings"}
     assert set(r["entities"]) >= {"material_canonical", "quantity_value",
                                   "quantity_unit", "location"}
-    assert set(r["pricing"]) >= {"fair_total_price_egp", "verdict",
-                                 "is_fair"}
+    assert set(r["pricing"]) >= {"position", "reason", "band",
+                                 "asking_unit_price_egp"}

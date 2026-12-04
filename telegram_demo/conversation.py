@@ -3,10 +3,9 @@ import re
 import time
 from dataclasses import dataclass
 from integration.pipeline import analyze_ad, AR_DIGITS
-from chatbot.chatbot import search, answer_with_template
 
 NOTICE='تجربة محاكاة فقط، مش منصة بيع فعلية ولا جاهزية إنتاجية.'
-HELP=(NOTICE+'\nأنا بحث دلالي MiniLM + FAISS وردود بقوالب، مش موديل محادثة متدرّب ولا LLM.\n'
+HELP=(NOTICE+'\nأنا مقارنة سعر بأسعار منشورة وردود بقوالب، مش موديل محادثة متدرّب ولا LLM.\n'
       'للبحث: عايز ٥ طن حديد تسليح جديد في القاهرة\n'
       'للسعر: /price عندي ٣٠ طن حديد تسليح جديد في القاهرة\n'
       'هسألك عن الإجمالي المطلوب بالجنيه. تقدير السعر تطويري، مش سعر سوق مباشر أو عرض بيع.\n'
@@ -82,22 +81,17 @@ class Conversation:
                         '، الحالة '+e['condition_detected']+'، في '+e['location']+'.\nإجمالي السعر المطلوب كام بالجنيه؟ اكتب الإجمالي فقط، مش سعر الوحدة.')
             state.pending=''
             p=result['pricing']
-            if not p or not p.get('supported'):
-                return (NOTICE+'\nمش هطلع حكم سعر للتركيبة أو الوحدة دي. السبب: '+str((p or {}).get('reason','missing_fields'))+
+            if not p or p.get('position')=='cannot_say':
+                return (NOTICE+'\nمش هطلع موقع سعر للتركيبة أو الوحدة دي. السبب: '+str((p or {}).get('reason','missing_fields'))+
                         '\nمش بنفترض وزن الشيكارة ولا بنحوّل الحجم لوزن. ابدأ /price بوصف جديد لو عايز تغيّره.')
-            return (NOTICE+'\nتقدير موديل تطويري من أسعار مصرية منشورة محفوظة، مش سعر سوق مباشر.\n'
+            pos={'below_published_band':'أقل من نطاق الأسعار المنشورة','within_published_band':'داخل نطاق الأسعار المنشورة','above_published_band':'أعلى من نطاق الأسعار المنشورة'}[p['position']]
+            b=p['band']
+            return (NOTICE+'\nمقارنة بأسعار مطلوبة منشورة، مش سعر صفقات.\n'
                     f"الخامة: {e['material_canonical']}، الحالة المذكورة: {e['condition_detected']}\n"
                     f"الكمية: {e['quantity_value']:g} {e['quantity_unit']}\n"
-                    f"مرجع الموديل للوحدة: {p['fair_unit_price_egp']:,.2f} جنيه/{p['price_unit']}\n"
-                    f"إجمالي مرجع الموديل: {p['fair_total_price_egp']:,.2f} جنيه\n"
-                    f"الإجمالي اللي دخلته: {p['asking_total_price_egp']:,.2f} جنيه\n"
-                    f"المقارنة داخل التجربة: {p['verdict']} بالنسبة لمرجع الموديل فقط، مش إثبات عدالة السعر.\n"
-                    'الحالة والمكان مش متحققين ميدانيًا. دقة معاملات حقيقية مش مثبتة. /reset لطلب جديد.')
+                    f"النطاق المنشور للوحدة: {b['p10_egp']:,.0f} إلى {b['p90_egp']:,.0f} جنيه/{p['unit']} (وسيط {b['median_egp']:,.0f}، {b['rows']} أسعار)\n"
+                    f"الإجمالي اللي دخلته: {p['asking_total_price_egp']:,.2f} جنيه ({p['asking_unit_price_egp']:,.0f} للوحدة)\n"
+                    f"الموقع: {pos}. ده مش حكم إن السعر عادل أو غالي.\n"
+                    'الحالة والمكان مش متحققين ميدانيًا. /reset لطلب جديد.')
         state.pending=''
-        candidates=search(state.text,k=20)
-        matches=[m for m in candidates if m.get('material')==e['material_canonical'] and m.get('condition')==e['condition_detected'] and m.get('location')==e['location']][:2]
-        if not matches:
-            return (NOTICE+'\nمفيش مثال مولّد مطابق للخامة والحالة والمكان دول في عينة الديمو. ده مش معناه إن الخامة مش موجودة في السوق.\n'
-                    'مفيش مخزون تجار متوصل ولا طلب اتسجل. /reset لطلب جديد أو /price لاختبار السعر.')
-        response=answer_with_template(state.text,matches)
-        return NOTICE+'\n'+response+'\nالأمثلة ممكن تختلف عن الكمية المطلوبة. لو عايز تختبر السعر ابدأ /price مع الوصف.'
+        return (NOTICE+'\nمفيش مخزون تجار متوصل، فمفيش عروض أعرضها. لو عايز تقارن سعر ابدأ /price مع الوصف.')

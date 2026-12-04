@@ -4,7 +4,7 @@ os.environ['BARTER_EMBEDDING_BACKEND']='onnx'
 from fastapi.testclient import TestClient
 from telegram_demo import proposals,server
 from integration.pipeline import analyze_ad,map_material
-from pricing.predict import estimate_reference,grade_from_text
+from telegram_demo.price_ref import estimate_reference,grade_from_text
 
 def fake_draft(original,facts):
     return dict(title=facts['material_raw'],description=original,evidence=[original],issues=[],consistency='consistent')
@@ -16,15 +16,15 @@ def test_user_model_separate_quantity_unit():
 def test_copper_scrap_not_iron():
     assert map_material('نحاس خردة')==('نحاس',False)
     p=estimate_reference('نحاس','هالك','المنصورة',50,quantity_unit='كيلو')
-    assert p['grade_used']=='خردة' and 14000<p['fair_total_price_egp']<24000
+    assert p['supported'] is False and p['fair_total_price_egp'] is None
 
 def test_feature_price_no_ask(monkeypatch):
     monkeypatch.setattr(proposals,'draft_proposal',fake_draft)
     c=proposals.ProposalConversation()
     assert 'رقم تواصل' in c.reply(1,'عندي ٣٠ طن حديد تسليح جديد في القاهرة')
     r=c.reply(1,'بدون رقم')
-    assert '1,158,733' in r and 'السعر المحدد منك' not in r
-    assert 'مش سوق مباشر' in r and 'افتراضية' in r
+    assert '1,188,000' in r and 'السعر المحدد منك' not in r
+    assert 'مش سوق مباشر' in r
     assert 'التفاصيل المستخرجة' not in r and 'مسودة' not in r and len(r)<700
 
 def test_missing_no_provider(monkeypatch):
@@ -56,7 +56,7 @@ def test_voice_requires_confirmation(monkeypatch):
     out=c.voice_preview(1,'عندي ٣٠ طن حديد تسليح جديد في القاهرة')
     assert not called and 'سمعته صح' in out
     assert 'رقم تواصل' in c.reply(1,'تأكيد') and not called
-    assert 'السعر المقترح' in c.reply(1,'بدون رقم') and len(called)==1
+    assert 'وسيط الأسعار المنشورة' in c.reply(1,'بدون رقم') and len(called)==1
 
 def test_different_material_rejected(monkeypatch):
     def bad(*a):return dict(title='نحاس',description='نحاس جديد في القاهرة',evidence=['القاهرة'],issues=[],consistency='consistent')
@@ -65,7 +65,7 @@ def test_different_material_rejected(monkeypatch):
     assert 'مطابقة لتفاصيلك' in c.reply(1,'بدون رقم')
 
 def test_explicit_brand_only():
-    assert grade_from_text('حديد تسليح','جديد','عندي ٣٠ طن حديد تسليح عز جديد في القاهرة')=='عز'
+    assert grade_from_text('حديد تسليح','جديد','عندي ٣٠ طن حديد عز جديد في القاهرة')=='حديد عز'
     assert grade_from_text('حديد تسليح','جديد','عندي ٣٠ طن حديد تسليح جديد في القاهرة') is None
 
 def test_unauthorized_voice_never_downloads(monkeypatch):
@@ -105,7 +105,7 @@ def test_owner_voice_retry_and_confirmation_stage(monkeypatch):
     payload={'update_id':998877,'message':{'chat':{'id':123,'type':'private'},'from':{'id':123},'voice':{'file_id':'fixture','duration':4,'file_size':3451}}}
     assert c.post('/telegram/webhook',json=payload,headers=headers).status_code==200
     assert len(sends)==len(downloads)==len(transcriptions)==1
-    assert 'سمعته صح' in sends[0]['text'] and 'السعر المقترح' not in sends[0]['text']
+    assert 'سمعته صح' in sends[0]['text'] and 'وسيط الأسعار المنشورة' not in sends[0]['text']
     assert c.post('/telegram/webhook',json=payload,headers=headers).status_code==200
     assert len(sends)==len(downloads)==len(transcriptions)==1
 
@@ -132,4 +132,4 @@ def test_explicit_asking_total_is_compared_without_guessing_basis(monkeypatch):
     c=proposals.ProposalConversation()
     c.reply(1,'عندي ٣٠ طن حديد تسليح جديد في القاهرة بإجمالي ١٢٠٠٠٠٠ جنيه')
     out=c.reply(1,'بدون رقم')
-    assert '1,200,000' in out and 'السعر المحدد منك' in out and 'تقدير النموذج' in out
+    assert '1,200,000' in out and 'السعر المحدد منك' in out and 'وسيط الأسعار المنشورة' in out
