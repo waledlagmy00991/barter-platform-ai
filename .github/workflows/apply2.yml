@@ -1,0 +1,18 @@
+name: apply2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply staged bundle
+        run: |
+          set -euo pipefail
+          for z in *small2.zip; do unzip -o "$z" -d .; rm -f "$z"; done
+          git config user.name waledlagmy00991
+          git config user.email waledlagmy00991@users.noreply.github.com
+          git add -A
+          git commit -m "Ship the pricing evaluation metrics and let the evaluator create them"
+          git push
