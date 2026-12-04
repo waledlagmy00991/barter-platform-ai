@@ -12,6 +12,7 @@ import httpx
 os.environ.setdefault('BARTER_NER_PATH',str(__import__('pathlib').Path(__file__).resolve().parent.parent/'ner'/'user_model'))
 from telegram_demo.proposals import ProposalConversation as Conversation
 from telegram_demo.groq_provider import transcribe, ProviderUnavailable
+from telegram_demo import vision_gate
 
 app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
 conversation=Conversation()
@@ -29,7 +30,8 @@ def health():
     return {'status':'test_simulation','production_ready':False,'vision_enabled':False,
             'private_tester_only':True,'configured':bool(TOKEN and SECRET and OWNER and os.getenv('GROQ_API_KEY')),
             'chatbot':'user_spacy_NER_Groq_draft_pricing_reference','generative_llm':bool(os.getenv('GROQ_API_KEY')),
-            'voice_enabled':bool(os.getenv('GROQ_API_KEY')),'price_is_live_market':False,'ui_version':'natural-chat-v3'}
+            'voice_enabled':bool(os.getenv('GROQ_API_KEY')),'price_is_live_market':False,'ui_version':'vision-photo-v4',
+            'vision_enabled':os.getenv('VISION_ENABLED','1')=='1','vision_model':'dinov2-small-int8 + m11 head','vision_gate':0.6}
 
 @app.middleware('http')
 async def body_limit(request,call_next):
@@ -64,6 +66,26 @@ def internal_check(payload:dict,request:Request):
             audio=base64.b64decode(payload['voice_base64'],validate=True)
             if len(audio)>9000:return JSONResponse({'error':'test_audio_too_large'},status_code=400)
             replies.append(test.voice_preview('internal-test',transcribe(audio)))
+        if payload.get('photo_base64'):
+            import base64, tempfile, os as _os
+            try:
+                raw=base64.b64decode(payload['photo_base64'],validate=True)
+            except Exception:
+                return JSONResponse({'error':'invalid_photo'},status_code=400)
+            if not raw or len(raw)>8_000_000:return JSONResponse({'error':'photo_too_large'},status_code=400)
+            try:
+                with tempfile.NamedTemporaryFile(suffix='.jpg',delete=False) as fh:
+                    fh.write(raw); path=fh.name
+                try:
+                    label,prob=vision_gate.classify(path)
+                finally:
+                    try:_os.unlink(path)
+                    except OSError:pass
+                replies.append(str(test.photo('internal-test',label,prob)))
+                cards.append({'photo':{'label':label,'probability':round(prob,4)}})
+            except Exception:
+                replies.append(str(test.photo('internal-test',None,0.0,unavailable=True)))
+                cards.append({'photo':{'label':None,'probability':None,'error':'vision_unavailable'}})
         for text in messages:
             if isinstance(text,dict) and isinstance(text.get('action'),str):
                 state=test.sessions.get('internal-test')
@@ -102,6 +124,7 @@ def webhook(payload:dict,request:Request):
         old=copy.deepcopy(conversation.sessions.get(state_key))
         try:
             voice=msg.get('voice')
+            photos=msg.get('photo') or []
             if callback:
                 # Stop the client spinner before a possible provider call.
                 try:
@@ -109,6 +132,24 @@ def webhook(payload:dict,request:Request):
                         client.post('https://api.telegram.org/bot'+TOKEN+'/answerCallbackQuery',json={'callback_query_id':callback.get('id','')})
                 except httpx.HTTPError:pass
                 response=conversation.callback(state_key,callback.get('data',''))
+            elif photos:
+                best=max(photos,key=lambda p:(p.get('width',0)*p.get('height',0),p.get('file_size',0)))
+                if os.getenv('VISION_ENABLED','1')!='1':
+                    response=conversation.photo(state_key,None,0.0,unavailable=True)
+                else:
+                    try:
+                        raw=download_photo(best.get('file_id',''))
+                        import tempfile
+                        with tempfile.NamedTemporaryFile(suffix='.jpg',delete=False) as fh:
+                            fh.write(raw); path=fh.name
+                        try:
+                            label,prob=vision_gate.classify(path)
+                        finally:
+                            try: os.unlink(path)
+                            except OSError: pass
+                        response=conversation.photo(state_key,label,prob)
+                    except Exception:
+                        response=conversation.photo(state_key,None,0.0,unavailable=True)
             elif voice:
                 duration=voice.get('duration',999)
                 size=voice.get('file_size',0)
@@ -153,24 +194,33 @@ def webhook(payload:dict,request:Request):
     return {'ok':True}
 
 
-def download_voice(file_id):
-    """Read a bounded Telegram-owned audio object. Never log token URLs."""
+def _download(file_id, max_bytes, kind):
+    """Read a bounded Telegram-owned object. Never log token URLs."""
     import re
-    if not isinstance(file_id,str) or not file_id or len(file_id)>512:raise ValueError('bad_voice')
+    if not isinstance(file_id,str) or not file_id or len(file_id)>512:raise ValueError('bad_'+kind)
     try:
         with httpx.Client(timeout=20) as client:
             r=client.get('https://api.telegram.org/bot'+TOKEN+'/getFile',params={'file_id':file_id})
-            if r.status_code!=200:raise ProviderUnavailable('telegram_audio_unavailable')
+            if r.status_code!=200:raise ProviderUnavailable('telegram_'+kind+'_unavailable')
             info=r.json().get('result',{})
             path=info.get('file_path','')
-            if not re.fullmatch(r'[A-Za-z0-9_./-]+',path) or '..' in path or info.get('file_size',0)>5_000_000:
-                raise ValueError('bad_voice_file')
+            if not re.fullmatch(r'[A-Za-z0-9_./-]+',path) or '..' in path or info.get('file_size',0)>max_bytes:
+                raise ValueError('bad_'+kind+'_file')
             data=bytearray()
             with client.stream('GET','https://api.telegram.org/file/bot'+TOKEN+'/'+path) as stream:
-                if stream.status_code!=200:raise ProviderUnavailable('telegram_audio_unavailable')
+                if stream.status_code!=200:raise ProviderUnavailable('telegram_'+kind+'_unavailable')
                 for chunk in stream.iter_bytes():
                     data.extend(chunk)
-                    if len(data)>5_000_000:raise ValueError('voice_too_large')
+                    if len(data)>max_bytes:raise ValueError(kind+'_too_large')
             return bytes(data)
     except httpx.HTTPError:
-        raise ProviderUnavailable('telegram_audio_unavailable') from None
+        raise ProviderUnavailable('telegram_'+kind+'_unavailable') from None
+
+
+def download_photo(file_id):
+    """Largest Telegram photo size, capped so a photo can never exhaust memory."""
+    return _download(file_id, 8_000_000, 'photo')
+
+
+def download_voice(file_id):
+    return _download(file_id, 5_000_000, 'audio')
