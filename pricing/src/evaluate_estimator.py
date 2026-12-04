@@ -72,14 +72,15 @@ def main() -> None:
     sources_by_cat = df.groupby("category")["source_name"].nunique()
     core = df[df["category"].isin(sources_by_cat[sources_by_cat >= 2].index)]
     result = evaluate(core)
-    metrics = json.loads((ART / "metrics.json").read_text(encoding="utf-8"))
+    metrics_path = ART / "metrics.json"
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else {}
     metrics["shipped_estimator"] = {
         "scope": "core (categories in >= 2 sources)",
         "n_rows": int(len(core)),
         "method": "median backoff: item+unit+tier -> item+unit -> category+unit -> category",
         **result,
     }
-    (ART / "metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+    metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(metrics["shipped_estimator"], ensure_ascii=False, indent=2))
 
 

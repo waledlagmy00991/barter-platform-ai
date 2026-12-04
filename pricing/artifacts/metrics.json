@@ -1,0 +1,231 @@
+{
+  "n_rows": 154,
+  "n_categories": 16,
+  "n_sources": 5,
+  "n_items": 113,
+  "target": "log10 midpoint of published asking range",
+  "cv": "leave-one-source-out (GroupKFold on source_name), nested inner CV for the band",
+  "core": {
+    "categories": [
+      "أسمنت",
+      "جبس",
+      "حديد تسليح"
+    ],
+    "n_rows": 90,
+    "folds": [
+      {
+        "held_out_source": "banker.news",
+        "n_train": 62,
+        "n_test": 28,
+        "mae_egp": 624.678457393077,
+        "mape_pct": 23.777461400172783,
+        "baseline_mape_pct": 7.629514030046734,
+        "interval_coverage_pct": 100.0
+      },
+      {
+        "held_out_source": "busines24",
+        "n_train": 64,
+        "n_test": 26,
+        "mae_egp": 792.0245895139244,
+        "mape_pct": 7.016398364602244,
+        "baseline_mape_pct": 7.186255004041434,
+        "interval_coverage_pct": 100.0
+      },
+      {
+        "held_out_source": "borsaegy",
+        "n_train": 66,
+        "n_test": 24,
+        "mae_egp": 1223.805562399455,
+        "mape_pct": 27.528083018949772,
+        "baseline_mape_pct": 4.894956295684783,
+        "interval_coverage_pct": 95.83333333333334
+      },
+      {
+        "held_out_source": "afaq.news",
+        "n_train": 78,
+        "n_test": 12,
+        "mae_egp": 1263.34127187197,
+        "mape_pct": 3.2525328599346572,
+        "baseline_mape_pct": 3.0362613911323626,
+        "interval_coverage_pct": 100.0
+      }
+    ],
+    "mae_egp": 975.9624702946066,
+    "mape_pct": 15.393618910914864,
+    "baseline_mape_pct": 5.686746680226329,
+    "interval_coverage_pct": 98.95833333333334,
+    "per_category": {
+      "أسمنت": {
+        "count": 40,
+        "median": 11.6,
+        "mean": 11.6
+      },
+      "أسمنت أبيض": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "أسمنت تشطيبات": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "أسمنت مقاوم": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "ألومنيوم": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "ألومنيوم خردة": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "جبس": {
+        "count": 16,
+        "median": 60.8,
+        "mean": 60.2
+      },
+      "حديد تسليح": {
+        "count": 34,
+        "median": 3.9,
+        "mean": 3.5
+      },
+      "خشب": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "دهانات": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "رمل": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "رمل وزلط": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "زلط": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "سيراميك": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "طوب": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      },
+      "نحاس": {
+        "count": 0,
+        "median": NaN,
+        "mean": NaN
+      }
+    }
+  },
+  "full": {
+    "n_rows": 154,
+    "folds": [
+      {
+        "held_out_source": "banker.news",
+        "n_train": 106,
+        "n_test": 48,
+        "mae_egp": 918.0392579455656,
+        "mape_pct": 26.042097714304536,
+        "baseline_mape_pct": 15.44053582256838,
+        "interval_coverage_pct": 100.0
+      },
+      {
+        "held_out_source": "borsaegy",
+        "n_train": 109,
+        "n_test": 45,
+        "mae_egp": 1446.1774692695815,
+        "mape_pct": 122.8642188867729,
+        "baseline_mape_pct": 461.93605681712916,
+        "interval_coverage_pct": 82.22222222222221
+      },
+      {
+        "held_out_source": "busines24",
+        "n_train": 121,
+        "n_test": 33,
+        "mae_egp": 2740.9017946326762,
+        "mape_pct": 135.4195689501806,
+        "baseline_mape_pct": 130.94819660796364,
+        "interval_coverage_pct": 78.78787878787878
+      },
+      {
+        "held_out_source": "afaq.news",
+        "n_train": 127,
+        "n_test": 27,
+        "mae_egp": 67573.40362145232,
+        "mape_pct": 364.3976007563929,
+        "baseline_mape_pct": 606.5314286089573,
+        "interval_coverage_pct": 55.55555555555556
+      },
+      {
+        "held_out_source": "almalnews",
+        "n_train": 153,
+        "n_test": 1,
+        "mae_egp": 1941.7817168873107,
+        "mape_pct": 124.47318697995581,
+        "baseline_mape_pct": 135.57692307692295,
+        "interval_coverage_pct": 0.0
+      }
+    ],
+    "mape_pct": 154.63933465752135,
+    "baseline_mape_pct": 270.08662818670825,
+    "interval_coverage_pct": 63.313131313131315,
+    "single_source_categories": [
+      "أسمنت أبيض",
+      "أسمنت تشطيبات",
+      "أسمنت مقاوم",
+      "ألومنيوم",
+      "ألومنيوم خردة",
+      "خشب",
+      "دهانات",
+      "رمل",
+      "رمل وزلط",
+      "زلط",
+      "سيراميك",
+      "طوب",
+      "نحاس"
+    ]
+  },
+  "shipped_estimator": {
+    "scope": "core (categories in >= 2 sources)",
+    "n_rows": 90,
+    "method": "median backoff: item+unit+tier -> item+unit -> category+unit -> category",
+    "median_backoff": {
+      "fold_mape_pct": [
+        7.33,
+        7.18,
+        4.88,
+        2.91
+      ],
+      "mean_mape_pct": 5.58
+    },
+    "category_median": {
+      "fold_mape_pct": [
+        7.63,
+        7.19,
+        4.89,
+        3.04
+      ],
+      "mean_mape_pct": 5.69
+    }
+  }
+}
