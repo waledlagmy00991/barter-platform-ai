@@ -6,7 +6,7 @@ import uuid
 from dataclasses import dataclass, field
 from integration.pipeline import analyze_ad, AR_DIGITS, parse_quantity, map_material, detect_condition
 from telegram_demo.price_ref import estimate_reference, grade_from_text
-from telegram_demo.groq_provider import draft_proposal, ProviderUnavailable
+from telegram_demo.groq_provider import draft_proposal, converse, ProviderUnavailable
 
 WELCOME=('أهلاً 👋 ابعت الخامة اللي عندك كتابة أو فويس، وأنا أظبط لك الإعلان.\n\n'
          'دي تجربة خاصة للمراجعة، بدون نشر. السعر تقديري مش تسعير سوق مباشر. '
@@ -51,6 +51,8 @@ class State:
     grade:str=None
     asking:float=None
     confirmed:bool=False
+    last_text:str=''
+    turns:list=field(default_factory=list)
     revision:str=field(default_factory=lambda:uuid.uuid4().hex[:8])
 
 class ProposalConversation:
@@ -73,6 +75,12 @@ class ProposalConversation:
               'title':'اكتب العنوان اللي تفضله.',
               'description':'اكتب الوصف الجديد.',
               'asking':'اكتب السعر الإجمالي بالجنيه اللي تحب تعرضه، أو اختار اقتراح النموذج.'}[slot]
+        # Natural Egyptian-Arabic wording from the free Groq model; the canned line is the fallback.
+        known={k:v for k,v in (state.fields or {}).items() if v and k not in ('quantity_raw','material_raw')}
+        try:
+            phrased=converse(getattr(state,'last_text',''),known,slot,getattr(state,'turns',[]),text)
+            if phrased:state.turns=(getattr(state,'turns',[]) or [])+[{'role':'assistant','text':phrased}];text=escape(phrased)
+        except ProviderUnavailable:pass
         rows=[]
         if slot=='condition':rows=[[('جديد','set_new'),('مستعمل','set_used'),('خردة','set_scrap')]]
         if slot=='phone':rows=[[('من غير رقم','skip_phone')]]
@@ -98,6 +106,7 @@ class ProposalConversation:
                 pieces.extend(values)
         return ' '.join(x for x in pieces if x)
     def _begin(self,state,text):
+        state.last_text=text;state.turns=(getattr(state,'turns',[]) or [])+[{'role':'user','text':text}]
         state.proposal={};state.price={};state.asking=None;state.confirmed=False
         contact=phone_from(text)
         # Contact never goes to the language provider or quantity extractor.
@@ -115,6 +124,7 @@ class ProposalConversation:
         if match and float(match.group(1))>0:state.asking=float(match.group(1))
         return self._next(state)
     def _apply(self,state,slot,text):
+        state.last_text=text;state.turns=(getattr(state,'turns',[]) or [])+[{'role':'user','text':text}]
         e=state.fields
         if slot=='phone':
             if text in SKIP:state.phone='';state.contact_done=True
