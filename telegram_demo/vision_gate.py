@@ -20,20 +20,6 @@ STD = [0.229, 0.224, 0.225]
 _lock = threading.Lock()
 _state = {'session': None, 'meta': None, 'head': None, 'error': None}
 
-# Vision class -> (Arabic label shown to the seller, canonical material, generic?)
-LABELS = {
-    'aluminum': ('ألومنيوم', 'ألومنيوم', False),
-    'brass': ('نحاس أصفر', 'نحاس', False),
-    'copper': ('نحاس أحمر', 'نحاس', False),
-    'bricks': ('طوب', 'طوب أحمر', False),
-    'plain_structural_steel': ('حديد قطاعات (كمر وزوايا)', 'حديد قطاعات', False),
-    'plastics_pvc': ('بلاستيك / PVC', 'بلاستيك مجروش', False),
-    'rebar_steel': ('حديد تسليح', 'حديد تسليح', False),
-    'rusty_iron_scrap': ('حديد خردة صدئ', 'حديد خردة', False),
-    'wood_mdf_plywood': ('خشب أو MDF', None, True),
-}
-
-
 def _find(pattern):
     hits = sorted(glob.glob(os.path.join(ART, pattern)))
     return hits[-1] if hits else None
@@ -83,27 +69,38 @@ def _tensor(path, size=224):
     return a.transpose(2, 0, 1)[None].astype(np.float32)
 
 
-def classify(path):
-    """Return (class, probability) when confident, else (None, best_probability)."""
+class _Clf:
+    """Minimal stand-in for the sklearn head so integration.vision_hint.hint can use the ONNX embedding."""
+    def __init__(self, coef, intercept):
+        self.coef, self.intercept = coef, intercept
+        self.classes_ = np.arange(len(intercept))
+
+    def predict_proba(self, vec):
+        z = vec @ self.coef.T + self.intercept
+        z = z - z.max(axis=1, keepdims=True)
+        e = np.exp(z)
+        return e / e.sum(axis=1, keepdims=True)
+
+
+def embed(path):
+    """L2-normalised DINOv2 embedding (CLS + mean patch), same recipe as the m11 head."""
     if not _load():
         raise RuntimeError('vision_unavailable')
     out = _state['session'].run(None, {'pixel_values': _tensor(path)})[0]
     feat = np.concatenate([out[:, 0], out[:, 1:].mean(1)], 1)
-    feat = feat / np.linalg.norm(feat, axis=1, keepdims=True)
-    head = _state['head']
-    logits = feat @ head['coef'].T + head['intercept']
-    logits = logits - logits.max(axis=1, keepdims=True)
-    p = np.exp(logits)
-    p = (p / p.sum(axis=1, keepdims=True))[0]
-    best = int(p.argmax())
-    label = str(head['classes'][best])
-    prob = float(p[best])
-    gate = float(_state['meta'].get('gate', 0.6))
-    if prob < gate or label not in LABELS:
-        return None, prob
-    return label, prob
+    return feat / np.linalg.norm(feat, axis=1, keepdims=True)
 
 
-def describe(label, prob):
-    ar, canonical, generic = LABELS[label]
-    return ar, canonical, generic
+def head():
+    if not _load():
+        raise RuntimeError('vision_unavailable')
+    h = _state['head']
+    return {'classes': [str(c) for c in h['classes']], 'clf': _Clf(h['coef'], h['intercept']),
+            'gate': GATE, 'backbone': 'onnx'}
+
+
+def hint_for(path):
+    """Run the owner-approved hint (integration.vision_hint). No labels or gate of our own."""
+    os.environ.setdefault('VISION_HINT', '1')
+    from integration.vision_hint import hint
+    return hint(path, head=head(), embed_fn=embed)
