@@ -25,12 +25,12 @@ DRAFT_SCHEMA={'type':'object','properties':{
 class ProviderUnavailable(RuntimeError): pass
 
 
-def _post_llm(payload,timeout=10,budget=9):
+def _post_llm(payload,timeout=10,budget=9,rounds=2):
     """One chat completion, trying each free model in turn. A rate limit costs prose, so a
     429 gets one wait-and-retry round over the whole chain before we give up."""
     last='free_llm_unavailable_or_rate_limited'
     started=time.time()
-    for round_no in range(2):
+    for round_no in range(max(1,rounds)):
         rate_limited=False;wait=0.0
         for model in MODEL_CHAIN:
             remaining=budget-(time.time()-started)
@@ -81,8 +81,10 @@ def _squash(text):
 def _draft_call(payload):
     """Send the draft request, dropping a json_schema the provider refuses."""
     global _JSON_SCHEMA_OK
+    # One pass only: a 429 fails in about a second and hands over to the next model,
+    # instead of sleeping away the whole draft budget and then retrying the chain.
     try:
-        return _post_llm(payload)
+        return _post_llm(payload,rounds=1)
     except ProviderUnavailable as exc:
         if _JSON_SCHEMA_OK and 'llm_http_400' in str(exc) and ('json_schema' in str(exc) or 'response_format' in str(exc)):
             _JSON_SCHEMA_OK=False
