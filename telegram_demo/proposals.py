@@ -36,6 +36,17 @@ def phone_from(text):
     found=PHONE.findall(text.translate(AR_DIGITS))
     return re.sub(r'[\s-]','',found[0]) if len(found)==1 else None
 
+BAD_ADDRESS=('مستخدم','المستخدم')
+
+
+def bad_phrasing(text, slot):
+    """Reject model wordings that break the house rules: robot tell or a price question."""
+    if not text: return True
+    if any(w in text for w in BAD_ADDRESS): return True
+    if slot != 'asking' and ('سعر' in text or 'السعر' in text): return True
+    return False
+
+
 class Reply(str):
     def __new__(cls,text,buttons=None):
         obj=str.__new__(cls,text);obj.buttons=buttons or [];obj.parse_mode='HTML';return obj
@@ -98,7 +109,8 @@ class ProposalConversation:
         known={k:v for k,v in (state.fields or {}).items() if v and k not in ('quantity_raw','material_raw')}
         try:
             phrased=converse(getattr(state,'last_text',''),known,slot,getattr(state,'turns',[]),text)
-            if phrased:state.turns=(getattr(state,'turns',[]) or [])+[{'role':'assistant','text':phrased}];text=escape(phrased)
+            if phrased and not bad_phrasing(phrased,slot):
+                state.turns=(getattr(state,'turns',[]) or [])+[{'role':'assistant','text':phrased}];text=escape(phrased)
         except ProviderUnavailable:pass
         rows=[]
         if slot=='condition':rows=[[('جديد','set_new'),('مستعمل','set_used'),('خردة','set_scrap')]]
@@ -175,7 +187,11 @@ class ProposalConversation:
             return self._card(state)
         if slot=='condition':
             value=detect_condition(text)
-            if not value:return self._reply(state,'اختار حالة واحدة واضحة.',[[('جديد','set_new'),('مستعمل','set_used'),('خردة','set_scrap')]])
+            if not value:
+                # The seller answered, we just could not map it: ask once more, then keep their words.
+                state.cond_tries=getattr(state,'cond_tries',0)+1
+                if state.cond_tries<2:return self._reply(state,'اختار حالة واحدة واضحة.',[[('جديد','set_new'),('مستعمل','set_used'),('خردة','set_scrap')]])
+                value=re.sub(r'\s+',' ',text.strip())[:20]
             e['condition_detected']=value
             if e.get('material_canonical')=='حديد تسليح' and value=='هالك' and e.get('material_assumed_generic'):
                 e.update(material_canonical='حديد خردة',material_raw='حديد خردة',material_assumed_generic=False)
