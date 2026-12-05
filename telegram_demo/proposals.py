@@ -19,6 +19,19 @@ def analyze_ad_cached(text):
     """Same extraction, cached by text: a replayed turn must not re-run the NER model."""
     return _copy.deepcopy(_analyze_cached(text))
 
+import concurrent.futures as _cf
+
+_DRAFT_POOL=_cf.ThreadPoolExecutor(max_workers=2)
+
+def _draft_with_deadline(original,facts,deadline=20.0):
+    """A draft that hangs must not hang the seller: run it in a worker and give up on time."""
+    future=_DRAFT_POOL.submit(draft_proposal,original,facts)
+    try:
+        return future.result(timeout=deadline)
+    except _cf.TimeoutError:
+        future.cancel()
+        raise ProviderUnavailable('draft_deadline_%ds'%int(deadline)) from None
+
 DRAFT_STATS={'model_ok':0,'fallback_provider':0,'fallback_consistency':0,'reasons':{}}
 
 
@@ -325,7 +338,7 @@ class ProposalConversation:
         facts['price_mentions']=[];facts['currency_mentions']=[]
         # The seller's own words across turns are the source the draft may quote from.
         original=' '.join([t.get('text','') for t in (getattr(state,'turns',[]) or []) if t.get('role')=='user']+[state.text])
-        try:proposal=draft_proposal(original,facts)
+        try:proposal=_draft_with_deadline(original,facts)
         except ProviderUnavailable as first:
             # One attempt only: the chain already retried a rate limit, and a second pass
             # doubled the wait for a card. The local draft is good enough to answer with.
