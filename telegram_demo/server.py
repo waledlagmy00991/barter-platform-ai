@@ -81,6 +81,8 @@ def internal_status(request:Request):
     return {'counters':dict(counters),'draft_stats':{k:(dict(v) if isinstance(v,dict) else v) for k,v in DRAFT_STATS.items()},
             'peak_rss_mb':round(__import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss/1024,1)}
 
+CHECK_SESSIONS=OrderedDict()
+
 @app.get('/internal/draft-probe')
 def internal_draft_probe(request:Request):
     if not authorized(request):return JSONResponse({'error':'forbidden'},status_code=403)
@@ -95,8 +97,20 @@ def internal_draft_probe(request:Request):
 @app.post('/internal/check')
 def internal_check(payload:dict,request:Request):
     if not authorized(request):return JSONResponse({'error':'forbidden'},status_code=403)
-    # Stateless integration check, no Telegram send and no user conversation state.
-    test=Conversation()
+    # Integration check: no Telegram send and no user conversation state. A named session
+    # keeps one conversation across requests, so the harness can send one message per
+    # request, which is one model call per turn, the same cost as a live Telegram turn.
+    sid=payload.get('session')
+    test=None
+    if isinstance(sid,str) and sid:
+        with lock:
+            test=CHECK_SESSIONS.get(sid)
+            if test is None:
+                test=Conversation();CHECK_SESSIONS[sid]=test
+                while len(CHECK_SESSIONS)>20:CHECK_SESSIONS.popitem(last=False)
+            else:CHECK_SESSIONS.move_to_end(sid)
+    else:
+        test=Conversation()
     replies=[];cards=[]
     def _iturn(fn,*a):
         fut=_TURN_POOL.submit(fn,*a)
