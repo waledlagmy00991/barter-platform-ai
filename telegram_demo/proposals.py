@@ -99,7 +99,7 @@ class ProposalConversation:
         return self._reply(state,text,rows)
     def _next(self,state):
         e=state.fields
-        if not e.get('material_canonical') or e.get('material_assumed_generic'):return self._ask(state,'material')
+        if not e.get('material_canonical'):return self._ask(state,'material')
         if not e.get('quantity_value') or not e.get('quantity_unit'):return self._ask(state,'quantity')
         if not e.get('condition_detected'):return self._ask(state,'condition')
         if not e.get('location'):return self._ask(state,'location')
@@ -186,8 +186,11 @@ class ProposalConversation:
         elif slot=='material':
             result=analyze_ad(text);incoming=result['entities']
             material,assumed=map_material(text)
-            if not material or assumed:return self._reply(state,'حدّد نوع الخامة أكتر، زي خشب زان أو حديد تسليح.')
-            e.update(material_canonical=material,material_raw=incoming.get('material_raw') or text,material_assumed_generic=False)
+            if not material:return self._reply(state,'مش لاقي خامة في الكلام. اكتب الخامة، زي حديد تسليح أو نحاس خردة.')
+            # A family word (حديد، خشب، بلاستيك) is accepted and recorded as the family;
+            # the price reference stays silent until the material is confirmed.
+            e.update(material_canonical=material,material_raw=(incoming.get('material_raw') or text),
+                     material_assumed_generic=bool(assumed))
             # If the clarifying answer supplies another missing field, keep it too.
             for key in ('quantity_raw','quantity_value','quantity_unit','condition_detected','location'):
                 if incoming.get(key) is not None and not e.get(key):e[key]=incoming[key]
@@ -201,8 +204,8 @@ class ProposalConversation:
         facts['price_mentions']=[];facts['currency_mentions']=[]
         try:proposal=draft_proposal(state.text,facts)
         except ProviderUnavailable:
-            state.pending='retry'
-            return self._reply(state,'خدمة الصياغة مش متاحة دلوقتي. تفاصيلك لسه موجودة، جرّب تاني بعد شوية.',[[('حاول تاني','retry')]])
+            try:proposal=draft_proposal(state.text,facts)
+            except ProviderUnavailable:proposal=self._facts_draft(state,facts)
         generated=proposal['title']+' '+proposal['description']
         generated_material,_=map_material(generated);generated_condition=detect_condition(generated)
         if generated_material!=e['material_canonical'] or (generated_condition and generated_condition!=e['condition_detected']) or e['location'] not in generated:
@@ -216,6 +219,18 @@ class ProposalConversation:
                                       quantity_unit=e['quantity_unit'],grade=state.grade,material_confirmed=not e['material_assumed_generic'])
         state.pending=''
         return self._card(state)
+    def _facts_draft(self,state,facts):
+        """Plain draft built only from the extracted fields, for when the free LLM is unavailable."""
+        condition={'هالك':'خردة'}.get(facts.get('condition_detected'),facts.get('condition_detected') or '')
+        material=facts.get('material_raw') or facts.get('material_canonical') or ''
+        qty=f"{facts.get('quantity_value'):g} {facts.get('quantity_unit') or ''}".strip() if facts.get('quantity_value') else ''
+        place=facts.get('location') or ''
+        title=' '.join(x for x in (qty,material,condition,('في '+place) if place else '') if x)[:70].strip()
+        description=(f'{material} بكمية {qty} وحالتها {condition}، موجودة في {place}.' if qty and place else
+                     f'{material} بكمية {qty} وحالتها {condition}.' if qty else f'{material} حالتها {condition}.')[:350].strip()
+        return {'title':title or material,'description':description,'evidence':[],
+                'issues':['الصياغة دي مبنية على التفاصيل اللي كتبتها بس، من غير صياغة من الموديل.'],'consistency':'uncertain'}
+
     def _card(self,state):
         state.pending='';state.revision=uuid.uuid4().hex[:8]
         e=state.fields;p=state.price;proposal=state.proposal
