@@ -165,7 +165,7 @@ def converse(user_text, known, missing, history, fallback):
         'last_user_message':user_text,'recent_turns':(history or [])[-6:],'fallback_wording':fallback},ensure_ascii=False)}],
         'temperature':0.4,'max_completion_tokens':220}
     try:
-        r=_post_llm(payload,timeout=20,budget=6)
+        r=_post_llm(payload,timeout=20,budget=2.5)
         text=(r.json()['choices'][0]['message']['content'] or '').strip()
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError):
         raise ProviderUnavailable('invalid_llm_response') from None
