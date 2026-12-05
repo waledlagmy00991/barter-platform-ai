@@ -134,7 +134,10 @@ def internal_check(payload:dict,request:Request):
             except Exception:
                 replies.append(str(_iturn(test.photo,'internal-test',None)))
                 cards.append({'photo':{'status':'error','error':'vision_unavailable'}})
-        for text in messages:
+    pace=min(20.0,max(0.0,float(payload.get('pace') or 0)))
+    for idx,text in enumerate(messages):
+        if idx and pace: time.sleep(pace)
+        with lock:
             try:
                 if isinstance(text,dict) and isinstance(text.get('action'),str):
                     state=test.sessions.get('internal-test')
