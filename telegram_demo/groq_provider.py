@@ -9,8 +9,10 @@ import httpx
 MODEL=os.getenv('GROQ_MODEL','openai/gpt-oss-120b')
 # Free-tier Groq limits are per model, so one busy model must not take the draft down.
 # The small model answers first: the 120b free tier is usually the one out of tokens.
+# Measured on this account: allam-2-7b ~0.4-0.7s, gpt-oss-120b ~1.8s when neither is
+# rate limited; llama-3.1-8b-instant and most other names are not available here (404).
 MODEL_CHAIN=[m.strip() for m in os.getenv('GROQ_MODEL_CHAIN','').split(',') if m.strip()] or [
-    MODEL,'openai/gpt-oss-20b','allam-2-7b']
+    'allam-2-7b',MODEL,'openai/gpt-oss-20b']
 _JSON_SCHEMA_OK=True
 
 DRAFT_SCHEMA={'type':'object','properties':{
