@@ -81,6 +81,17 @@ def internal_status(request:Request):
     return {'counters':dict(counters),'draft_stats':{k:(dict(v) if isinstance(v,dict) else v) for k,v in DRAFT_STATS.items()},
             'peak_rss_mb':round(__import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss/1024,1)}
 
+@app.get('/internal/draft-probe')
+def internal_draft_probe(request:Request):
+    if not authorized(request):return JSONResponse({'error':'forbidden'},status_code=403)
+    from telegram_demo.groq_provider import probe_models
+    models=[m.strip() for m in (request.query_params.get('models') or
+            'llama-3.1-8b-instant,openai/gpt-oss-120b,openai/gpt-oss-20b').split(',') if m.strip()]
+    original=request.query_params.get('text') or 'مروحة نوفال لم تعمل، القاعدة حديد خردة، عايز أبيعها'
+    facts={'material_canonical':'حديد','material_raw':'حديد خردة','quantity_raw':'200 كيلو',
+           'quantity_value':200.0,'quantity_unit':'كيلو','condition_detected':'خردة','location':'الجيزة'}
+    return {'results':probe_models(models,original,facts)}
+
 @app.post('/internal/check')
 def internal_check(payload:dict,request:Request):
     if not authorized(request):return JSONResponse({'error':'forbidden'},status_code=403)
