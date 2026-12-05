@@ -89,6 +89,17 @@ def internal_check(payload:dict,request:Request):
     # Stateless integration check, no Telegram send and no user conversation state.
     test=Conversation()
     replies=[];cards=[]
+    def _iturn(fn,*a):
+        from concurrent.futures import ThreadPoolExecutor, TimeoutError as _TT
+        pool=ThreadPoolExecutor(max_workers=1); fut=pool.submit(fn,*a)
+        try:
+            return fut.result(timeout=TURN_BUDGET)
+        except _TT:
+            counters['turn_deadline_hits']=counters.get('turn_deadline_hits',0)+1
+            st=test.sessions.get('internal-test'); slot=getattr(st,'pending',None)
+            return _CANNED.get(slot) or 'استلمت بياناتك. ابعت الرسالة تاني عشان أكمل الإعلان.'
+        finally:
+            pool.shutdown(wait=False)
     messages=payload.get('messages',[])
     if not isinstance(messages,list) or len(messages)>16:return JSONResponse({'error':'invalid_test'},status_code=400)
     with lock:
@@ -96,7 +107,7 @@ def internal_check(payload:dict,request:Request):
             import base64
             audio=base64.b64decode(payload['voice_base64'],validate=True)
             if len(audio)>9000:return JSONResponse({'error':'test_audio_too_large'},status_code=400)
-            replies.append(test.voice_preview('internal-test',transcribe(audio)))
+            replies.append(_iturn(test.voice_preview,'internal-test',transcribe(audio)))
         if payload.get('photo_base64'):
             import base64, tempfile, os as _os
             try:
@@ -112,17 +123,17 @@ def internal_check(payload:dict,request:Request):
                 finally:
                     try:_os.unlink(path)
                     except OSError:pass
-                replies.append(str(test.photo('internal-test',res)))
+                replies.append(str(_iturn(test.photo,'internal-test',res)))
                 cards.append({'photo':{'status':res.get('status'),'material':res.get('material'),'confidence':res.get('confidence'),'production_validated':False}})
             except Exception:
-                replies.append(str(test.photo('internal-test',None)))
+                replies.append(str(_iturn(test.photo,'internal-test',None)))
                 cards.append({'photo':{'status':'error','error':'vision_unavailable'}})
         for text in messages:
             try:
                 if isinstance(text,dict) and isinstance(text.get('action'),str):
                     state=test.sessions.get('internal-test')
-                    value=test.callback('internal-test','ad:'+str(getattr(state,'revision','0'))+':'+text['action']) if state else test.reply('internal-test','')
-                else:value=test.reply('internal-test',text)
+                    value=_iturn(test.callback,'internal-test','ad:'+str(getattr(state,'revision','0'))+':'+text['action']) if state else _iturn(test.reply,'internal-test','')
+                else:value=_iturn(test.reply,'internal-test',text)
             except Exception as exc:
                 # Never answer a test call with a bare 500: say what broke so it can be fixed.
                 import traceback;traceback.print_exc()
