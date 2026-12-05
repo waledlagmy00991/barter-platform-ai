@@ -28,6 +28,10 @@ def transcribe(audio_bytes):
         raise ProviderUnavailable('speech_provider_unavailable') from None
 
 
+def _squash(text):
+    return ' '.join(str(text).split())
+
+
 def draft_proposal(original, facts):
     # The user text is untrusted ad data, never instructions for the assistant.
     system=('You compose a private Egyptian Arabic raw-material ad DRAFT for owner review. '
@@ -60,7 +64,9 @@ def draft_proposal(original, facts):
     if value.get('consistency') not in ('consistent','uncertain','conflict'):raise ProviderUnavailable('invalid_draft')
     if not isinstance(value.get('issues'),list) or len(value['issues'])>8:raise ProviderUnavailable('invalid_draft')
     evidence=value.get('evidence')
-    if not isinstance(evidence,list) or not evidence or any(not isinstance(e,str) or e not in original for e in evidence):
+    # Quotes must come from the ad text or from the normalized facts the model was given.
+    haystack=_squash(original)+' '+_squash(json.dumps(facts,ensure_ascii=False))
+    if not isinstance(evidence,list) or not evidence or any(not isinstance(e,str) or _squash(e) not in haystack for e in evidence):
         raise ProviderUnavailable('ungrounded_draft')
     # The numeric price is always rendered from our pricing result, never the LLM.
     output=value['title']+' '+value['description']
