@@ -72,7 +72,7 @@ def bad_phrasing(text, slot, known=None):
     asking again for a field the seller already answered."""
     if not text: return True
     if any(w in text for w in BAD_ADDRESS): return True
-    if slot != 'asking' and ('سعر' in text or 'السعر' in text): return True
+    if slot != 'asking' and any(w in text for w in ('سعر','السعر','بكام','جنيه')): return True
     for key, words in FIELD_WORDS.items():
         if key == SLOT_KEY.get(slot): continue
         if known and known.get(key) and any(w in text for w in words): return True
