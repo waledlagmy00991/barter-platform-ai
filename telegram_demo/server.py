@@ -1,5 +1,3 @@
-import os
-os.environ.setdefault('VISION_ENABLED', '1')  # photos on for the private test bot
 """Single-tester webhook server. Never import vision or expose model/data files."""
 import hashlib
 import hmac
@@ -52,7 +50,9 @@ def authorized(request):
 @app.get('/internal/status')
 def internal_status(request:Request):
     if not authorized(request):return JSONResponse({'error':'forbidden'},status_code=403)
-    return {'counters':dict(counters),'peak_rss_mb':round(__import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss/1024,1)}
+    from telegram_demo.proposals import DRAFT_STATS
+    return {'counters':dict(counters),'draft_stats':{k:(dict(v) if isinstance(v,dict) else v) for k,v in DRAFT_STATS.items()},
+            'peak_rss_mb':round(__import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss/1024,1)}
 
 @app.post('/internal/check')
 def internal_check(payload:dict,request:Request):
@@ -226,3 +226,6 @@ def download_photo(file_id):
 
 def download_voice(file_id):
     return _download(file_id, 5_000_000, 'audio')
+
+# Private test bot: photo hints on by default (set VISION_ENABLED=0 on the service to turn them off).
+os.environ.setdefault('VISION_ENABLED', '1')
