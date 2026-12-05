@@ -2,10 +2,30 @@
 import json
 import os
 import re
+import time
+
 import httpx
 
 MODEL=os.getenv('GROQ_MODEL','openai/gpt-oss-120b')
+# Free-tier Groq limits are per model, so one busy model must not take the draft down.
+MODEL_CHAIN=[m.strip() for m in os.getenv('GROQ_MODEL_CHAIN','').split(',') if m.strip()] or [
+    MODEL,'openai/gpt-oss-20b','allam-2-7b']
 class ProviderUnavailable(RuntimeError): pass
+
+
+def _post_llm(payload,timeout=35):
+    """One chat completion, trying each free model in turn. Returns the first 200."""
+    last='free_llm_unavailable_or_rate_limited'
+    for model in MODEL_CHAIN:
+        body=dict(payload);body['model']=model
+        try:
+            r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=body,timeout=timeout)
+        except httpx.HTTPError as exc:
+            last='llm_transport_error:%s'%type(exc).__name__;continue
+        if r.status_code==200:return r
+        last='llm_http_%s:%s'%(r.status_code,r.text[:120])
+        if r.status_code==429:time.sleep(2)
+    raise ProviderUnavailable(last)
 
 
 def _headers():
@@ -53,8 +73,7 @@ def draft_proposal(original, facts):
         {'role':'user','content':json.dumps({'original_ad_text':original,'extracted_facts':facts},ensure_ascii=False)}],
         'temperature':0.1,'max_completion_tokens':1200,'response_format':{'type':'json_object'}}
     try:
-        r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=payload,timeout=35)
-        if r.status_code!=200:raise ProviderUnavailable('llm_http_%s:%s'%(r.status_code,r.text[:150]))
+        r=_post_llm(payload)
         value=json.loads(r.json()['choices'][0]['message']['content'])
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError):
         raise ProviderUnavailable('invalid_llm_response') from None
@@ -93,8 +112,7 @@ def converse(user_text, known, missing, history, fallback):
         'last_user_message':user_text,'recent_turns':(history or [])[-6:],'fallback_wording':fallback},ensure_ascii=False)}],
         'temperature':0.4,'max_completion_tokens':220}
     try:
-        r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=payload,timeout=20)
-        if r.status_code!=200:raise ProviderUnavailable('free_llm_unavailable_or_rate_limited')
+        r=_post_llm(payload,timeout=20)
         text=(r.json()['choices'][0]['message']['content'] or '').strip()
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError):
         raise ProviderUnavailable('invalid_llm_response') from None
