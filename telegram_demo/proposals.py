@@ -292,6 +292,10 @@ class ProposalConversation:
             state.pending='restart'
             return self._reply(state,'مش لاقي عرض واضح في الرسالة دي. اكتب الخامة والكمية، زي: ٣٠ طن حديد تسليح في القاهرة.')
         state.text=source;state.fields=e.copy();state.raw=raw;state.material_tries=0
+        # A place lifted out of the ad text gets the same test as an answer to the question:
+        # a phrase like "أماكن عامة ومعروفة" is not a place, so it is cleared and asked for.
+        if state.fields.get('location') and not is_place(state.fields['location']):
+            state.fields['location']=''
         state.phone=contact or '';state.contact_done=bool(contact)
         state.grade=grade_from_text(e.get('material_canonical'),e.get('condition_detected'),source) if e.get('material_canonical') else None
         match=re.search(r'(?:بإجمالي|باجمالي|إجمالي|اجمالي|الإجمالي|الاجمالي)\s*(?:السعر\s*)?[:：]?\s*(\d{1,12}(?:\.\d{1,2})?)\s*(?:جنيه|ج\.م)(?!\w)',source)
