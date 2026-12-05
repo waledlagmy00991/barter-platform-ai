@@ -254,6 +254,24 @@ def analyze_ad(text, asking_total_price=None, image_path=None):
             if len(adjacent) == 1:
                 qty_value, qty_unit = parse_quantity(quantity_raw + ' ' + adjacent[0].text)
 
+    if qty_value is None:
+        # The NER sometimes tags the UNIT but not the number in front of it
+        # (ASCII digits before كيلو, for example). Take the number that sits
+        # immediately before a UNIT span, digits or number word.
+        words='|'.join(sorted(map(re.escape, NUM_WORDS), key=len, reverse=True))
+        for ent in doc.ents:
+            if ent.label_ != 'UNIT':
+                continue
+            before = text[:ent.start_char].rstrip()
+            hit = re.search(r'(\d+(?:\.\d+)?|(?:' + words + r'))\s*$', before)
+            if not hit:
+                continue
+            value, unit = parse_quantity(hit.group(1) + ' ' + ent.text)
+            if value is not None and unit:
+                qty_value, qty_unit = value, unit
+                quantity_raw = quantity_raw or hit.group(1)
+                break
+
 
     result = {
         "input_text": text,
