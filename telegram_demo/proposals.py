@@ -65,21 +65,28 @@ _FALLBACK_TITLES=(
     '{qty} {material}',
 )
 _FALLBACK_BODIES=(
-    'عندي {qty} {material} {condition} في {place}. تحت أمرك في أي استفسار.',
-    '{material} {condition} بكمية {qty}، مكانها {place}. لو يناسبك كلمني.',
-    'معروض للبيع {qty} من {material}، {condition}، في {place}.',
-    'ده عرض {material} {condition}، الكمية {qty}، والموقع {place}.',
-    '{material} {condition} موجود في {place} بكمية {qty}. التفاصيل على المكالمة.',
-    'عرض بسيط: {qty} {material} {condition}، موجود في {place}.',
-    'عندي {qty} {material} في {place}. تحت أمرك في أي استفسار.',
-    '{material} بكمية {qty}، موجود في {place}. لو يناسبك كلمني.',
-    'معروض للبيع {qty} من {material} في {place}.',
-    '{qty} {material}، المكان {place}. التفاصيل على المكالمة.',
-    '{material} {condition} بكمية {qty}. تحت أمرك في أي استفسار.',
-    '{qty} {material} {condition}. لو يناسبك كلمني.',
-    '{material} بكمية {qty}، وده المتاح دلوقتي.',
-    '{material} {condition} في {place}. تحت أمرك في أي استفسار.',
-    '{material} {condition}، موجود في {place}. لو يناسبك كلمني.',
+    '{material} {condition} متاح للبيع، الكمية {qty}، ومكانها {place}.',
+    'معايا {qty} {material} {condition} في {place}.',
+    '{material} {condition}، الكمية {qty}، موجود في {place}.',
+    'عندي {qty} {material} في {place}.',
+    '{material} بكمية {qty}، موجود في {place}.',
+    'الكمية {qty} {material}، والمكان {place}.',
+    '{qty} {material} {condition} للبيع في {place}.',
+    '{material} {condition} بكمية {qty}.',
+    '{qty} {material} متاح للبيع في {place}.',
+    '{material} {condition} للبيع، الكمية {qty}.',
+    'عندي {material} {condition} بكمية {qty}.',
+    '{qty} {material} {condition}.',
+    '{material} متاح للبيع بكمية {qty}.',
+    '{material} {condition}، موجود في {place}.',
+    '{material} للبيع في {place}.',
+    '{material} متاح للبيع.',
+    'معروض للبيع {material}.',
+    'متاح {material} للبيع.',
+    '{material} معايا للبيع.',
+    '{qty} {material} للبيع.',
+    '{material}، الكمية {qty}.',
+    '{material} للبيع بكمية {qty}.',
 )
 _FALLBACK_TURN={'n':0}
 
@@ -203,8 +210,15 @@ class ProposalConversation:
               'asking':'اكتب السعر الإجمالي بالجنيه اللي تحب تعرضه، أو اختار اقتراح النموذج.'}[slot]
         # Natural Egyptian-Arabic wording from the free Groq model; the canned line is the fallback.
         known={k:v for k,v in (state.fields or {}).items() if v and k not in ('quantity_raw','material_raw')}
+        cache=getattr(state,'ask_phrasing',None)
+        if not isinstance(cache,dict):cache={};state.ask_phrasing=cache
         try:
-            phrased=converse(getattr(state,'last_text',''),known,slot,getattr(state,'turns',[]),text)
+            phrased=cache.get(slot)
+            if not phrased:
+                phrased=converse(getattr(state,'last_text',''),known,slot,getattr(state,'turns',[]),text)
+                if phrased and not bad_phrasing(phrased,slot,known):cache[slot]=phrased
+            # A slot asked twice reuses the wording already used: no second network call
+            # for the same question, and the seller never sees two different phrasings.
             if phrased and not bad_phrasing(phrased,slot,known):
                 state.turns=(getattr(state,'turns',[]) or [])+[{'role':'assistant','text':phrased}];text=escape(phrased)
         except ProviderUnavailable:pass
@@ -382,7 +396,10 @@ class ProposalConversation:
         qty=(f"{facts.get('quantity_value'):g} {facts.get('quantity_unit') or ''}".strip()
              if facts.get('quantity_value') else '')
         shown=condition if (condition and condition not in material) else ''
-        parts={'qty':qty,'material':material,'condition':shown,'place':facts.get('location') or ''}
+        place=(facts.get('location') or '').strip()
+        if place and (detect_condition(place) or place in ('مستعمل','جديد','خردة','هالك','تالف','مكسر')):
+            place=''
+        parts={'qty':qty,'material':material,'condition':shown,'place':place}
         turn=_FALLBACK_TURN['n']; _FALLBACK_TURN['n']=turn+1
         title=_fill_shape(_FALLBACK_TITLES,parts,turn) or ' '.join(x for x in (qty,material,condition) if x)
         description=_fill_shape(_FALLBACK_BODIES,parts,turn)
