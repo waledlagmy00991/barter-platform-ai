@@ -22,6 +22,8 @@ last_message=0.0
 counters={'owner_text_updates':0,'owner_voice_updates':0,'owner_callback_updates':0,'outsider_updates':0,'duplicate_updates':0,'delivered_replies':0,'last_owner_update_id':None,'last_telegram_message_id':None,'last_delivery_at':None}
 
 TURN_BUDGET=float(os.getenv('TURN_BUDGET_SECONDS','10'))
+from concurrent.futures import ThreadPoolExecutor as _Pool, TimeoutError as _TurnTimeout
+_TURN_POOL=_Pool(max_workers=4)
 _CANNED={'material':'الخامة إيه بالتحديد؟ زي حديد تسليح أو نحاس خردة.',
          'quantity':'الكمية قد إيه وبأي وحدة؟',
          'condition':'حالتها إيه؟',
@@ -39,16 +41,12 @@ def _deadline_reply(key):
     return _CANNED.get(slot) or 'استلمت بياناتك. ابعت الرسالة تاني عشان أكمل الإعلان.'
 
 def _turn(fn,*a,**kw):
-    """Run one conversation step under a hard wall-clock budget."""
-    from concurrent.futures import ThreadPoolExecutor, TimeoutError as _TurnTimeout
-    pool=ThreadPoolExecutor(max_workers=1)
-    fut=pool.submit(fn,*a,**kw)
+    """Run one conversation step under a hard wall-clock budget, on one shared bounded pool."""
+    fut=_TURN_POOL.submit(fn,*a,**kw)
     try:
         return fut.result(timeout=TURN_BUDGET)
     except _TurnTimeout:
         return _deadline_reply(a[0] if a else None)
-    finally:
-        pool.shutdown(wait=False)
 TOKEN=os.getenv('TELEGRAM_BOT_TOKEN','')
 SECRET=os.getenv('TELEGRAM_WEBHOOK_SECRET','') or (hashlib.sha256(('barter-webhook-v1:'+TOKEN).encode()).hexdigest() if TOKEN else '')
 OWNER=os.getenv('TELEGRAM_OWNER_ID','')
@@ -90,16 +88,13 @@ def internal_check(payload:dict,request:Request):
     test=Conversation()
     replies=[];cards=[]
     def _iturn(fn,*a):
-        from concurrent.futures import ThreadPoolExecutor, TimeoutError as _TT
-        pool=ThreadPoolExecutor(max_workers=1); fut=pool.submit(fn,*a)
+        fut=_TURN_POOL.submit(fn,*a)
         try:
             return fut.result(timeout=TURN_BUDGET)
-        except _TT:
+        except _TurnTimeout:
             counters['turn_deadline_hits']=counters.get('turn_deadline_hits',0)+1
             st=test.sessions.get('internal-test'); slot=getattr(st,'pending',None)
             return _CANNED.get(slot) or 'استلمت بياناتك. ابعت الرسالة تاني عشان أكمل الإعلان.'
-        finally:
-            pool.shutdown(wait=False)
     messages=payload.get('messages',[])
     if not isinstance(messages,list) or len(messages)>16:return JSONResponse({'error':'invalid_test'},status_code=400)
     with lock:
