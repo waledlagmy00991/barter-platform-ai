@@ -8,6 +8,17 @@ from integration.pipeline import analyze_ad, AR_DIGITS, parse_quantity, map_mate
 from telegram_demo.price_ref import estimate_reference, grade_from_text
 from telegram_demo.groq_provider import draft_proposal, converse, ProviderUnavailable
 
+import copy as _copy
+import functools as _functools
+
+@_functools.lru_cache(maxsize=96)
+def _analyze_cached(text):
+    return analyze_ad(text)
+
+def analyze_ad_cached(text):
+    """Same extraction, cached by text: a replayed turn must not re-run the NER model."""
+    return _copy.deepcopy(_analyze_cached(text))
+
 DRAFT_STATS={'model_ok':0,'fallback_provider':0,'fallback_consistency':0,'reasons':{}}
 
 
@@ -29,6 +40,46 @@ SKIP={'بدون رقم','من غير رقم','بلاش رقم','تخطي','تخ�
 CONFIRM={'تأكيد','تاكيد','صح','نعم','تمام','موافق'}
 SLOT_LABELS={'material':'الخامة','quantity':'الكمية','condition':'الحالة','location':'المكان','phone':'التواصل',
              'title':'العنوان','description':'الوصف','asking':'السعر'}
+
+_FALLBACK_TITLES=(
+    '{qty} {material} {condition} في {place}',
+    '{material} {condition} — {place}',
+    '{qty} {material} للبيع في {place}',
+    '{material} {condition} ب{qty}',
+    '{qty} {material} في {place}',
+    '{material} للبيع — {place}',
+    '{material} {condition}',
+    '{qty} {material}',
+)
+_FALLBACK_BODIES=(
+    'عندي {qty} {material} {condition} في {place}. تحت أمرك في أي استفسار.',
+    '{material} {condition} بكمية {qty}، مكانها {place}. لو يناسبك كلمني.',
+    'معروض للبيع {qty} من {material}، {condition}، في {place}.',
+    'ده عرض {material} {condition}، الكمية {qty}، والموقع {place}.',
+    '{material} {condition} موجود في {place} بكمية {qty}. التفاصيل على المكالمة.',
+    'عرض بسيط: {qty} {material} {condition}، موجود في {place}.',
+    'عندي {qty} {material} في {place}. تحت أمرك في أي استفسار.',
+    '{material} بكمية {qty}، موجود في {place}. لو يناسبك كلمني.',
+    'معروض للبيع {qty} من {material} في {place}.',
+    '{qty} {material}، المكان {place}. التفاصيل على المكالمة.',
+    '{material} {condition} بكمية {qty}. تحت أمرك في أي استفسار.',
+    '{qty} {material} {condition}. لو يناسبك كلمني.',
+    '{material} بكمية {qty}، وده المتاح دلوقتي.',
+    '{material} {condition} في {place}. تحت أمرك في أي استفسار.',
+    '{material} {condition}، موجود في {place}. لو يناسبك كلمني.',
+)
+_FALLBACK_TURN={'n':0}
+
+def _fill_shape(shapes,parts,start):
+    """Rotate through the shapes whose slots all have a value, so two cards in a row
+    never come out in the same shape."""
+    ok=[]
+    for tpl in shapes:
+        keys=re.findall(r'\{(\w+)\}',tpl)
+        if all(parts.get(x) for x in keys):ok.append(tpl)
+    if not ok:return ''
+    out=ok[start%len(ok)].format(**parts)
+    return re.sub(r'\s+',' ',out).replace(' ،','،').strip()
 
 def escape(value):return html.escape(str(value),quote=False)
 
@@ -175,7 +226,7 @@ class ProposalConversation:
         # Contact never goes to the language provider or quantity extractor.
         source=PHONE.sub('',text.translate(AR_DIGITS))
         if contact:source=re.sub(r'(?:للتواصل|للاتصال|واتساب|تليفون|هاتف|رقم\s*(?:التواصل|الموبايل|الهاتف|التليفون)?)\s*[:：]?\s*$','',source).strip()
-        result=analyze_ad(source);e=result['entities'];raw=result['raw_entities']
+        result=analyze_ad_cached(source);e=result['entities'];raw=result['raw_entities']
         # A short, item-level ad is still an offer: keep what we extracted and ask for the
         # missing field one at a time instead of rejecting the whole message.
         if not list(raw.get('MATERIAL',[])) and not list(raw.get('QUANTITY',[])):
@@ -203,7 +254,7 @@ class ProposalConversation:
             if not 1<=len(text)<= (100 if slot=='title' else 700):return self._reply(state,'اختصره شوية واكتب النص تاني.')
             if not state.proposal:return self._next(state)
             material,_=map_material(text);condition=detect_condition(text)
-            revised=analyze_ad(text)['entities']
+            revised=analyze_ad_cached(text)['entities']
             conflicts=(revised.get('location') and revised['location']!=e['location']) or (revised.get('quantity_value') and (revised['quantity_value']!=e['quantity_value'] or revised.get('quantity_unit')!=e['quantity_unit']))
             if conflicts:return self._reply(state,'التعديل بيغيّر المكان أو الكمية. عدّل التفاصيل الأول عشان السعر يفضل مناسب.',[[('تعديل التفاصيل','edit')]])
             if (material and material!=e['material_canonical']) or (condition and condition!=e['condition_detected']):
@@ -240,7 +291,7 @@ class ProposalConversation:
             if not q or not u:return self._reply(state,'اكتب الكمية والوحدة مع بعض، زي ٣٠ طن أو ٥٠ كيلو.')
             e.update(quantity_raw=f'{q:g}',quantity_value=q,quantity_unit=u)
         elif slot=='material':
-            result=analyze_ad(text);incoming=result['entities']
+            result=analyze_ad_cached(text);incoming=result['entities']
             material,assumed=map_material(text)
             if not material:
                 # The seller named a real item in their own words (a machine, a product, a word
@@ -303,15 +354,22 @@ class ProposalConversation:
         state.pending=''
         return self._card(state)
     def _facts_draft(self,state,facts):
-        """Plain draft built only from the extracted fields, for when the free LLM is unavailable."""
+        """Local draft from the extracted fields only, for when the free LLM is unavailable.
+        Several shapes, rotated, so a rate-limited card still reads like a seller wrote it."""
         condition={'هالك':'خردة'}.get(facts.get('condition_detected'),facts.get('condition_detected') or '')
         material=facts.get('material_raw') or facts.get('material_canonical') or ''
-        qty=f"{facts.get('quantity_value'):g} {facts.get('quantity_unit') or ''}".strip() if facts.get('quantity_value') else ''
-        place=facts.get('location') or ''
-        title=' '.join(x for x in (qty,material,condition,('في '+place) if place else '') if x)[:70].strip()
-        description=(f'{material} بكمية {qty} وحالتها {condition}، موجودة في {place}.' if qty and place else
-                     f'{material} بكمية {qty} وحالتها {condition}.' if qty else f'{material} حالتها {condition}.')[:350].strip()
-        return {'title':title or material,'description':description,'evidence':[],
+        qty=(f"{facts.get('quantity_value'):g} {facts.get('quantity_unit') or ''}".strip()
+             if facts.get('quantity_value') else '')
+        shown=condition if (condition and condition not in material) else ''
+        parts={'qty':qty,'material':material,'condition':shown,'place':facts.get('location') or ''}
+        turn=_FALLBACK_TURN['n']; _FALLBACK_TURN['n']=turn+1
+        title=_fill_shape(_FALLBACK_TITLES,parts,turn) or ' '.join(x for x in (qty,material,condition) if x)
+        description=_fill_shape(_FALLBACK_BODIES,parts,turn)
+        if not description:
+            description=' '.join(x for x in (material,shown,qty) if x).strip()
+            if parts['place']:description+='، موجود في '+parts['place']
+            description=description.rstrip(' .،')+'.'
+        return {'title':title[:70].strip() or material,'description':description[:350].strip(),'evidence':[],
                 'issues':['الصياغة دي مبنية على التفاصيل اللي كتبتها بس، من غير صياغة من الموديل.'],'consistency':'uncertain'}
 
     def _card(self,state):
