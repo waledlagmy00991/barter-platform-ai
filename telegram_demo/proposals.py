@@ -337,7 +337,11 @@ class ProposalConversation:
         facts={k:e.get(k) for k in ('material_canonical','material_raw','quantity_raw','quantity_value','quantity_unit','condition_detected','location')}
         facts['price_mentions']=[];facts['currency_mentions']=[]
         # The seller's own words across turns are the source the draft may quote from.
-        original=' '.join([t.get('text','') for t in (getattr(state,'turns',[]) or []) if t.get('role')=='user']+[state.text])
+        # Only what the draft needs: the seller's own ad text and the message being answered.
+        # The rest of the conversation already lives in the compact extracted facts.
+        user_texts=[t.get('text','') for t in (getattr(state,'turns',[]) or []) if t.get('role')=='user']
+        if state.text and (not user_texts or user_texts[-1]!=state.text):user_texts.append(state.text)
+        original=user_texts[0] if len(user_texts)<2 else user_texts[0]+' '+user_texts[-1]
         used_model=True
         try:proposal=_draft_with_deadline(original,facts)
         except ProviderUnavailable as first:
