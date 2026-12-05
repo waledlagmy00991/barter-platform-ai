@@ -220,12 +220,16 @@ class ProposalConversation:
             except ProviderUnavailable:proposal=self._facts_draft(state,facts)
         generated=proposal['title']+' '+proposal['description']
         generated_material,_=map_material(generated);generated_condition=detect_condition(generated)
-        if generated_material!=e['material_canonical'] or (generated_condition and generated_condition!=e['condition_detected']) or e['location'] not in generated:
-            state.pending='retry'
-            return self._reply(state,'الصياغة محتاجة مراجعة عشان تفضل مطابقة لتفاصيلك.',[[('أعد الصياغة','retry'),('عدّل التفاصيل','edit')]])
-        if proposal['consistency']=='conflict':
-            state.pending='restart'
-            return self._reply(state,'في تفاصيل متعارضة في العرض. ابعت وصف واحد بعد تصحيحها.')
+        confirmed=not e['material_assumed_generic']
+        # An unconfirmed label is the seller's own phrase, so the model draft will never
+        # repeat it verbatim: compare it only when the material is confirmed.
+        material_ok=(not confirmed) or generated_material==e['material_canonical']
+        condition_ok=(not generated_condition) or generated_condition==e['condition_detected']
+        place=e['location'] or ''
+        location_ok=(not place) or (place in generated) or (place.split()[0] in generated)
+        if not (material_ok and condition_ok and location_ok) or (proposal.get('consistency')=='conflict' and confirmed):
+            # Never dead-end on the model's own draft: fall back to the facts-only text.
+            proposal=self._facts_draft(state,facts)
         state.proposal=proposal
         state.price=estimate_reference(e['material_canonical'],e['condition_detected'],e['location'],e['quantity_value'],
                                       quantity_unit=e['quantity_unit'],grade=state.grade,material_confirmed=not e['material_assumed_generic'])
