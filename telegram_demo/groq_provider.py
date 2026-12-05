@@ -24,17 +24,25 @@ class ProviderUnavailable(RuntimeError): pass
 
 
 def _post_llm(payload,timeout=35):
-    """One chat completion, trying each free model in turn. Returns the first 200."""
+    """One chat completion, trying each free model in turn. A rate limit costs prose, so a
+    429 gets one wait-and-retry round over the whole chain before we give up."""
     last='free_llm_unavailable_or_rate_limited'
-    for model in MODEL_CHAIN:
-        body=dict(payload);body['model']=model
-        try:
-            r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=body,timeout=timeout)
-        except httpx.HTTPError as exc:
-            last='llm_transport_error:%s'%type(exc).__name__;continue
-        if r.status_code==200:return r
-        last='llm_http_%s:%s'%(r.status_code,r.text[:120])
-        if r.status_code==429:time.sleep(0.5)
+    for round_no in range(2):
+        rate_limited=False;wait=0.0
+        for model in MODEL_CHAIN:
+            body=dict(payload);body['model']=model
+            try:
+                r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=body,timeout=timeout)
+            except httpx.HTTPError as exc:
+                last='llm_transport_error:%s'%type(exc).__name__;continue
+            if r.status_code==200:return r
+            last='llm_http_%d:%s'%(r.status_code,r.text[:120])
+            if r.status_code==429:
+                rate_limited=True
+                try:wait=max(wait,float(r.headers.get('retry-after') or 0))
+                except (TypeError,ValueError):pass
+        if not rate_limited:break
+        time.sleep(min(8.0,max(3.0,wait)))
     raise ProviderUnavailable(last)
 
 
