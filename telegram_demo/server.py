@@ -20,6 +20,35 @@ lock=threading.Lock()
 seen=OrderedDict()
 last_message=0.0
 counters={'owner_text_updates':0,'owner_voice_updates':0,'owner_callback_updates':0,'outsider_updates':0,'duplicate_updates':0,'delivered_replies':0,'last_owner_update_id':None,'last_telegram_message_id':None,'last_delivery_at':None}
+
+TURN_BUDGET=float(os.getenv('TURN_BUDGET_SECONDS','10'))
+_CANNED={'material':'الخامة إيه بالتحديد؟ زي حديد تسليح أو نحاس خردة.',
+         'quantity':'الكمية قد إيه وبأي وحدة؟',
+         'condition':'حالتها إيه؟',
+         'location':'الخامة موجودة فين؟',
+         'phone':'تحب تحط رقم تواصل في الإعلان؟ ابعته أو اختار من غير رقم.',
+         'title':'اكتب العنوان اللي تفضله.',
+         'description':'اكتب الوصف الجديد.',
+         'asking':'اكتب السعر الإجمالي بالجنيه اللي تحب تعرضه، أو اختار اقتراح النموذج.'}
+
+def _deadline_reply(key):
+    """Deterministic wording when a turn runs past its budget: the seller always gets an answer."""
+    counters['turn_deadline_hits']=counters.get('turn_deadline_hits',0)+1
+    state=conversation.sessions.get(key)
+    slot=getattr(state,'pending',None)
+    return _CANNED.get(slot) or 'استلمت بياناتك. ابعت الرسالة تاني عشان أكمل الإعلان.'
+
+def _turn(fn,*a,**kw):
+    """Run one conversation step under a hard wall-clock budget."""
+    from concurrent.futures import ThreadPoolExecutor, TimeoutError as _TurnTimeout
+    pool=ThreadPoolExecutor(max_workers=1)
+    fut=pool.submit(fn,*a,**kw)
+    try:
+        return fut.result(timeout=TURN_BUDGET)
+    except _TurnTimeout:
+        return _deadline_reply(a[0] if a else None)
+    finally:
+        pool.shutdown(wait=False)
 TOKEN=os.getenv('TELEGRAM_BOT_TOKEN','')
 SECRET=os.getenv('TELEGRAM_WEBHOOK_SECRET','') or (hashlib.sha256(('barter-webhook-v1:'+TOKEN).encode()).hexdigest() if TOKEN else '')
 OWNER=os.getenv('TELEGRAM_OWNER_ID','')
@@ -138,11 +167,11 @@ def webhook(payload:dict,request:Request):
                     with httpx.Client(timeout=5) as client:
                         client.post('https://api.telegram.org/bot'+TOKEN+'/answerCallbackQuery',json={'callback_query_id':callback.get('id','')})
                 except httpx.HTTPError:pass
-                response=conversation.callback(state_key,callback.get('data',''))
+                response=_turn(conversation.callback,state_key,callback.get('data',''))
             elif photos:
                 best=max(photos,key=lambda p:(p.get('width',0)*p.get('height',0),p.get('file_size',0)))
                 if os.getenv('VISION_ENABLED','0')!='1':
-                    response=conversation.photo(state_key,None)
+                    response=_turn(conversation.photo,state_key,None)
                 else:
                     try:
                         raw=download_photo(best.get('file_id',''))
@@ -154,9 +183,9 @@ def webhook(payload:dict,request:Request):
                         finally:
                             try: os.unlink(path)
                             except OSError: pass
-                        response=conversation.photo(state_key,res)
+                        response=_turn(conversation.photo,state_key,res)
                     except Exception:
-                        response=conversation.photo(state_key,None)
+                        response=_turn(conversation.photo,state_key,None)
             elif voice:
                 duration=voice.get('duration',999)
                 size=voice.get('file_size',0)
@@ -164,9 +193,9 @@ def webhook(payload:dict,request:Request):
                     response='الفويس طويل للتجربة. ابعت لحد ٩٠ ثانية وحجم أقل من ٥ ميجا.'
                 else:
                     audio=download_voice(voice.get('file_id',''))
-                    response=conversation.voice_preview(state_key,transcribe(audio))
+                    response=_turn(conversation.voice_preview,state_key,transcribe(audio))
             else:
-                response=conversation.reply(state_key,msg.get('text'))
+                response=_turn(conversation.reply,state_key,msg.get('text'))
         except ProviderUnavailable:
             response='خدمة الفويس أو الصياغة مش متاحة دلوقتي. جرّب بعد شوية.'
         except (ValueError,OverflowError):
