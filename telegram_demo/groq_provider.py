@@ -110,8 +110,14 @@ def draft_proposal(original, facts):
     evidence=value.get('evidence')
     # Quotes must come from the ad text or from the normalized facts the model was given.
     haystack=_squash(original)+' '+_squash(json.dumps(facts,ensure_ascii=False))
-    if not isinstance(evidence,list) or not evidence or any(not isinstance(e,str) or _squash(e) not in haystack for e in evidence):
+    # At least one quote must be verbatim from the ad or the facts; extra paraphrased
+    # quotes are trimmed instead of throwing the whole draft away.
+    if not isinstance(evidence,list) or not evidence:
         raise ProviderUnavailable('ungrounded_draft')
+    grounded=[e for e in evidence if isinstance(e,str) and e.strip() and _squash(e) in haystack]
+    if not grounded:
+        raise ProviderUnavailable('ungrounded_draft')
+    value['evidence']=grounded[:3]
     # The numeric price is always rendered from our pricing result, never the LLM.
     output=value['title']+' '+value['description']
     digits=str.maketrans('٠١٢٣٤٥٦٧٨٩٫','0123456789.')
