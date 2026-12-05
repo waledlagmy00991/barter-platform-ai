@@ -130,6 +130,29 @@ def value_only(text,slot):
 
 
 
+EG_PLACES=set("""القاهرة الجيزة الإسكندرية اسكندرية الدقهلية البحر الأحمر البحيرة الفيوم الغربية الإسماعيلية الاسماعيلية
+المنوفية المنيا القليوبية الوادي الجديد السويس أسوان اسوان أسيوط بني سويف بورسعيد دمياط الشرقية جنوب سيناء
+كفر الشيخ مطروح الأقصر الاقصر قنا شمال سيناء سوهاج حلوان طنطا المحلة المنصورة الزقازيق بنها دمنهور كفر الدوار
+شبين الكوم الغردقة شرم الشيخ دهب نويبع سفاجا القصير رأس غارب أبو سمبل مرسى مطروح برج العرب العلمين السادات
+بلبيس ميت غمر طلخا نبروه دكرنس أجا منية النصر شبرا الخيمة قليوب الخانكة القناطر بني مزار مغاغة ملوي سمالوط
+أخميم جرجا طهطا المراغة البلينا أرمنت إسنا قفط دشنا نجع حمادي قوص الأقصر الفشن ببا إهناسيا الواسطى ناصر بني سويف
+كفر الزيات بسيون سمنود زفتى السنطة قطور قلين كفر سعد شبراخيت إيتاي البارود أبو حماد فاقوس بلبيس ديرب
+أبو كبير ههيا منشأة أبو عمر الزقازيق الإبراهيمية تمي الأمديد أولاد صقر قرية إدفو كوم أمبو دراو
+مدينة نصر المعادي مصر الجديدة حلوان الهرم الدقي المهندسين الزمالك عابدين السيدة زينب المقطم التجمع الرحاب
+مدينتي الشيخ زايد اكتوبر أكتوبر فيصل الوراق إمبابة بولاق روض الفرج عين شمس المطرية الزيتون النزهة
+مصر القديمة دار السلام البساتين التبين طرة المعصرة الخليفة منشية ناصر شبرا المرج الخصوص الزاوية
+مدينة 6 السلام النهضة الشروق العبور بدر حدائق أكتوبر حدائق الأهرام""".split())
+PLACE_HINTS=('مدينة','حي ','شارع','منطقة','مركز','قرية','مصنع','مخزن','أرض','ارض','ميناء')
+
+def is_place(value):
+    """A place is a known governorate, city or district, or an answer that names one.
+    Anything else, a condition word or a material phrase, is not a place."""
+    v=(value or '').strip()
+    if not v:return False
+    if any(t in EG_PLACES for t in re.split(r'[\s،,.:;\-/()]+',v) if t):return True
+    if any(h in v for h in PLACE_HINTS):return True
+    return False
+
 FIELD_WORDS={'condition_detected':('حالة','حالته','حالتها'),
              'quantity_value':('كمية','الكمية','كام كيلو','وزن'),
              'location':('مكان','المكان','موقع','فين'),
@@ -198,7 +221,16 @@ class ProposalConversation:
         state=old if old and time.monotonic()-old.updated<1800 else State()
         state.voice=transcript;state.updated=time.monotonic();self.sessions[chat_id]=state
         return self._reply(state,'🎙 '+escape(transcript)+'\n\nسمعته صح؟',[[('أيوه، كمّل','voice_yes'),('هكتب التصحيح','voice_edit')]])
-    def _ask(self,state,slot):
+    def _ask(self,state,slot,force=False):
+        # A slot already asked is never asked again in the same conversation: the flow must
+        # not loop back and re-ask a field the seller has already answered. An explicit
+        # edit of that field passes force=True.
+        asked=getattr(state,'asked_slots',None)
+        if not isinstance(asked,set):asked=set();state.asked_slots=asked
+        key=SLOT_KEY.get(slot)
+        filled=bool(state.fields.get(key)) if key else bool(getattr(state,'contact_done',False))
+        if slot in asked and not force and filled:return self._next(state)
+        asked.add(slot)
         state.pending=slot
         text={'material':'الخامة إيه بالتحديد؟ زي حديد تسليح أو نحاس خردة.',
               'quantity':'الكمية قد إيه وبأي وحدة؟',
@@ -232,7 +264,7 @@ class ProposalConversation:
         if not e.get('material_canonical'):return self._ask(state,'material')
         if not e.get('quantity_value') or not e.get('quantity_unit'):return self._ask(state,'quantity')
         if not e.get('condition_detected'):return self._ask(state,'condition')
-        if not e.get('location'):return self._ask(state,'location')
+        if not e.get('location') and not e.get('location_skipped'):return self._ask(state,'location')
         if not state.contact_done:return self._ask(state,'phone')
         state.pending=''
         return self._generate(state)
@@ -310,6 +342,14 @@ class ProposalConversation:
             value=re.sub(r'^(?:المكان|موجودة?|الخامة|في|فى)\s*[:：]?\s*','',value).strip()
             if value in {'تمام','ماشي','نعم','لا','اه','أه','اوكي','شكرا','شكرًا'} or not re.fullmatch(r'[ء-يA-Za-z][ء-يA-Za-z0-9٠-٩\s،,.\-/]{1,90}',value) or any(x in value for x in ('مش عارف','معرفش','أي مكان','اي مكان','فين','كام','ازاي','؟')):
                 return self._reply(state,'اكتب المدينة أو المنطقة اللي الخامة موجودة فيها.')
+            if not is_place(value):
+                # Only a real place may land in the place slot. A material phrase or a
+                # condition word is a miss, not an answer: ask once more, never store it.
+                state.place_tries=getattr(state,'place_tries',0)+1
+                if state.place_tries<3:
+                    return self._reply(state,'ده مش مكان. اكتب المحافظة أو المدينة أو المنطقة، زي الجيزة أو مدينة نصر.')
+                # Three misses: carry on without a place rather than put a wrong one in the card.
+                value='';e['location_skipped']=True
             e['location']=value
         elif slot=='quantity':
             q,u=parse_quantity(text)
@@ -415,7 +455,9 @@ class ProposalConversation:
         e=state.fields;p=state.price;proposal=state.proposal
         condition={'هالك':'خردة'}.get(e['condition_detected'],e['condition_detected'])
         out='📦 <b>'+escape(proposal['title'])+'</b>\n\n'+escape(proposal['description'])
-        out+='\n\n📍 '+escape(e['location'])+'  ·  '+escape(f"{e['quantity_value']:g} {e['quantity_unit']}")+'  ·  '+escape(condition)
+        facts_line=[escape(f"{e['quantity_value']:g} {e['quantity_unit']}"),escape(condition)]
+        if e.get('location'):facts_line.insert(0,'📍 '+escape(e['location']))
+        out+='\n\n'+'  ·  '.join(x for x in facts_line if x)
         if state.phone:out+='\n📞 <code>'+escape(state.phone)+'</code>'
         if state.asking is not None:
             amount=f'{state.asking:,.2f}'.rstrip('0').rstrip('.')
@@ -467,7 +509,7 @@ class ProposalConversation:
                   [(label,'edit_'+slot) for slot,label in [('location','المكان'),('phone','التواصل'),('asking','السعر')]],
                   [('العنوان','edit_title'),('الوصف','edit_description')]]
             return self._reply(state,'تحب تعدّل إيه؟',rows)
-        if action.startswith('edit_') and action[5:] in SLOT_LABELS:return self._ask(state,action[5:])
+        if action.startswith('edit_') and action[5:] in SLOT_LABELS:return self._ask(state,action[5:],force=True)
         if action=='suggested_price' and state.pending=='asking':state.asking=None;return self._card(state)
         return self._reply(state,'كمّل من آخر سؤال أو اختار تعديل.',[[('تعديل','edit'),('إعلان جديد','new')]])
     def reply(self,chat_id,text):
