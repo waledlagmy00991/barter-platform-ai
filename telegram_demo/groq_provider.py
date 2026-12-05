@@ -98,6 +98,11 @@ def draft_proposal(original, facts):
       'You cannot verify truth, only consistency between supplied text and extracted fields. '
       'Write a polished Egyptian Arabic listing, not an analysis report. Title at most 70 characters; '
       'description at most 350 characters, one or two natural sentences. No headings inside either field. '
+      'Write the description the way a seller writes a listing a buyer will read: say what the item is and '
+      'what it is good for, then its condition, quantity and place in flowing Egyptian Arabic. '
+      'Never output a field formula. These are NOT acceptable: "X بكمية Y وحالتها Z، موجودة في W", '
+      '"الخامة: X، الكمية: Y، الحالة: Z"، or any comma-separated list of the extracted fields. '
+      'If the original text is only an item name, write a short natural sentence around that name instead of repeating it. '
       'Do not mention drafts, tests, models, extracted input, disclaimers, review instructions or missing optional phone. '
       'Return a JSON object with title (short Arabic), description (short factual Arabic), '
       'evidence (list of exact short quotations from original supporting the draft), '
@@ -106,7 +111,7 @@ def draft_proposal(original, facts):
       'If facts conflict set conflict and do not silently pick one. Never call stock verified or production ready.')
     payload={'model':MODEL,'messages':[{'role':'system','content':system},
         {'role':'user','content':json.dumps({'original_ad_text':original,'extracted_facts':facts},ensure_ascii=False)}],
-        'temperature':0.1,'max_completion_tokens':1200,
+        'temperature':0.45,'max_completion_tokens':1200,
         'response_format':({'type':'json_schema','json_schema':{'name':'ad_draft','schema':DRAFT_SCHEMA}}
                            if _JSON_SCHEMA_OK else {'type':'json_object'})}
     try:
