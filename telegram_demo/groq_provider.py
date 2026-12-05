@@ -23,7 +23,7 @@ DRAFT_SCHEMA={'type':'object','properties':{
 class ProviderUnavailable(RuntimeError): pass
 
 
-def _post_llm(payload,timeout=35):
+def _post_llm(payload,timeout=14):
     """One chat completion, trying each free model in turn. A rate limit costs prose, so a
     429 gets one wait-and-retry round over the whole chain before we give up."""
     last='free_llm_unavailable_or_rate_limited'
@@ -42,7 +42,7 @@ def _post_llm(payload,timeout=35):
                 try:wait=max(wait,float(r.headers.get('retry-after') or 0))
                 except (TypeError,ValueError):pass
         if not rate_limited:break
-        time.sleep(min(8.0,max(3.0,wait)))
+        time.sleep(min(4.0,max(2.0,wait)))
     raise ProviderUnavailable(last)
 
 
