@@ -8,8 +8,9 @@ import httpx
 
 MODEL=os.getenv('GROQ_MODEL','openai/gpt-oss-120b')
 # Free-tier Groq limits are per model, so one busy model must not take the draft down.
+# The small model answers first: the 120b free tier is usually the one out of tokens.
 MODEL_CHAIN=[m.strip() for m in os.getenv('GROQ_MODEL_CHAIN','').split(',') if m.strip()] or [
-    MODEL,'openai/gpt-oss-20b','allam-2-7b']
+    'openai/gpt-oss-20b',MODEL,'allam-2-7b']
 class ProviderUnavailable(RuntimeError): pass
 
 
@@ -24,7 +25,7 @@ def _post_llm(payload,timeout=35):
             last='llm_transport_error:%s'%type(exc).__name__;continue
         if r.status_code==200:return r
         last='llm_http_%s:%s'%(r.status_code,r.text[:120])
-        if r.status_code==429:time.sleep(2)
+        if r.status_code==429:time.sleep(0.5)
     raise ProviderUnavailable(last)
 
 
