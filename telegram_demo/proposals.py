@@ -39,11 +39,23 @@ def phone_from(text):
 BAD_ADDRESS=('مستخدم','المستخدم')
 
 
-def bad_phrasing(text, slot):
-    """Reject model wordings that break the house rules: robot tell or a price question."""
+FIELD_WORDS={'condition_detected':('حالة','حالته','حالتها'),
+             'quantity_value':('كمية','الكمية','كام كيلو','وزن'),
+             'location':('مكان','المكان','موقع','فين'),
+             'material_canonical':('خامة','الخامة','مادة','المادة')}
+SLOT_KEY={'condition':'condition_detected','quantity':'quantity_value','location':'location',
+          'material':'material_canonical'}
+
+
+def bad_phrasing(text, slot, known=None):
+    """Reject wordings that break the house rules: robot tell, a price question, or
+    asking again for a field the seller already answered."""
     if not text: return True
     if any(w in text for w in BAD_ADDRESS): return True
     if slot != 'asking' and ('سعر' in text or 'السعر' in text): return True
+    for key, words in FIELD_WORDS.items():
+        if key == SLOT_KEY.get(slot): continue
+        if known and known.get(key) and any(w in text for w in words): return True
     return False
 
 
@@ -109,7 +121,7 @@ class ProposalConversation:
         known={k:v for k,v in (state.fields or {}).items() if v and k not in ('quantity_raw','material_raw')}
         try:
             phrased=converse(getattr(state,'last_text',''),known,slot,getattr(state,'turns',[]),text)
-            if phrased and not bad_phrasing(phrased,slot):
+            if phrased and not bad_phrasing(phrased,slot,known):
                 state.turns=(getattr(state,'turns',[]) or [])+[{'role':'assistant','text':phrased}];text=escape(phrased)
         except ProviderUnavailable:pass
         rows=[]
