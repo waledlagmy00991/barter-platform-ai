@@ -537,7 +537,12 @@ class ProposalConversation:
             if text in CONFIRM:state.confirmed=True;return self._card(state)
             incoming=analyze_ad(PHONE.sub('',text.translate(AR_DIGITS)))['entities']
             if incoming.get('material_raw') and incoming.get('quantity_value'):
-                state=State(updated=now);self.sessions[chat_id]=state
-                return self._begin(state,text)
+                # A full sentence after a card is an edit of the same ad, never a silent
+                # reset: wiping the fields here is what made the flow re-ask the material
+                # and the phone for an ad it had already finished.
+                for key,value in incoming.items():
+                    if value and key in state.fields:state.fields[key]=value
+                state.confirmed=False;state.place_tries=0
+                return self._generate(state)
             return self._reply(state,'تحب تعدّل إيه في الإعلان؟',[[('تعديل','edit'),('إعلان جديد','new')]])
         return self._begin(state,text)
