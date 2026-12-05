@@ -8,6 +8,14 @@ from integration.pipeline import analyze_ad, AR_DIGITS, parse_quantity, map_mate
 from telegram_demo.price_ref import estimate_reference, grade_from_text
 from telegram_demo.groq_provider import draft_proposal, converse, ProviderUnavailable
 
+DRAFT_STATS={'model_ok':0,'fallback_provider':0,'fallback_consistency':0,'reasons':{}}
+
+
+def _draft_reason(bucket, reason):
+    DRAFT_STATS[bucket]=DRAFT_STATS.get(bucket,0)+1
+    DRAFT_STATS['reasons'][reason]=DRAFT_STATS['reasons'].get(reason,0)+1
+
+
 WELCOME=('أهلاً 👋 ابعت الخامة اللي عندك كتابة أو فويس، وأنا أظبط لك الإعلان.\n\n'
          'دي تجربة خاصة للمراجعة، بدون نشر. السعر تقديري مش تسعير سوق مباشر. '
          'النص والفويس بيتعالجوا عبر Groq بدون حفظ محتوى الاستدلال. /about للتفاصيل.')
@@ -214,10 +222,14 @@ class ProposalConversation:
         e=state.fields
         facts={k:e.get(k) for k in ('material_canonical','material_raw','quantity_raw','quantity_value','quantity_unit','condition_detected','location')}
         facts['price_mentions']=[];facts['currency_mentions']=[]
-        try:proposal=draft_proposal(state.text,facts)
-        except ProviderUnavailable:
-            try:proposal=draft_proposal(state.text,facts)
-            except ProviderUnavailable:proposal=self._facts_draft(state,facts)
+        # The seller's own words across turns are the source the draft may quote from.
+        original=' '.join([t.get('text','') for t in (getattr(state,'turns',[]) or []) if t.get('role')=='user']+[state.text])
+        try:proposal=draft_proposal(original,facts)
+        except ProviderUnavailable as first:
+            try:proposal=draft_proposal(original,facts)
+            except ProviderUnavailable as second:
+                proposal=self._facts_draft(state,facts)
+                _draft_reason('fallback_provider','%s|%s'%(first,second))
         generated=proposal['title']+' '+proposal['description']
         generated_material,_=map_material(generated);generated_condition=detect_condition(generated)
         confirmed=not e['material_assumed_generic']
@@ -229,7 +241,12 @@ class ProposalConversation:
         location_ok=(not place) or (place in generated) or (place.split()[0] in generated)
         if not (material_ok and condition_ok and location_ok) or (proposal.get('consistency')=='conflict' and confirmed):
             # Never dead-end on the model's own draft: fall back to the facts-only text.
+            bad=[name for name,ok in (('material',material_ok),('condition',condition_ok),('location',location_ok)) if not ok]
+            if proposal.get('consistency')=='conflict' and confirmed:bad.append('conflict')
+            _draft_reason('fallback_consistency','consistency:'+','.join(bad or ['unknown']))
             proposal=self._facts_draft(state,facts)
+        else:
+            DRAFT_STATS['model_ok']=DRAFT_STATS.get('model_ok',0)+1
         state.proposal=proposal
         state.price=estimate_reference(e['material_canonical'],e['condition_detected'],e['location'],e['quantity_value'],
                                       quantity_unit=e['quantity_unit'],grade=state.grade,material_confirmed=not e['material_assumed_generic'])
