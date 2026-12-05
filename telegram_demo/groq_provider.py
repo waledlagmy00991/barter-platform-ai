@@ -54,7 +54,7 @@ def draft_proposal(original, facts):
         'temperature':0.1,'max_completion_tokens':1200,'response_format':{'type':'json_object'}}
     try:
         r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=payload,timeout=35)
-        if r.status_code!=200:raise ProviderUnavailable('free_llm_unavailable_or_rate_limited')
+        if r.status_code!=200:raise ProviderUnavailable('llm_http_%s:%s'%(r.status_code,r.text[:150]))
         value=json.loads(r.json()['choices'][0]['message']['content'])
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError):
         raise ProviderUnavailable('invalid_llm_response') from None
