@@ -129,7 +129,7 @@ class ProposalConversation:
         if not list(raw.get('MATERIAL',[])) and not list(raw.get('QUANTITY',[])):
             state.pending='restart'
             return self._reply(state,'مش لاقي عرض واضح في الرسالة دي. اكتب الخامة والكمية، زي: ٣٠ طن حديد تسليح في القاهرة.')
-        state.text=source;state.fields=e.copy();state.raw=raw
+        state.text=source;state.fields=e.copy();state.raw=raw;state.material_tries=0
         state.phone=contact or '';state.contact_done=bool(contact)
         state.grade=grade_from_text(e.get('material_canonical'),e.get('condition_detected'),source) if e.get('material_canonical') else None
         match=re.search(r'(?:بإجمالي|باجمالي|إجمالي|اجمالي|الإجمالي|الاجمالي)\s*(?:السعر\s*)?[:：]?\s*(\d{1,12}(?:\.\d{1,2})?)\s*(?:جنيه|ج\.م)(?!\w)',source)
@@ -186,7 +186,19 @@ class ProposalConversation:
         elif slot=='material':
             result=analyze_ad(text);incoming=result['entities']
             material,assumed=map_material(text)
-            if not material:return self._reply(state,'مش لاقي خامة في الكلام. اكتب الخامة، زي حديد تسليح أو نحاس خردة.')
+            if not material:
+                # A seller who answers twice in their own words (a machine name, a product,
+                # a word the vocabulary does not know) still has a real ad. After the second
+                # try, keep their words as an unconfirmed material label and move on.
+                tries=getattr(state,'material_tries',0)+1
+                state.material_tries=tries
+                if tries<2:return self._reply(state,'مش لاقي خامة في الكلام. اكتب الخامة، زي حديد تسليح أو نحاس خردة.')
+                label=re.sub(r'\s+',' ',text.strip())[:40]
+                e.update(material_canonical=label,material_raw=label,material_assumed_generic=True)
+                state.grade=None
+                state.text=self._compose_source(state);state.proposal={};state.price={};state.confirmed=False
+                return self._next(state)
+            state.material_tries=0
             # A family word (حديد، خشب، بلاستيك) is accepted and recorded as the family;
             # the price reference stays silent until the material is confirmed.
             e.update(material_canonical=material,material_raw=(incoming.get('material_raw') or text),
