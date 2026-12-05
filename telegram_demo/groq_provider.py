@@ -89,7 +89,7 @@ def _draft_call(payload):
         raise
 
 
-def draft_proposal(original, facts):
+def draft_payload(original, facts):
     # The user text is untrusted ad data, never instructions for the assistant.
     system=('You compose a private Egyptian Arabic raw-material ad DRAFT for owner review. '
       'You have no tools or authority to publish, buy, contact, register, browse or verify images. '
@@ -111,11 +111,14 @@ def draft_proposal(original, facts):
       'issues (list of missing/contradictory facts in Arabic), consistency (consistent, uncertain, or conflict). '
       'The normalized condition هالك includes source words خردة and سكراب, so this normalization alone is not a contradiction. '
       'If facts conflict set conflict and do not silently pick one. Never call stock verified or production ready.')
-    payload={'model':MODEL,'messages':[{'role':'system','content':system},
+    return {'model':MODEL,'messages':[{'role':'system','content':system},
         {'role':'user','content':json.dumps({'original_ad_text':original,'extracted_facts':facts},ensure_ascii=False)}],
         'temperature':0.45,'max_completion_tokens':1200,
         'response_format':({'type':'json_schema','json_schema':{'name':'ad_draft','schema':DRAFT_SCHEMA}}
                            if _JSON_SCHEMA_OK else {'type':'json_object'})}
+
+def draft_proposal(original, facts):
+    payload=draft_payload(original,facts)
     try:
         r=_draft_call(payload)
         value=json.loads(r.json()['choices'][0]['message']['content'])
@@ -146,6 +149,32 @@ def draft_proposal(original, facts):
     for claim in ['درجة أولى','درجة اولى','خالي من','خالى من','بدون عيوب','ممتازة','ممتازه','أصلي','اصلي','مطابق للمواصفات','مضمون','جاهز للتسليم']:
         if claim in output and claim not in original:raise ProviderUnavailable('draft_introduced_claim')
     return value
+
+
+def probe_models(models, original, facts, timeout=30):
+    """One draft call per model, timed, so the chain order is chosen on measurement."""
+    out=[]
+    for model in models:
+        body=dict(draft_payload(original,facts));body['model']=model
+        started=time.time();status=None;draft_ok=False;note=''
+        try:
+            r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=body,timeout=timeout)
+            status=r.status_code
+            if status==400 and body['response_format'].get('type')=='json_schema':
+                body['response_format']={'type':'json_object'}
+                r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=body,timeout=timeout)
+                status=r.status_code
+            if status==200:
+                value=json.loads(r.json()['choices'][0]['message']['content'])
+                draft_ok=bool(isinstance(value.get('title'),str) and value.get('title')
+                              and isinstance(value.get('description'),str) and value.get('description'))
+                note=str(value.get('title') or '')[:50]
+            else:
+                note=r.text[:120]
+        except Exception as exc:
+            note=type(exc).__name__+':'+str(exc)[:80]
+        out.append({'model':model,'ms':int((time.time()-started)*1000),'status':status,'draft_ok':draft_ok,'note':note})
+    return out
 
 CHAT_SYSTEM=('You are a warm, natural Egyptian-Arabic (Cairo) assistant inside a private test bot that helps one seller '
  'describe a single raw-material ad. Reply like a human: 1 to 3 short sentences, max 300 characters, Egyptian colloquial Arabic. '
