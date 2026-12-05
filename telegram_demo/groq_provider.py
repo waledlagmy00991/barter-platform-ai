@@ -23,7 +23,7 @@ DRAFT_SCHEMA={'type':'object','properties':{
 class ProviderUnavailable(RuntimeError): pass
 
 
-def _post_llm(payload,timeout=14):
+def _post_llm(payload,timeout=10):
     """One chat completion, trying each free model in turn. A rate limit costs prose, so a
     429 gets one wait-and-retry round over the whole chain before we give up."""
     last='free_llm_unavailable_or_rate_limited'
@@ -31,7 +31,7 @@ def _post_llm(payload,timeout=14):
     for round_no in range(2):
         rate_limited=False;wait=0.0
         for model in MODEL_CHAIN:
-            if time.time()-started>15:
+            if time.time()-started>9:
                 # A stalled provider must never make the seller wait: fall back fast.
                 raise ProviderUnavailable('llm_time_budget_exceeded')
             body=dict(payload);body['model']=model
