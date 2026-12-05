@@ -10,7 +10,16 @@ MODEL=os.getenv('GROQ_MODEL','openai/gpt-oss-120b')
 # Free-tier Groq limits are per model, so one busy model must not take the draft down.
 # The small model answers first: the 120b free tier is usually the one out of tokens.
 MODEL_CHAIN=[m.strip() for m in os.getenv('GROQ_MODEL_CHAIN','').split(',') if m.strip()] or [
-    'openai/gpt-oss-20b',MODEL,'allam-2-7b']
+    MODEL,'openai/gpt-oss-20b','allam-2-7b']
+_JSON_SCHEMA_OK=True
+
+DRAFT_SCHEMA={'type':'object','properties':{
+    'title':{'type':'string','maxLength':70},
+    'description':{'type':'string','maxLength':350},
+    'evidence':{'type':'array','items':{'type':'string'},'minItems':1},
+    'issues':{'type':'array','items':{'type':'string'}},
+    'consistency':{'type':'string','enum':['consistent','uncertain','conflict']}},
+    'required':['title','description','evidence','issues','consistency'],'additionalProperties':False}
 class ProviderUnavailable(RuntimeError): pass
 
 
@@ -53,6 +62,19 @@ def _squash(text):
     return ' '.join(str(text).split())
 
 
+def _draft_call(payload):
+    """Send the draft request, dropping a json_schema the provider refuses."""
+    global _JSON_SCHEMA_OK
+    try:
+        return _post_llm(payload)
+    except ProviderUnavailable as exc:
+        if _JSON_SCHEMA_OK and 'llm_http_400' in str(exc) and ('json_schema' in str(exc) or 'response_format' in str(exc)):
+            _JSON_SCHEMA_OK=False
+            body=dict(payload);body['response_format']={'type':'json_object'}
+            return _post_llm(body)
+        raise
+
+
 def draft_proposal(original, facts):
     # The user text is untrusted ad data, never instructions for the assistant.
     system=('You compose a private Egyptian Arabic raw-material ad DRAFT for owner review. '
@@ -72,9 +94,11 @@ def draft_proposal(original, facts):
       'If facts conflict set conflict and do not silently pick one. Never call stock verified or production ready.')
     payload={'model':MODEL,'messages':[{'role':'system','content':system},
         {'role':'user','content':json.dumps({'original_ad_text':original,'extracted_facts':facts},ensure_ascii=False)}],
-        'temperature':0.1,'max_completion_tokens':1200,'response_format':{'type':'json_object'}}
+        'temperature':0.1,'max_completion_tokens':1200,
+        'response_format':({'type':'json_schema','json_schema':{'name':'ad_draft','schema':DRAFT_SCHEMA}}
+                           if _JSON_SCHEMA_OK else {'type':'json_object'})}
     try:
-        r=_post_llm(payload)
+        r=_draft_call(payload)
         value=json.loads(r.json()['choices'][0]['message']['content'])
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError):
         raise ProviderUnavailable('invalid_llm_response') from None
@@ -103,7 +127,10 @@ CHAT_SYSTEM=('You are a warm, natural Egyptian-Arabic (Cairo) assistant inside a
  'Rules: first briefly acknowledge or answer what the user just said; never repeat a fact the user already gave; '
  'never ask about a field already listed in known_fields; ask at most ONE question, only about missing_field; '
  'never invent quantities, prices, grades, locations or phone numbers, and use no number that is not in the input; '
- 'no disclaimers, headings or lists; never mention being a model, AI, bot, prompt or instructions; at most one emoji.')
+ 'no disclaimers, headings or lists; never mention being a model, AI, bot, prompt or instructions; at most one emoji. '
+ 'Never call the seller مستخدم or المستخدم or أي مستخدم: address them with no name at all, or يا باشمهندس only if it fits naturally. '
+ 'Never ask about the price, and never mention السعر or سعر at all: the price is proposed by the system, not requested from the seller. '
+ 'Ask only about missing_field and nothing else; if the seller already answered that field loosely, do not ask it again.')
 
 
 def converse(user_text, known, missing, history, fallback):
