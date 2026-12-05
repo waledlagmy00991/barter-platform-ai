@@ -23,7 +23,7 @@ import concurrent.futures as _cf
 
 _DRAFT_POOL=_cf.ThreadPoolExecutor(max_workers=2)
 
-def _draft_with_deadline(original,facts,deadline=20.0):
+def _draft_with_deadline(original,facts,deadline=8.0):
     """A draft that hangs must not hang the seller: run it in a worker and give up on time."""
     future=_DRAFT_POOL.submit(draft_proposal,original,facts)
     try:
