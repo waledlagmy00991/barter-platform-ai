@@ -327,10 +327,10 @@ class ProposalConversation:
         original=' '.join([t.get('text','') for t in (getattr(state,'turns',[]) or []) if t.get('role')=='user']+[state.text])
         try:proposal=draft_proposal(original,facts)
         except ProviderUnavailable as first:
-            try:proposal=draft_proposal(original,facts)
-            except ProviderUnavailable as second:
-                proposal=self._facts_draft(state,facts)
-                _draft_reason('fallback_provider','%s|%s'%(first,second))
+            # One attempt only: the chain already retried a rate limit, and a second pass
+            # doubled the wait for a card. The local draft is good enough to answer with.
+            proposal=self._facts_draft(state,facts)
+            _draft_reason('fallback_provider','%s'%(first,))
         generated=proposal['title']+' '+proposal['description']
         generated_material,_=map_material(generated);generated_condition=detect_condition(generated)
         confirmed=not e['material_assumed_generic']
