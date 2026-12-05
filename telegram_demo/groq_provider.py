@@ -150,8 +150,16 @@ def draft_proposal(original, facts):
     known=set(re.findall(r'\d+(?:\.\d+)?',original.translate(digits)))
     if set(re.findall(r'\d+(?:\.\d+)?',output.translate(digits)))-known:
         raise ProviderUnavailable('draft_introduced_numbers')
-    for claim in ['درجة أولى','درجة اولى','خالي من','خالى من','بدون عيوب','ممتازة','ممتازه','أصلي','اصلي','مطابق للمواصفات','مضمون','جاهز للتسليم']:
+    # A claim the seller never made is not allowed in either gender or any common variant.
+    for claim in ('جاهز','جاهزة','متاح','متاحة','سليم','سليمة','يعمل','تعمل','درجة أولى','درجة اولى',
+                  'خالي من','خالى من','بدون عيوب','ممتاز','ممتازة','ممتازه','أصلي','اصلي','مطابق للمواصفات',
+                  'مضمون','مضمونة','معتمد','معتمدة','جاهز للتسليم','جاهزة للتسليم'):
         if claim in output and claim not in original:raise ProviderUnavailable('draft_introduced_claim')
+    # A field formula ("حالة هالك", "الخامة: …") is not a listing sentence. The seller never
+    # writes one, so the draft may not either.
+    for formula in ('حالة هالك','حالة خردة','حالة مستعمل','حالة جديد','الخامة:','الخامة :','الكمية:',
+                    'الكمية :','الحالة:','الحالة :','المكان:','المكان :','الموقع:'):
+        if formula in output and formula not in original:raise ProviderUnavailable('draft_field_formula')
     return value
 
 
