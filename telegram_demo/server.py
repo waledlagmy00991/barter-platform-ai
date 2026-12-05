@@ -89,10 +89,15 @@ def internal_check(payload:dict,request:Request):
                 replies.append(str(test.photo('internal-test',None)))
                 cards.append({'photo':{'status':'error','error':'vision_unavailable'}})
         for text in messages:
-            if isinstance(text,dict) and isinstance(text.get('action'),str):
-                state=test.sessions.get('internal-test')
-                value=test.callback('internal-test','ad:'+state.revision+':'+text['action']) if state else test.reply('internal-test','')
-            else:value=test.reply('internal-test',text)
+            try:
+                if isinstance(text,dict) and isinstance(text.get('action'),str):
+                    state=test.sessions.get('internal-test')
+                    value=test.callback('internal-test','ad:'+str(getattr(state,'revision','0'))+':'+text['action']) if state else test.reply('internal-test','')
+                else:value=test.reply('internal-test',text)
+            except Exception as exc:
+                # Never answer a test call with a bare 500: say what broke so it can be fixed.
+                import traceback;traceback.print_exc()
+                return JSONResponse({'error':'exception:%s: %s'%(type(exc).__name__,str(exc)[:300]),'at_turn':len(replies)},status_code=200)
             replies.append(str(value))
             cards.append(value.telegram() if hasattr(value,'telegram') else {'text':str(value)})
     return {'simulation':True,'sent_to_telegram':False,'replies':replies,'cards':cards,
