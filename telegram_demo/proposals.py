@@ -38,6 +38,26 @@ def phone_from(text):
 
 BAD_ADDRESS=('مستخدم','المستخدم')
 
+SEG_SPLIT=re.compile(r'\s*[،,؛;]\s*|\.\s+')
+FIELDY=('الكمية','كمية','كيلو','كجم','طن','لتر','متر','شيكارة','حبة','حالتها','حالته','الحالة','حالة',
+        'موجودة','موجود','خامة','الخامة')
+
+def value_only(text,slot):
+    """Pull the value for one slot out of a full-sentence answer. A talkative seller often
+    gives quantity, condition and place in one line; only the asked field belongs in that field."""
+    segs=[s.strip() for s in SEG_SPLIT.split(text or '') if s.strip()]
+    if not segs:return (text or '').strip()
+    def fieldy(s):return any(w in s for w in FIELDY)
+    if slot=='location':
+        for s in reversed(segs):
+            if re.search(r'(?:موجودة?|موجود)\s*(?:في|فى)',s) or not fieldy(s):
+                return re.sub(r'^(?:موجودة?|موجود|الخامة)\s*(?:في|فى)?\s*','',s).strip()
+        return segs[0]
+    for s in segs:
+        if not fieldy(s):return s
+    return segs[0]
+
+
 
 FIELD_WORDS={'condition_detected':('حالة','حالته','حالتها'),
              'quantity_value':('كمية','الكمية','كام كيلو','وزن'),
@@ -208,7 +228,7 @@ class ProposalConversation:
             if e.get('material_canonical')=='حديد تسليح' and value=='هالك' and e.get('material_assumed_generic'):
                 e.update(material_canonical='حديد خردة',material_raw='حديد خردة',material_assumed_generic=False)
         elif slot=='location':
-            value=text.strip()
+            value=value_only(text,'location').strip()
             value=re.sub(r'^(?:المكان|موجودة?|الخامة|في|فى)\s*[:：]?\s*','',value).strip()
             if value in {'تمام','ماشي','نعم','لا','اه','أه','اوكي','شكرا','شكرًا'} or not re.fullmatch(r'[ء-يA-Za-z][ء-يA-Za-z0-9٠-٩\s،,.\-/]{1,90}',value) or any(x in value for x in ('مش عارف','معرفش','أي مكان','اي مكان','فين','كام','ازاي','؟')):
                 return self._reply(state,'اكتب المدينة أو المنطقة اللي الخامة موجودة فيها.')
@@ -223,13 +243,15 @@ class ProposalConversation:
             result=analyze_ad(text);incoming=result['entities']
             material,assumed=map_material(text)
             if not material:
-                # A seller who answers twice in their own words (a machine name, a product,
-                # a word the vocabulary does not know) still has a real ad. After the second
-                # try, keep their words as an unconfirmed material label and move on.
-                tries=getattr(state,'material_tries',0)+1
-                state.material_tries=tries
-                if tries<2:return self._reply(state,'مش لاقي خامة في الكلام. اكتب الخامة، زي حديد تسليح أو نحاس خردة.')
-                label=re.sub(r'\s+',' ',text.strip())[:40]
+                # The seller named a real item in their own words (a machine, a product, a word
+                # the vocabulary does not know). Accept it on the FIRST miss as an unconfirmed
+                # label and never ask the same question twice. Only a junk answer (a refusal, a
+                # question, a bare acknowledgement) gets one clarified retry.
+                label=value_only(text,'material')[:40]
+                junk=(len(label)<3) or any(x in label for x in ('مش عارف','معرفش','مش متأكد','ايه','إيه','؟','?')) or label in {'تمام','ماشي','نعم','لا','اه','أه','اوكي','شكرا','شكرًا'}
+                if junk and getattr(state,'material_tries',0)<1:
+                    state.material_tries=1
+                    return self._reply(state,'اكتب الخامة في كلمة واحدة، زي: حديد تسليح أو نحاس خردة.')
                 e.update(material_canonical=label,material_raw=label,material_assumed_generic=True)
                 state.grade=None
                 state.text=self._compose_source(state);state.proposal={};state.price={};state.confirmed=False
