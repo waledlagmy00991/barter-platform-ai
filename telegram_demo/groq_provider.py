@@ -23,7 +23,7 @@ DRAFT_SCHEMA={'type':'object','properties':{
 class ProviderUnavailable(RuntimeError): pass
 
 
-def _post_llm(payload,timeout=10):
+def _post_llm(payload,timeout=10,budget=9):
     """One chat completion, trying each free model in turn. A rate limit costs prose, so a
     429 gets one wait-and-retry round over the whole chain before we give up."""
     last='free_llm_unavailable_or_rate_limited'
@@ -31,12 +31,14 @@ def _post_llm(payload,timeout=10):
     for round_no in range(2):
         rate_limited=False;wait=0.0
         for model in MODEL_CHAIN:
-            if time.time()-started>9:
+            remaining=budget-(time.time()-started)
+            if remaining<=0.3:
                 # A stalled provider must never make the seller wait: fall back fast.
                 raise ProviderUnavailable('llm_time_budget_exceeded')
             body=dict(payload);body['model']=model
             try:
-                r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=body,timeout=timeout)
+                r=httpx.post('https://api.groq.com/openai/v1/chat/completions',headers=_headers(),json=body,
+                             timeout=min(timeout,max(1.0,remaining)))
             except httpx.HTTPError as exc:
                 last='llm_transport_error:%s'%type(exc).__name__;continue
             if r.status_code==200:return r
@@ -163,7 +165,7 @@ def converse(user_text, known, missing, history, fallback):
         'last_user_message':user_text,'recent_turns':(history or [])[-6:],'fallback_wording':fallback},ensure_ascii=False)}],
         'temperature':0.4,'max_completion_tokens':220}
     try:
-        r=_post_llm(payload,timeout=20)
+        r=_post_llm(payload,timeout=20,budget=6)
         text=(r.json()['choices'][0]['message']['content'] or '').strip()
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError):
         raise ProviderUnavailable('invalid_llm_response') from None
