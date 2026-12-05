@@ -124,10 +124,11 @@ class ProposalConversation:
         source=PHONE.sub('',text.translate(AR_DIGITS))
         if contact:source=re.sub(r'(?:للتواصل|للاتصال|واتساب|تليفون|هاتف|رقم\s*(?:التواصل|الموبايل|الهاتف|التليفون)?)\s*[:：]?\s*$','',source).strip()
         result=analyze_ad(source);e=result['entities'];raw=result['raw_entities']
-        numeric_lots=re.findall(r'(?:\d+(?:\.\d+)?|خمسين|عشرين|تلاتين|ثلاثين)\s*(?:طن|كيلو|كجم|لوح|شيكارة|متر)',source)
-        if len(set(raw.get('MATERIAL',[])))>1 or len(raw.get('QUANTITY',[]))>1 or len(set(raw.get('LOCATION',[])))>1 or len(numeric_lots)>1:
+        # A short, item-level ad is still an offer: keep what we extracted and ask for the
+        # missing field one at a time instead of rejecting the whole message.
+        if not list(raw.get('MATERIAL',[])) and not list(raw.get('QUANTITY',[])):
             state.pending='restart'
-            return self._reply(state,'خلّينا في عرض واحد. ابعت خامة واحدة بكمية ومكان واحد.')
+            return self._reply(state,'مش لاقي عرض واضح في الرسالة دي. اكتب الخامة والكمية، زي: ٣٠ طن حديد تسليح في القاهرة.')
         state.text=source;state.fields=e.copy();state.raw=raw
         state.phone=contact or '';state.contact_done=bool(contact)
         state.grade=grade_from_text(e.get('material_canonical'),e.get('condition_detected'),source) if e.get('material_canonical') else None
@@ -231,7 +232,7 @@ class ProposalConversation:
             else:out+=f"\nوسيط الأسعار المنشورة: {p['fair_total_price_egp']:,.0f} جنيه إجمالي"
             out+=f"\n{p['fair_unit_price_egp']:,.0f} جنيه {escape(unit_label)}"
             note='مرجع أسعار منشورة، مش سوق مباشر'
-            if p.get('grade_is_default'):note+=' · درجة افتراضية: '+str(p['grade_used'])
+            if p.get('grade_is_default') and p.get('grade_used'):note+=' · درجة افتراضية: '+str(p['grade_used'])
             elif p.get('grade_used'):note+=' · '+str(p['grade_used'])
             out+='\n<i>'+escape(note)+'</i>'
         else:
