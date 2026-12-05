@@ -32,7 +32,7 @@ def _draft_with_deadline(original,facts,deadline=8.0):
         future.cancel()
         raise ProviderUnavailable('draft_deadline_%ds'%int(deadline)) from None
 
-DRAFT_STATS={'model_ok':0,'fallback_provider':0,'fallback_consistency':0,'reasons':{}}
+DRAFT_STATS={'model_ok':0,'facts_ok':0,'fallback_provider':0,'fallback_consistency':0,'reasons':{}}
 
 
 def _draft_reason(bucket, reason):
@@ -338,8 +338,10 @@ class ProposalConversation:
         facts['price_mentions']=[];facts['currency_mentions']=[]
         # The seller's own words across turns are the source the draft may quote from.
         original=' '.join([t.get('text','') for t in (getattr(state,'turns',[]) or []) if t.get('role')=='user']+[state.text])
+        used_model=True
         try:proposal=_draft_with_deadline(original,facts)
         except ProviderUnavailable as first:
+            used_model=False
             # One attempt only: the chain already retried a rate limit, and a second pass
             # doubled the wait for a card. The local draft is good enough to answer with.
             proposal=self._facts_draft(state,facts)
@@ -358,9 +360,11 @@ class ProposalConversation:
             bad=[name for name,ok in (('material',material_ok),('condition',condition_ok),('location',location_ok)) if not ok]
             if proposal.get('consistency')=='conflict' and confirmed:bad.append('conflict')
             _draft_reason('fallback_consistency','consistency:'+','.join(bad or ['unknown']))
-            proposal=self._facts_draft(state,facts)
-        else:
-            DRAFT_STATS['model_ok']=DRAFT_STATS.get('model_ok',0)+1
+            proposal=self._facts_draft(state,facts);used_model=False
+        # model_ok means the model's own text is what the card shows; a local draft that
+        # passes the gates is facts_ok. Counting them together hid the real split.
+        key='model_ok' if used_model else 'facts_ok'
+        DRAFT_STATS[key]=DRAFT_STATS.get(key,0)+1
         state.proposal=proposal
         state.price=estimate_reference(e['material_canonical'],e['condition_detected'],e['location'],e['quantity_value'],
                                       quantity_unit=e['quantity_unit'],grade=state.grade,material_confirmed=not e['material_assumed_generic'])
