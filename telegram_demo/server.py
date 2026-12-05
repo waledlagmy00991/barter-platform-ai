@@ -1,3 +1,5 @@
+import os
+os.environ.setdefault('VISION_ENABLED', '1')  # photos on for the private test bot
 """Single-tester webhook server. Never import vision or expose model/data files."""
 import hashlib
 import hmac
