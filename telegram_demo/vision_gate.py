@@ -100,11 +100,18 @@ def head():
 
 
 def hint_for(path):
-    """Run the owner-approved hint (integration.vision_hint). Off unless VISION_ENABLED=1 is set explicitly."""
+    """Run the owner-approved hint (integration.vision_hint). Off unless VISION_ENABLED=1 is set explicitly.
+
+    With VISION_IRON=1 the iron-only demo heads (integration.vision_iron) answer instead:
+    material gate, then iron form and rust level, abstaining under each head's gate.
+    """
     if os.environ.get('VISION_ENABLED') == '1':
         os.environ['VISION_HINT'] = '1'
     else:
         os.environ.pop('VISION_HINT', None)
+    if os.environ.get('VISION_IRON') == '1' and os.environ.get('VISION_HINT') == '1':
+        from integration.vision_iron import hint as iron_hint
+        return iron_hint(path, embed_fn=embed)
     from integration.vision_hint import hint
     if os.environ.get('VISION_HINT') != '1':
         return hint(path)
