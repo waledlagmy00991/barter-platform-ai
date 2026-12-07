@@ -26,6 +26,24 @@ def format_as_of(iso):
         return ""
 
 
+def refusal_note(reason):
+    """Plain Arabic for why no price is shown. The engine's reason is English and internal."""
+    r = str(reason or "")
+    if "material" in r:
+        return "لسه محتاج تأكيد الخامة منك قبل ما أقترح سعر."
+    if "unit" in r:
+        return "مفيش تقدير للوحدة دي، ومش هفترض وزنها."
+    if "condition" in r:
+        return "مفيش بيانات كفاية للحالة دي."
+    if "splits" in r or "choose one" in r:
+        return "الأسعار المنشورة للخامة دي مختلطة الأساس (جملة/ضريبة)، فمش هعرض رقم."
+    if "row" in r:
+        return "الأسعار المنشورة للخامة دي قليلة أوي، مش هعرض رقم من صف أو اتنين."
+    if "covered" in r:
+        return "مفيش أسعار منشورة للخامة دي عندي."
+    return "محتاج بيانات أنسب عشان أقترح سعر موثوق."
+
+
 def grade_from_text(material, condition, text):
     """An exact whole-word item name from the published data that appears in this ad."""
     category = _CATEGORY.get(material, material)

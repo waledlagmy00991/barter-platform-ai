@@ -5,7 +5,7 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from integration.pipeline import analyze_ad, AR_DIGITS, parse_quantity, map_material, detect_condition
-from telegram_demo.price_ref import estimate_reference, grade_from_text, format_as_of
+from telegram_demo.price_ref import estimate_reference, grade_from_text, format_as_of, refusal_note
 from telegram_demo.groq_provider import draft_proposal, converse, ProviderUnavailable
 
 import copy as _copy
@@ -500,10 +500,8 @@ class ProposalConversation:
             out+='\n<i>'+escape(note)+'</i>'
         else:
             reason=str(p.get('reason',''))
-            note='محتاج بيانات أنسب عشان أقترح سعر موثوق.'
-            if 'unit' in reason:note='مفيش تقدير للوحدة دي، ومش هفترض وزنها.'
-            elif 'condition' in reason:note='مفيش بيانات كفاية للحالة دي.'
-            elif 'range' in reason:note='التقدير خارج نطاق الأسعار المرصودة، فمش هعرضه.'
+            note=('التقدير خارج نطاق الأسعار المرصودة، فمش هعرضه.' if 'range' in reason
+                  else refusal_note(reason))
             out+='\n\n💰 <b>السعر المقترح: غير متاح</b>\n'+note
         if state.confirmed:out+='\n\n✓ <b>تم اعتماد النسخة هنا فقط.</b>'
         rows=[[('✏️ تعديل','edit'),('✓ اعتماد النسخة','confirm')],[('＋ إعلان جديد','new')]]
