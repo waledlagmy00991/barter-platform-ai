@@ -1,0 +1,18 @@
+name: apply
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -oq *small13.zip
+          rm -f *small13.zip
+          git config user.name waled
+          git config user.email waled@users.noreply.github.com
+          git add -A
+          git rm -q .github/workflows/apply13.yml
+          git commit -m "Price card: print the date the published prices were observed, and say when only one source stands behind the band"
+          git push
