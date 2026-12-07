@@ -295,5 +295,3 @@ def download_photo(file_id):
 def download_voice(file_id):
     return _download(file_id, 5_000_000, 'audio')
 
-# Private test bot: photo hints on by default (set VISION_ENABLED=0 on the service to turn them off).
-os.environ.setdefault('VISION_ENABLED', '1')
