@@ -198,6 +198,7 @@ class State:
     confirmed:bool=False
     last_text:str=''
     turns:list=field(default_factory=list)
+    draft_note:str=''
     revision:str=field(default_factory=lambda:uuid.uuid4().hex[:8])
 
 class ProposalConversation:
@@ -286,18 +287,32 @@ class ProposalConversation:
         source=PHONE.sub('',text.translate(AR_DIGITS))
         if contact:source=re.sub(r'(?:للتواصل|للاتصال|واتساب|تليفون|هاتف|رقم\s*(?:التواصل|الموبايل|الهاتف|التليفون)?)\s*[:：]?\s*$','',source).strip()
         result=analyze_ad_cached(source);e=result['entities'];raw=result['raw_entities']
+        # One conversation builds one offer. Two lots in one message would silently become
+        # one ad with the other lot dropped, so say so instead of picking the first lot.
+        numeric_lots=re.findall(r'(?:\d+(?:\.\d+)?|خمسين|عشرين|تلاتين|ثلاثين)\s*(?:طن|كيلو|كجم|لوح|شيكارة|متر)',source)
+        if (len(set(raw.get('MATERIAL',[])))>1 or len(set(raw.get('QUANTITY',[])))>1
+                or len(set(raw.get('LOCATION',[])))>1 or len(numeric_lots)>1):
+            state.pending='restart'
+            return self._reply(state,'خلّينا في عرض واحد. ابعت خامة واحدة بكمية ومكان واحد.')
         # A short, item-level ad is still an offer: keep what we extracted and ask for the
         # missing field one at a time instead of rejecting the whole message.
-        if not list(raw.get('MATERIAL',[])) and not list(raw.get('QUANTITY',[])):
+        if not (e.get('material_canonical') or e.get('quantity_value') or e.get('location')):
             state.pending='restart'
             return self._reply(state,'مش لاقي عرض واضح في الرسالة دي. اكتب الخامة والكمية، زي: ٣٠ طن حديد تسليح في القاهرة.')
         state.text=source;state.fields=e.copy();state.raw=raw;state.material_tries=0
+        # A family word (حديد، خشب) is not a listing material: the price reference cannot
+        # price it and nothing later confirms it. Ask for the specific material on the first
+        # message and keep the quantity, condition and place already given.
+        if state.fields.get('material_assumed_generic'):
+            state.fields.update(material_canonical=None,material_raw=None,material_assumed_generic=False)
+            state.grade=None
         # A place lifted out of the ad text gets the same test as an answer to the question:
         # a phrase like "أماكن عامة ومعروفة" is not a place, so it is cleared and asked for.
         if state.fields.get('location') and not is_place(state.fields['location']):
             state.fields['location']=''
         state.phone=contact or '';state.contact_done=bool(contact)
-        state.grade=grade_from_text(e.get('material_canonical'),e.get('condition_detected'),source) if e.get('material_canonical') else None
+        if state.fields.get('material_canonical'):
+            state.grade=grade_from_text(state.fields['material_canonical'],state.fields.get('condition_detected'),source)
         match=re.search(r'(?:بإجمالي|باجمالي|إجمالي|اجمالي|الإجمالي|الاجمالي)\s*(?:السعر\s*)?[:：]?\s*(\d{1,12}(?:\.\d{1,2})?)\s*(?:جنيه|ج\.م)(?!\w)',source)
         if match and float(match.group(1))>0:state.asking=float(match.group(1))
         return self._next(state)
@@ -401,12 +416,14 @@ class ProposalConversation:
         if state.text and (not user_texts or user_texts[-1]!=state.text):user_texts.append(state.text)
         original=user_texts[0] if len(user_texts)<2 else user_texts[0]+' '+user_texts[-1]
         used_model=True
+        state.draft_note=''
         try:proposal=_draft_with_deadline(original,facts)
         except ProviderUnavailable as first:
             used_model=False
             # One attempt only: the chain already retried a rate limit, and a second pass
             # doubled the wait for a card. The local draft is good enough to answer with.
             proposal=self._facts_draft(state,facts)
+            state.draft_note='الصياغة دي مكتوبة من تفاصيلك عشان تفضل مطابقة لتفاصيلك.'
             _draft_reason('fallback_provider','%s'%(first,))
         generated=proposal['title']+' '+proposal['description']
         generated_material,_=map_material(generated);generated_condition=detect_condition(generated)
@@ -423,6 +440,7 @@ class ProposalConversation:
             if proposal.get('consistency')=='conflict' and confirmed:bad.append('conflict')
             _draft_reason('fallback_consistency','consistency:'+','.join(bad or ['unknown']))
             proposal=self._facts_draft(state,facts);used_model=False
+            state.draft_note='الصياغة دي مكتوبة من تفاصيلك عشان تفضل مطابقة لتفاصيلك.'
         # model_ok means the model's own text is what the card shows; a local draft that
         # passes the gates is facts_ok. Counting them together hid the real split.
         key='model_ok' if used_model else 'facts_ok'
@@ -459,6 +477,7 @@ class ProposalConversation:
         e=state.fields;p=state.price;proposal=state.proposal
         condition={'هالك':'خردة'}.get(e['condition_detected'],e['condition_detected'])
         out='📦 <b>'+escape(proposal['title'])+'</b>\n\n'+escape(proposal['description'])
+        if getattr(state,'draft_note',''):out+='\n<i>'+escape(state.draft_note)+'</i>'
         facts_line=[escape(f"{e['quantity_value']:g} {e['quantity_unit']}"),escape(condition)]
         if e.get('location'):facts_line.insert(0,'📍 '+escape(e['location']))
         out+='\n\n'+'  ·  '.join(x for x in facts_line if x)
@@ -540,6 +559,11 @@ class ProposalConversation:
         if state.proposal:
             if text in CONFIRM:state.confirmed=True;return self._card(state)
             incoming=analyze_ad(PHONE.sub('',text.translate(AR_DIGITS)))['entities']
+            if incoming.get('material_canonical') and incoming['material_canonical']!=state.fields.get('material_canonical'):
+                # A different material is a new ad: the previous proposal, phone and asking
+                # price must not leak into it. Same-material sentences stay edits.
+                self.sessions[chat_id]=State(updated=now)
+                return self._begin(self.sessions[chat_id],text)
             if incoming.get('material_raw') and incoming.get('quantity_value'):
                 # A full sentence after a card is an edit of the same ad, never a silent
                 # reset: wiping the fields here is what made the flow re-ask the material
