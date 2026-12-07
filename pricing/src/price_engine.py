@@ -84,6 +84,7 @@ class Estimate:
     basis_source_count: int = 0             # sources behind THIS band's basis
     basis: str = ""
     measured_mape_pct: float | None = None
+    as_of: str = ""                 # latest date_observed behind this band (ISO date)
 
 
 @dataclass
@@ -212,6 +213,7 @@ class PriceEngine:
         else:
             p10, p90 = mids[0], mids[-1]
         sources = sorted({r.source for r in stated})
+        as_of = max((r.date for r in stated if r.date), default="")
         return Estimate(
             status="ok",
             level=level, p10=p10, p90=p90, n_rows=len(stated), sources=sources,
@@ -221,6 +223,7 @@ class PriceEngine:
                    f"tax={sorted({r.tax for r in stated})}, condition={cond}"
                    + (f" (default basis: {', '.join(defaulted)})" if defaulted else "")),
             measured_mape_pct=self.measured_mape_pct,
+            as_of=as_of,
         )
 
     def check(self, category: str, unit: str, price: float, item: str | None = None,

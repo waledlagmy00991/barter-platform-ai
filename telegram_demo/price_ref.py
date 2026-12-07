@@ -13,6 +13,19 @@ _COND = {"جديد": "new", "هالك": "scrap"}
 _CATEGORY = {"طوب أحمر": "طوب", "طوب أبيض": "طوب"}
 
 
+MONTHS_AR = ("يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
+             "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر")
+
+
+def format_as_of(iso):
+    """'2026-11-25' -> '25 نوفمبر 2026'. Empty or unparseable input gives ''."""
+    try:
+        y, m, d = (int(x) for x in str(iso).split("-"))
+        return f"{d} {MONTHS_AR[m - 1]} {y}"
+    except Exception:  # noqa: BLE001 - a missing date must not break the card
+        return ""
+
+
 def grade_from_text(material, condition, text):
     """An exact whole-word item name from the published data that appears in this ad."""
     category = _CATEGORY.get(material, material)
@@ -32,7 +45,8 @@ def estimate_reference(material, condition, location, quantity, quantity_unit=No
         raise ValueError("quantity must be finite and positive")
     out = {"supported": False, "reason": None, "price_unit": quantity_unit,
            "fair_unit_price_egp": None, "fair_total_price_egp": None,
-           "grade_used": None, "grade_is_default": grade is None, "band": None}
+           "grade_used": None, "grade_is_default": grade is None, "band": None,
+           "as_of": None}
     category = _CATEGORY.get(material, material)
     if not material_confirmed:
         out["reason"] = "material_assumed"
@@ -48,6 +62,7 @@ def estimate_reference(material, condition, location, quantity, quantity_unit=No
         return out
     out.update(supported=True, fair_unit_price_egp=round(est.level, 2),
                fair_total_price_egp=round(est.level * float(quantity), 2),
-               grade_used=grade, band={"p10_egp": est.p10, "p90_egp": est.p90,
-                                       "rows": est.n_rows, "sources": est.sources})
+               grade_used=grade, as_of=est.as_of,
+               band={"p10_egp": est.p10, "p90_egp": est.p90, "rows": est.n_rows,
+                     "sources": est.sources, "as_of": est.as_of})
     return out

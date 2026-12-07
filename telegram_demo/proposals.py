@@ -5,7 +5,7 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from integration.pipeline import analyze_ad, AR_DIGITS, parse_quantity, map_material, detect_condition
-from telegram_demo.price_ref import estimate_reference, grade_from_text
+from telegram_demo.price_ref import estimate_reference, grade_from_text, format_as_of
 from telegram_demo.groq_provider import draft_proposal, converse, ProviderUnavailable
 
 import copy as _copy
@@ -491,6 +491,10 @@ class ProposalConversation:
             else:out+=f"\nوسيط الأسعار المنشورة: {p['fair_total_price_egp']:,.0f} جنيه إجمالي"
             out+=f"\n{p['fair_unit_price_egp']:,.0f} جنيه {escape(unit_label)}"
             note='مرجع أسعار منشورة، مش سوق مباشر'
+            when=format_as_of(p.get('as_of'))
+            if when:note+=' · الأسعار منشورة في '+when
+            band=p.get('band') or {}
+            if len(band.get('sources') or [])==1:note+=' · مصدر واحد'
             if p.get('grade_is_default') and p.get('grade_used'):note+=' · درجة افتراضية: '+str(p['grade_used'])
             elif p.get('grade_used'):note+=' · '+str(p['grade_used'])
             out+='\n<i>'+escape(note)+'</i>'
