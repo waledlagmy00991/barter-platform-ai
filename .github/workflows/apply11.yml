@@ -1,0 +1,19 @@
+name: apply
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -oq *small11.zip
+          rm -f *small11.zip
+          git config user.name waled
+          git config user.email waled@users.noreply.github.com
+          git add -A
+          git rm -q .github/workflows/apply10.yml
+          git rm -q .github/workflows/apply11.yml
+          git commit -m "Bot flow: restore the conversation guards the newer commits dropped"
+          git push
