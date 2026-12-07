@@ -1,0 +1,19 @@
+name: apply
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -oq *small12.zip
+          rm -f *small12.zip
+          git config user.name waled
+          git config user.email waled@users.noreply.github.com
+          git rm -q vision/artifacts/3-iron_gate.npz vision/artifacts/3-iron_rust.npz
+          git add -A
+          git rm -q .github/workflows/apply12.yml
+          git commit -m "Iron gate: retrain from a manifest with a reproducible script; drop the form and rust heads"
+          git push
