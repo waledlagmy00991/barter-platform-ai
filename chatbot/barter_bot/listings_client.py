@@ -16,6 +16,7 @@ Standard library only.
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -210,12 +211,24 @@ class ListingsClient:
         get: Callable[[str, dict, float], tuple[int, bytes]] | None = None,
         semantic_url: str | None = None,
         post: Callable[[str, dict, dict, float], tuple[int, bytes]] | None = None,
+        ai_search_url: str | None = None,
+        ai_key_provider: Callable[[], str | None] | None = None,
+        ai_timeout: float = 8.0,
     ):
         self.base_url = (base_url or "").rstrip("/")
         # The AI service ranks semantically; when it is unset, down or slow we use the
         # platform's own text search, and the buyer never sees which one answered.
         self.semantic_url = (semantic_url or "").rstrip("/")
+        # The deployed AI service ranks a buyer's sentence against the listings we hand it.
+        # The key is fetched per call; this client never keeps it.
+        self.ai_search_url = (ai_search_url or "").rstrip("/")
+        self.ai_key_provider = ai_key_provider
+        self.ai_timeout = ai_timeout
         self._post = post or self._http_post
+        # One buyer message runs the search several times (the relax ladder). The AI
+        # answer does not change between those runs, so it is cached for a few seconds.
+        self._ai_cache: dict[str, tuple[float, object]] = {}
+        self.ai_cache_ttl = 30.0
         self.token = token
         self.timeout = timeout
         self.limit = max(1, int(limit))
@@ -286,6 +299,68 @@ class ListingsClient:
             return False, []
         return True, [row for row in rows if isinstance(row, Mapping)]
 
+    def _cached(self, key: str):
+        hit = self._ai_cache.get(key)
+        if hit is not None and (time.monotonic() - hit[0]) < self.ai_cache_ttl:
+            return hit[1]
+        return None
+
+    def _remember(self, key: str, value):
+        self._ai_cache[key] = (time.monotonic(), value)
+        return value
+
+    def _published_rows(self) -> list[dict] | None:
+        """Every published listing they will show, in one page: their route has no paging."""
+        cached = self._cached("listings")
+        if cached is not None:
+            return cached
+        try:
+            status, body = self._get(self.url_for({"sort": "newest"}), self._headers(),
+                                     self.timeout)
+        except Exception:
+            return None
+        if status != 200:
+            return None
+        try:
+            payload = json.loads(body.decode("utf-8") or "null")
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return None
+        rows = _rows(payload)
+        return self._remember("listings", list(rows)) if rows is not None else None
+
+    def _ai_search_rows(self, action: Mapping[str, Any],
+                        query: Mapping[str, Any]) -> list[dict] | None:
+        """Their listings, ranked by the AI service. None means it did not answer."""
+        if not self.ai_search_url:
+            return None
+        text = _text(action.get("text")) or _text(query.get("q"))
+        if not text:
+            return None
+        cached = self._cached("ai:" + text)
+        if cached is not None:
+            return cached
+        rows = self._published_rows()
+        if not rows:
+            return None
+        api_key = None
+        if self.ai_key_provider is not None:
+            try:
+                api_key = self.ai_key_provider()
+            except Exception:                        # a missing key is not the buyer's problem
+                api_key = None
+        from .ai_search import AiSearchClient, ordered_rows
+        client = AiSearchClient(self.ai_search_url, timeout=self.ai_timeout,
+                                top_k=self.limit, post=self._post)
+        answer = client.search(text, rows, api_key=api_key, top_k=self.limit)
+        if answer is None:
+            return None
+        # Exact matches are what the service stands behind. Only when it has none do we
+        # offer its alternatives, and then the flow says they are a near miss.
+        exact = answer.get("exact_listing_ids") or []
+        ids = exact or (answer.get("alternative_listing_ids") or [])
+        chosen = {"exact_listing_ids": ids, "alternative_listing_ids": []}
+        return self._remember("ai:" + text, ordered_rows(chosen, rows))
+
     def _headers(self) -> dict:
         headers = {"Accept": "application/json"}
         if self.token:
@@ -324,6 +399,9 @@ class ListingsClient:
                 status=STATUS_UNKNOWN_MATERIAL,
                 detail="no material or catalogue item in the action",
             )
+        ai_rows = self._ai_search_rows(action, query)
+        if ai_rows is not None:
+            return self._finish(ai_rows, query, action)
         answered, rows = self._semantic_rows(action, query)
         if answered:
             return self._finish(rows, query, action)

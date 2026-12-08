@@ -1,0 +1,756 @@
+[
+ {
+  "case": 1,
+  "query": "محتاج حديد تسليح 12 مم للبيع في القاهرة",
+  "top_k": 5,
+  "listings": [
+   {
+    "id": "lst_1001",
+    "title": "حديد تسليح 12 مم طول 12 متر",
+    "description": "سيخ حديد تسليح 12 مم، مخزون جديد، استلام من المخزن بالسادس من نوفمبر",
+    "category": "steel",
+    "condition": "new",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "diameter_mm": 12,
+     "length_m": 12,
+     "grade": "B400"
+    },
+    "price": 32500,
+    "availableQuantity": 40,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_1002",
+    "title": "حديد تسليح 16 مم للبيع بالطن",
+    "description": "حديد تسليح 16 مم، كمية كبيرة، سعر الجملة للتجار",
+    "category": "steel",
+    "condition": "new",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "diameter_mm": 16,
+     "length_m": 12
+    },
+    "price": 31800,
+    "availableQuantity": 120,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_1003",
+    "title": "صاج مجلفن 1 مم",
+    "description": "لفات صاج مجلفن سمك 1 مم، عرض 100 سم",
+    "category": "steel",
+    "condition": "new",
+    "city": "Giza",
+    "governorate": "Giza",
+    "specifications": {
+     "thickness_mm": 1,
+     "galvanized": true
+    },
+    "price": 34000,
+    "availableQuantity": 25,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_1004",
+    "title": "كمرة حديد IPE 200",
+    "description": "كمر حديد IPE 200 طول 12 متر، مستعمل بحالة جيدة من مصنع مقفول",
+    "category": "steel",
+    "condition": "used",
+    "city": "Alexandria",
+    "governorate": "Alexandria",
+    "specifications": {
+     "profile": "IPE 200"
+    },
+    "price": 29500,
+    "availableQuantity": 18,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_1005",
+    "title": "خردة حديد مخلوطة",
+    "description": "خردة حديد مخلوطة من مصنع، متاحة للتحميل من الموقع",
+    "category": "steel",
+    "condition": "scrap",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "mixed": true
+    },
+    "price": 21000,
+    "availableQuantity": 60,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_1006",
+    "title": "خشب MDF سمك 18 مم",
+    "description": "ألواح MDF سمك 18 مم مقاس 183x244 سم",
+    "category": "wood",
+    "condition": "new",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "thickness_mm": 18
+    },
+    "price": 1450,
+    "availableQuantity": 300,
+    "unit": "sheet",
+    "status": "PUBLISHED"
+   }
+  ],
+  "recorded_response": {
+   "status": "MATCH_FOUND",
+   "query": "محتاج حديد تسليح 12 مم للبيع في القاهرة",
+   "parsed": {
+    "entities": [
+     {
+      "text": "محتاج حديد",
+      "label": "INTENT"
+     },
+     {
+      "text": "تسليح 12",
+      "label": "INTENT"
+     },
+     {
+      "text": "مم للبيع",
+      "label": "INTENT"
+     },
+     {
+      "text": "في القاهرة",
+      "label": "INTENT"
+     }
+    ],
+    "semantic_query": "حديد تسليح مم للبيع",
+    "embed_query": "حديد تسليح مم للبيع",
+    "concepts": [
+     "iron_steel"
+    ],
+    "condition": null,
+    "location_terms": [
+     "cairo",
+     "القاهره"
+    ],
+    "min_price": null,
+    "max_price": null,
+    "min_qty": null,
+    "source": "local_ner"
+   },
+   "exact_listing_ids": [
+    "lst_1002",
+    "lst_1001",
+    "L1",
+    "lst_1005"
+   ],
+   "alternative_listing_ids": [],
+   "results": [
+    {
+     "listing_id": "lst_1002",
+     "id": "lst_1002",
+     "title": "حديد تسليح 16 مم للبيع بالطن",
+     "description": "حديد تسليح 16 مم، كمية كبيرة، سعر الجملة للتجار",
+     "category": "steel",
+     "condition": "new",
+     "price": 31800.0,
+     "availableQuantity": 120.0,
+     "unit": "ton",
+     "city": "Cairo",
+     "governorate": "Cairo",
+     "score": 1.156666,
+     "similarity": 0.906666,
+     "lexical_score": 1.0
+    },
+    {
+     "listing_id": "lst_1001",
+     "id": "lst_1001",
+     "title": "حديد تسليح 12 مم طول 12 متر",
+     "description": "سيخ حديد تسليح 12 مم، مخزون جديد، استلام من المخزن بالسادس من نوفمبر",
+     "category": "steel",
+     "condition": "new",
+     "price": 32500.0,
+     "availableQuantity": 40.0,
+     "unit": "ton",
+     "city": "Cairo",
+     "governorate": "Cairo",
+     "score": 1.137145,
+     "similarity": 0.887145,
+     "lexical_score": 1.0
+    },
+    {
+     "listing_id": "L1",
+     "id": "L1",
+     "title": "حديد تسليح 12 مم",
+     "description": "سيخ حديد تسليح 12 مم طول 12 متر حالة جيدة",
+     "category": "rebar_steel",
+     "condition": "used",
+     "price": 32000.0,
+     "availableQuantity": null,
+     "unit": "ton",
+     "city": "Cairo",
+     "governorate": null,
+     "score": 1.131047,
+     "similarity": 0.881047,
+     "lexical_score": 1.0
+    },
+    {
+     "listing_id": "lst_1005",
+     "id": "lst_1005",
+     "title": "خردة حديد مخلوطة",
+     "description": "خردة حديد مخلوطة من مصنع، متاحة للتحميل من الموقع",
+     "category": "steel",
+     "condition": "scrap",
+     "price": 21000.0,
+     "availableQuantity": 60.0,
+     "unit": "ton",
+     "city": "Cairo",
+     "governorate": "Cairo",
+     "score": 1.113776,
+     "similarity": 0.863776,
+     "lexical_score": 1.0
+    }
+   ],
+   "alternatives": [],
+   "alt_reason": null,
+   "missing_demand": null,
+   "resolved_by": "local_ner+rules+hybrid_search",
+   "api_status": "not_needed",
+   "api_error": null,
+   "learned": false,
+   "learned_count": 0,
+   "missing_count": 0
+  }
+ },
+ {
+  "case": 2,
+  "query": "عايز أشتري نحاس خردة بكميات كبيرة",
+  "top_k": 5,
+  "listings": [
+   {
+    "id": "lst_2001",
+    "title": "خردة نحاس أحمر 99%",
+    "description": "خردة نحاس أحمر نقي، أسلاك وبارات مختلطة، وزن كبير",
+    "category": "copper",
+    "condition": "scrap",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "purity": "99%"
+    },
+    "price": 380000,
+    "availableQuantity": 12,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_2002",
+    "title": "بارات نحاس أحمر",
+    "description": "بارات نحاس أحمر مستوردة، أطوال 2 متر، حالة ممتازة",
+    "category": "copper",
+    "condition": "new",
+    "city": "Alexandria",
+    "governorate": "Alexandria",
+    "specifications": {
+     "form": "bar",
+     "length_m": 2
+    },
+    "price": 402000,
+    "availableQuantity": 6,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_2003",
+    "title": "سلك نحاس 2.5 مم لفة 100 متر",
+    "description": "لفة سلك نحاس 2.5 مم للتمديدات الكهربائية",
+    "category": "copper",
+    "condition": "new",
+    "city": "Giza",
+    "governorate": "Giza",
+    "specifications": {
+     "diameter_mm": 2.5,
+     "length_m": 100
+    },
+    "price": 4800,
+    "availableQuantity": 150,
+    "unit": "لفة",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_2004",
+    "title": "نحاس أصفر (صفر) خردة",
+    "description": "خردة نحاس أصفر من ورش تشغيل، كميات أسبوعية متجددة",
+    "category": "copper",
+    "condition": "scrap",
+    "city": "Gharbia",
+    "governorate": "Gharbia",
+    "specifications": {
+     "alloy": "brass"
+    },
+    "price": 240000,
+    "availableQuantity": 8,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_2005",
+    "title": "حديد تسليح 12 مم",
+    "description": "سيخ حديد تسليح 12 مم جديد",
+    "category": "steel",
+    "condition": "new",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "diameter_mm": 12
+    },
+    "price": 32500,
+    "availableQuantity": 40,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_2006",
+    "title": "ألومنيوم سكراب",
+    "description": "خردة ألومنيوم مختلطة من مصنع",
+    "category": "aluminum",
+    "condition": "scrap",
+    "city": "Alexandria",
+    "governorate": "Alexandria",
+    "specifications": {
+     "mixed": true
+    },
+    "price": 85000,
+    "availableQuantity": 30,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   }
+  ],
+  "recorded_response": {
+   "status": "MATCH_FOUND",
+   "query": "عايز أشتري نحاس خردة بكميات كبيرة",
+   "parsed": {
+    "entities": [
+     {
+      "text": "عايز أشتري",
+      "label": "INTENT"
+     },
+     {
+      "text": "نحاس خردة",
+      "label": "INTENT"
+     },
+     {
+      "text": "بكميات كبيرة",
+      "label": "INTENT"
+     }
+    ],
+    "semantic_query": "اشتري نحاس خرده بكميات كبيره",
+    "embed_query": "اشتري نحاس خرده بكميات كبيره",
+    "concepts": [
+     "copper"
+    ],
+    "condition": "scrap",
+    "location_terms": [],
+    "min_price": null,
+    "max_price": null,
+    "min_qty": null,
+    "source": "local_ner"
+   },
+   "exact_listing_ids": [
+    "lst_2001",
+    "lst_2004"
+   ],
+   "alternative_listing_ids": [],
+   "results": [
+    {
+     "listing_id": "lst_2001",
+     "id": "lst_2001",
+     "title": "خردة نحاس أحمر 99%",
+     "description": "خردة نحاس أحمر نقي، أسلاك وبارات مختلطة، وزن كبير",
+     "category": "copper",
+     "condition": "scrap",
+     "price": 380000.0,
+     "availableQuantity": 12.0,
+     "unit": "ton",
+     "city": "Cairo",
+     "governorate": "Cairo",
+     "score": 1.089708,
+     "similarity": 0.839708,
+     "lexical_score": 1.0
+    },
+    {
+     "listing_id": "lst_2004",
+     "id": "lst_2004",
+     "title": "نحاس أصفر (صفر) خردة",
+     "description": "خردة نحاس أصفر من ورش تشغيل، كميات أسبوعية متجددة",
+     "category": "copper",
+     "condition": "scrap",
+     "price": 240000.0,
+     "availableQuantity": 8.0,
+     "unit": "ton",
+     "city": "Gharbia",
+     "governorate": "Gharbia",
+     "score": 1.08381,
+     "similarity": 0.83381,
+     "lexical_score": 1.0
+    }
+   ],
+   "alternatives": [],
+   "alt_reason": null,
+   "missing_demand": null,
+   "resolved_by": "local_ner+rules+hybrid_search",
+   "api_status": "not_needed",
+   "api_error": null,
+   "learned": false,
+   "learned_count": 0,
+   "missing_count": 0
+  }
+ },
+ {
+  "case": 3,
+  "query": "مطلوب ألومنيوم سكراب في الإسكندرية",
+  "top_k": 5,
+  "listings": [
+   {
+    "id": "lst_3001",
+    "title": "خردة ألومنيوم سكراب",
+    "description": "خردة ألومنيوم من قطاعات ومخلفات ورش، مخزنة في الإسكندرية",
+    "category": "aluminum",
+    "condition": "scrap",
+    "city": "Alexandria",
+    "governorate": "Alexandria",
+    "specifications": {
+     "mixed": true
+    },
+    "price": 86000,
+    "availableQuantity": 45,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_3002",
+    "title": "قطاعات ألومنيوم مستعملة",
+    "description": "قطاعات ألومنيوم مستعملة من إزالة واجهات، أطوال مختلفة",
+    "category": "aluminum",
+    "condition": "used",
+    "city": "Alexandria",
+    "governorate": "Alexandria",
+    "specifications": {
+     "form": "profile"
+    },
+    "price": 72000,
+    "availableQuantity": 22,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_3003",
+    "title": "كانز ألومنيوم مضغوط",
+    "description": "بالات كانز مشروبات ألومنيوم مضغوطة جاهزة للصهر",
+    "category": "aluminum",
+    "condition": "scrap",
+    "city": "Beheira",
+    "governorate": "Beheira",
+    "specifications": {
+     "form": "bale"
+    },
+    "price": 58000,
+    "availableQuantity": 35,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_3004",
+    "title": "ألومنيوم صاج 2 مم",
+    "description": "ألواح ألومنيوم سمك 2 مم، جديدة",
+    "category": "aluminum",
+    "condition": "new",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "thickness_mm": 2
+    },
+    "price": 165000,
+    "availableQuantity": 10,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_3005",
+    "title": "خردة نحاس أحمر",
+    "description": "خردة نحاس من ورش كهرباء",
+    "category": "copper",
+    "condition": "scrap",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "purity": "99%"
+    },
+    "price": 375000,
+    "availableQuantity": 5,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_3006",
+    "title": "خشب MDF سمك 18 مم",
+    "description": "ألواح MDF مقاس 183x244 سم",
+    "category": "wood",
+    "condition": "new",
+    "city": "Alexandria",
+    "governorate": "Alexandria",
+    "specifications": {
+     "thickness_mm": 18
+    },
+    "price": 1450,
+    "availableQuantity": 200,
+    "unit": "sheet",
+    "status": "PUBLISHED"
+   }
+  ],
+  "recorded_response": {
+   "status": "MATCH_FOUND",
+   "query": "مطلوب ألومنيوم سكراب في الإسكندرية",
+   "parsed": {
+    "entities": [
+     {
+      "text": "مطلوب ألومنيوم",
+      "label": "INTENT"
+     },
+     {
+      "text": "سكراب في",
+      "label": "INTENT"
+     }
+    ],
+    "semantic_query": "مطلوب الومنيوم سكراب",
+    "embed_query": "مطلوب الومنيوم سكراب",
+    "concepts": [
+     "aluminum"
+    ],
+    "condition": "scrap",
+    "location_terms": [
+     "alexandria",
+     "الاسكندريه",
+     "اسكندريه",
+     "alex",
+     "montazah",
+     "falaky"
+    ],
+    "min_price": null,
+    "max_price": null,
+    "min_qty": null,
+    "source": "local_ner"
+   },
+   "exact_listing_ids": [
+    "lst_2006",
+    "lst_3001"
+   ],
+   "alternative_listing_ids": [],
+   "results": [
+    {
+     "listing_id": "lst_2006",
+     "id": "lst_2006",
+     "title": "ألومنيوم سكراب",
+     "description": "خردة ألومنيوم مختلطة من مصنع",
+     "category": "aluminum",
+     "condition": "scrap",
+     "price": 85000.0,
+     "availableQuantity": 30.0,
+     "unit": "ton",
+     "city": "Alexandria",
+     "governorate": "Alexandria",
+     "score": 1.150348,
+     "similarity": 0.900348,
+     "lexical_score": 1.0
+    },
+    {
+     "listing_id": "lst_3001",
+     "id": "lst_3001",
+     "title": "خردة ألومنيوم سكراب",
+     "description": "خردة ألومنيوم من قطاعات ومخلفات ورش، مخزنة في الإسكندرية",
+     "category": "aluminum",
+     "condition": "scrap",
+     "price": 86000.0,
+     "availableQuantity": 45.0,
+     "unit": "ton",
+     "city": "Alexandria",
+     "governorate": "Alexandria",
+     "score": 1.147978,
+     "similarity": 0.897978,
+     "lexical_score": 1.0
+    }
+   ],
+   "alternatives": [],
+   "alt_reason": null,
+   "missing_demand": null,
+   "resolved_by": "local_ner+rules+hybrid_search",
+   "api_status": "not_needed",
+   "api_error": null,
+   "learned": false,
+   "learned_count": 0,
+   "missing_count": 0
+  }
+ },
+ {
+  "case": 4,
+  "query": "محتاج بلاستيك PET مجروش للتصدير بكميات كبيرة",
+  "top_k": 5,
+  "listings": [
+   {
+    "id": "lst_4001",
+    "title": "حديد تسليح 12 مم",
+    "description": "سيخ حديد تسليح 12 مم جديد",
+    "category": "steel",
+    "condition": "new",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "diameter_mm": 12
+    },
+    "price": 32500,
+    "availableQuantity": 40,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_4002",
+    "title": "خردة نحاس أحمر",
+    "description": "خردة نحاس أحمر نقي",
+    "category": "copper",
+    "condition": "scrap",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "purity": "99%"
+    },
+    "price": 380000,
+    "availableQuantity": 12,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_4003",
+    "title": "ألومنيوم سكراب",
+    "description": "خردة ألومنيوم مختلطة",
+    "category": "aluminum",
+    "condition": "scrap",
+    "city": "Alexandria",
+    "governorate": "Alexandria",
+    "specifications": {
+     "mixed": true
+    },
+    "price": 85000,
+    "availableQuantity": 30,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_4004",
+    "title": "خشب MDF سمك 18 مم",
+    "description": "ألواح MDF مقاس 183x244 سم",
+    "category": "wood",
+    "condition": "new",
+    "city": "Cairo",
+    "governorate": "Cairo",
+    "specifications": {
+     "thickness_mm": 18
+    },
+    "price": 1450,
+    "availableQuantity": 200,
+    "unit": "sheet",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_4005",
+    "title": "كمرة حديد IPE 200",
+    "description": "كمر حديد مستعمل",
+    "category": "steel",
+    "condition": "used",
+    "city": "Alexandria",
+    "governorate": "Alexandria",
+    "specifications": {
+     "profile": "IPE 200"
+    },
+    "price": 29500,
+    "availableQuantity": 18,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   },
+   {
+    "id": "lst_4006",
+    "title": "بارات نحاس أحمر",
+    "description": "بارات نحاس أطوال 2 متر",
+    "category": "copper",
+    "condition": "new",
+    "city": "Giza",
+    "governorate": "Giza",
+    "specifications": {
+     "form": "bar"
+    },
+    "price": 402000,
+    "availableQuantity": 6,
+    "unit": "ton",
+    "status": "PUBLISHED"
+   }
+  ],
+  "recorded_response": {
+   "status": "NO_EXACT_MATCH",
+   "query": "محتاج بلاستيك PET مجروش للتصدير بكميات كبيرة",
+   "parsed": {
+    "entities": [
+     {
+      "text": "محتاج بلاستيك",
+      "label": "INTENT"
+     },
+     {
+      "text": "PET مجروش للتصدير بكميات كبيرة",
+      "label": "INTENT"
+     }
+    ],
+    "semantic_query": "بلاستيك pet مجروش للتصدير بكميات كبيره",
+    "embed_query": "بلاستيك pet مجروش للتصدير بكميات كبيره",
+    "concepts": [
+     "pet",
+     "plastics_general"
+    ],
+    "condition": null,
+    "location_terms": [],
+    "min_price": null,
+    "max_price": null,
+    "min_qty": null,
+    "source": "local_ner"
+   },
+   "exact_listing_ids": [],
+   "alternative_listing_ids": [],
+   "results": [],
+   "alternatives": [],
+   "alt_reason": null,
+   "missing_demand": {
+    "should_notify_sellers": true,
+    "should_offer_buyer_alert": true,
+    "alert_eligible": true,
+    "buyer_opt_in_required": true,
+    "requires_category_confirmation": false,
+    "material_key": "pet",
+    "material_label": "بلاستيك pet مجروش للتصدير بكميات كبيره",
+    "category_guess": "PET",
+    "category_key": "pet",
+    "condition": null,
+    "location": null,
+    "min_price": null,
+    "max_price": null,
+    "raw_query": "محتاج بلاستيك PET مجروش للتصدير بكميات كبيرة"
+   },
+   "resolved_by": "local_ner+rules+hybrid_search",
+   "api_status": "not_needed",
+   "api_error": null,
+   "learned": false,
+   "learned_count": 0,
+   "missing_count": 0
+  }
+ }
+]

@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
+from typing import Any
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
@@ -64,6 +66,30 @@ class AnalyzeRequest(BaseModel):
         if not value.strip():
             raise ValueError('text must not be blank')
         return value
+
+
+class AiListing(BaseModel):
+    """One listing as the caller sends it. The service searches only what it is given."""
+    model_config = ConfigDict(extra='ignore')
+    id: StrictStr = Field(min_length=1, max_length=200)
+    title: StrictStr = ""
+    description: StrictStr = ""
+    category: Any = None
+    condition: StrictStr | None = None
+    city: StrictStr | None = None
+    governorate: StrictStr | None = None
+    specifications: Any = None
+    price: float | None = Field(default=None, allow_inf_nan=False)
+    availableQuantity: float | None = Field(default=None, allow_inf_nan=False)
+    unit: StrictStr | None = None
+    status: StrictStr | None = None
+
+
+class AiSearchRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    query: StrictStr = Field(min_length=1, max_length=500)
+    top_k: int = Field(default=20, ge=1, le=100)
+    listings: list[AiListing] | None = None
 
 
 class ListingFilter(BaseModel):
@@ -155,3 +181,16 @@ def listing_index_refresh(full: bool = False):
     if service is None:
         raise HTTPException(status_code=503, detail='semantic index is not configured')
     return service.refresh(full=full)
+
+
+@app.post('/ai/search')
+def ai_search(req: AiSearchRequest):
+    """Ranked listing ids for the caller's sentence, over the caller's own listings only.
+
+    Request-scoped by design: nothing is remembered between calls, so one request can never
+    see another request's rows.
+    """
+    from semantic.query_search import search_listings
+
+    listings = [listing.model_dump() for listing in (req.listings or [])]
+    return search_listings(req.query, listings, top_k=req.top_k)

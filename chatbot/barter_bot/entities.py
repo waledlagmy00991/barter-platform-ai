@@ -24,6 +24,33 @@ PRICE_RE = re.compile(rf"({_NUM})\s*(?:جنيه|جنية|ج\b|egp|le\b|l\.e)")
 PRICE_PREFIX_RE = re.compile(rf"(?:ب|بسعر|سعره|سعرها)\s*({_NUM})(?!\s*(?:{_UNIT_RE}))")
 PHONE_RE = re.compile(r"(?<!\d)(?:\+?20)?0?(1[0125]\d{8})(?!\d)")
 
+# Spoken numbers: "مية كيلو حديد" is 100 kilos, "40 ألف جنيه" is 40000 EGP.
+_WORD_NUM = {
+    "نص": 0.5, "ربع": 0.25,
+    "واحد": 1, "واحده": 1, "اتنين": 2, "اثنين": 2, "تلاته": 3, "ثلاثه": 3,
+    "اربعه": 4, "خمسه": 5, "سته": 6, "سبعه": 7, "تمانيه": 8, "تسعه": 9, "عشره": 10,
+    "عشرين": 20, "تلاتين": 30, "اربعين": 40, "خمسين": 50, "ستين": 60,
+    "سبعين": 70, "تمانين": 80, "تسعين": 90,
+    "ميه": 100, "مئه": 100, "ميتين": 200, "مئتين": 200,
+    "تلاتميه": 300, "ربعميه": 400, "خمسميه": 500, "ستميه": 600,
+    "سبعميه": 700, "تمانميه": 800, "تسعميه": 900,
+}
+_MULT = {"الف": 1000, "الاف": 1000, "مليون": 1000000, "مليين": 2000000}
+_WORD_NUM_RE = "|".join(sorted((re.escape(w) for w in _WORD_NUM), key=len, reverse=True))
+_MULT_RE = "|".join(sorted((re.escape(w) for w in _MULT), key=len, reverse=True))
+WORD_QTY_RE = re.compile(rf"({_WORD_NUM_RE})\s*({_UNIT_RE})(?![\w])")
+WORD_PRICE_RE = re.compile(rf"({_WORD_NUM_RE})\s*(?:({_MULT_RE})\s*)?(?:جنيه|جنية)")
+DIGIT_MULT_PRICE_RE = re.compile(rf"({_NUM})\s*({_MULT_RE})\s*(?:جنيه|جنية)")
+
+
+def _word_value(word, mult=None):
+    value = _WORD_NUM.get(word)
+    if value is None:
+        return None
+    if mult:
+        value *= _MULT[mult]
+    return float(value)
+
 CITIES = ["القاهره", "الجيزه", "الاسكندريه", "المنصوره", "الدقهليه", "طنطا", "الغربيه", "الشرقيه", "الزقازيق",
           "بورسعيد", "السويس", "الاسماعيليه", "دمياط", "كفر الشيخ", "المنوفيه", "شبين الكوم", "البحيره", "دمنهور",
           "الفيوم", "بني سويف", "المنيا", "اسيوط", "سوهاج", "قنا", "الاقصر", "اسوان", "العاشر من رمضان",
@@ -78,9 +105,14 @@ def mask_for_intent(text, lexicon):
 def extract_quantity(text):
     t = normalize(text)
     m = QTY_RE.search(t)
-    if not m:
-        return None
-    return {"value": float(m.group(1)), "unit": UNIT_SURFACE[m.group(2)], "raw_unit": m.group(2)}
+    if m:
+        return {"value": float(m.group(1)), "unit": UNIT_SURFACE[m.group(2)], "raw_unit": m.group(2)}
+    m = WORD_QTY_RE.search(t)
+    if m:
+        value = _word_value(m.group(1))
+        if value is not None:
+            return {"value": value, "unit": UNIT_SURFACE[m.group(2)], "raw_unit": m.group(2)}
+    return None
 
 
 def extract_price(text):
@@ -92,6 +124,12 @@ def extract_price(text):
     m = PRICE_PREFIX_RE.search(t)
     if m:
         return float(m.group(1))
+    m = DIGIT_MULT_PRICE_RE.search(t)
+    if m:
+        return float(m.group(1)) * _MULT[m.group(2)]
+    m = WORD_PRICE_RE.search(t)
+    if m:
+        return _word_value(m.group(1), m.group(2))
     return None
 
 

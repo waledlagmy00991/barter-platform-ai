@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass, field
 
 from . import entities as E
+from .buyer_flow import BuyerFlow, looks_like_buy
 from .intent import IntentClassifier
 from .listing_check import check_listing
 from .retrieval import PriceRetriever, published_slices
@@ -66,8 +67,10 @@ def btn(i, label):
 
 
 class Bot:
-    def __init__(self, retriever: PriceRetriever, classifier: IntentClassifier):
+    def __init__(self, retriever: PriceRetriever, classifier: IntentClassifier, search=None,
+                 composer=None):
         self.ret, self.clf = retriever, classifier
+        self.buyer = BuyerFlow(self, search, composer)
 
     # ---------------------------------------------------------------- public
     def handle(self, sess: Session, text: str, button: str | None = None) -> Reply:
@@ -89,6 +92,8 @@ class Bot:
 
     # ---------------------------------------------------------------- idle routing
     def _route(self, sess, intent, text):
+        if sess.flow == "search_buy" and sess.slots and intent in ("unknown", "edit", "search_buy"):
+            return self.buyer.handle(sess, text)
         if intent == "greeting":
             return self._r(sess, ["أهلاً بيك. أقدر أساعدك تنزل إعلان بيع، تعرف سعر خامة منشور، تقارن سعرك، تدور على خامة، أو تعمل عرض مقايضة."],
                            self._menu())
@@ -103,8 +108,17 @@ class Bot:
             return self._r(sess, ["مفيش حاجة شغالة دلوقتي أوقفها."])
         if intent == "edit":
             return self._r(sess, ["مفيش إعلان مفتوح أعدله. قولي لو عايز تنزل إعلان جديد."], self._menu())
+        if intent == "search_buy":
+            return (self.buyer.handle(sess, text) if sess.flow == "search_buy" and sess.slots
+                    else self.buyer.start(sess, text))
+        if intent == "unknown" and sess.flow == "search_buy" and sess.slots:
+            return self.buyer.handle(sess, text)
+        if intent == "unknown" and looks_like_buy(self, text):
+            return self.buyer.start(sess, text)
         if intent == "unknown":
             return self._r(sess, ["مفهمتش قصدك. تقصد إيه: إعلان بيع، سعر، مقارنة سعر، بحث، ولا مقايضة؟"], self._menu())
+        if intent in ("price_check", "price_lookup") and looks_like_buy(self, text) and E.extract_quantity(text):
+            return self.buyer.start(sess, text)
         sess.flow, sess.slots, sess.options, sess.pending_unit = intent, {}, [], None
         self._prefill(sess, text)
         if sess.flow in ("price_lookup", "price_check") and sess.slots.get("_prefill") == "unknown":
@@ -215,6 +229,8 @@ class Bot:
     # ---------------------------------------------------------------- continue a flow
     def _continue(self, sess, text):
         step, s = sess.step, sess.slots
+        if sess.flow == "search_buy":
+            return self.buyer.handle(sess, text)
         if step in ("pick_item", "pick_unit"):
             return self._pick(sess, text)
         if step == "edit_which":
@@ -368,6 +384,10 @@ class Bot:
     # ---------------------------------------------------------------- buttons
     def _button(self, sess, b):
         kind, _, val = b.partition(":")
+        if kind == "flow" and val == "search_buy":
+            return self.buyer.start(sess, "")
+        if sess.flow == "search_buy":
+            return self.buyer.button(sess, b)
         if kind == "flow":
             sess.flow, sess.step, sess.slots, sess.options = val, None, {}, []
             return self._advance(sess)

@@ -196,3 +196,16 @@ def test_a_fabricating_model_reply_is_dropped(bot):
     reply = say(bot, sess, "محتاج 5 طن حديد خردة في العاشر من رمضان")
     assert "999" not in " ".join(reply.text)
     assert "لقيت" in " ".join(reply.text)
+
+
+def test_a_trailing_size_is_not_shown_back_to_the_buyer():
+    from chatbot.barter_bot.buyer_flow import _display_material
+    assert _display_material("حديد تسليح مم") == "حديد تسليح"
+    assert _display_material("حديد تسليح") == "حديد تسليح"
+
+
+def test_the_search_term_has_no_leftover_size():
+    from chatbot.barter_bot.buyer_flow import _display_material
+    assert _display_material("حديد تسليح مم") == "حديد تسليح"
+    assert _display_material("حديد تسليح 12 مم") == "حديد تسليح"
+    assert _display_material("نحاس أحمر") == "نحاس أحمر"

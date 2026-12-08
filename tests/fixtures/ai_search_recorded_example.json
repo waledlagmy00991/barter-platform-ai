@@ -1,0 +1,42 @@
+[
+  {
+    "query": "عايز 5 طن خردة حديد تسليح",
+    "response": {
+      "status": "ok",
+      "query": "عايز 5 طن خردة حديد تسليح",
+      "parsed": {"material": "حديد تسليح", "quantity": 5, "unit": "طن"},
+      "exact_listing_ids": ["9f1c2d3e-0001-4a11-8b21-1a2b3c4d5e01"],
+      "alternative_listing_ids": [],
+      "results": [],
+      "alternatives": [],
+      "alt_reason": null,
+      "missing_demand": null,
+      "resolved_by": "semantic",
+      "api_status": null,
+      "api_error": null,
+      "learned": false,
+      "learned_count": 0,
+      "missing_count": 0
+    }
+  },
+  {
+    "query": "عايز 5 طن خردة حديد في أسوان",
+    "response": {
+      "status": "no_match",
+      "query": "عايز 5 طن خردة حديد في أسوان",
+      "parsed": {"material": "حديد", "quantity": 5, "unit": "طن", "city": "أسوان"},
+      "exact_listing_ids": [],
+      "alternative_listing_ids": [],
+      "results": [],
+      "alternatives": [],
+      "alt_reason": null,
+      "missing_demand": null,
+      "resolved_by": "semantic",
+      "api_status": null,
+      "api_error": null,
+      "learned": false,
+      "learned_count": 0,
+      "missing_count": 0
+    }
+  }
+]

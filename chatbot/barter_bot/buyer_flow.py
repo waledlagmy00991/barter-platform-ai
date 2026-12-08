@@ -15,6 +15,8 @@ slots and returns the `search_listings` action for a backend to execute.
 """
 from __future__ import annotations
 
+import re
+
 from . import entities as E
 from .textnorm import normalize
 
@@ -204,10 +206,12 @@ class BuyerFlow:
         s = sess.slots
         act = {
             "type": "search_listings",
-            "material": s["material"]["text"],
+            "material": _display_material(s["material"]["text"]),
             "catalogue_item": None,
             "city": None if "city" in relax else s.get("city"),
             "quantity": None if "quantity" in relax else s.get("quantity"),
+            # The buyer's own sentence, for the AI service's parser. Not used by text search.
+            "text": s.get("_last_message") or "",
         }
         if s.get("condition") and "condition" not in relax:
             act["condition"] = s["condition"]
@@ -277,13 +281,25 @@ class BuyerFlow:
         s = sess.slots
         bits = []
         if self._filled(s, "material"):
-            bits.append(s["material"]["text"])
+            bits.append(_display_material(s["material"]["text"]))
         if self._filled(s, "quantity"):
             q = s["quantity"]
             bits.append(f"{_num(q['value'])} {q.get('unit') or ''}".strip())
         if self._filled(s, "city"):
             bits.append(s["city"])
         return ("، ".join(bits) + ". ") if bits else ""
+
+
+_SIZE_TAIL = re.compile(r"(?:\s+(?:مم|سم|مللي|مل|م|بوصة|بوصه|متر))+$")
+_DIGIT_TAIL = re.compile(r"\s+\d+(?:[.,]\d+)?$")
+
+
+def _display_material(text):
+    """The extractor keeps a size with no number ("حديد تسليح مم"); drop it for the buyer
+    and for the search term, since it matches no listing title."""
+    cleaned = _SIZE_TAIL.sub("", text or "").strip()
+    cleaned = _DIGIT_TAIL.sub("", cleaned).strip()
+    return cleaned or (text or "").strip()
 
 
 def _is_family(text):

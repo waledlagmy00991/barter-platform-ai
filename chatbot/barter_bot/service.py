@@ -41,10 +41,20 @@ def _listing_search():
         return None
     from .listings_client import ListingsClient
 
+    key_file = (os.environ.get("AI_API_KEY_FILE") or "").strip()
+
+    def _key():
+        if not key_file:
+            return None
+        with open(key_file, encoding="utf-8") as handle:
+            return handle.read().strip() or None
+
     return ListingsClient(
         base,
         token=(os.environ.get("BIKIA_API_TOKEN") or None),
         semantic_url=(os.environ.get("AI_SERVICE_URL") or None),
+        ai_search_url=(os.environ.get("AI_SEARCH_URL") or None),
+        ai_key_provider=_key if key_file else None,
     ).search
 
 
