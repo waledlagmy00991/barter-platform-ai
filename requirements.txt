@@ -21,3 +21,4 @@ cleanlab>=2.6
 # Evaluation figures only (vision/src/ev.py, vision/src/evc.py).
 matplotlib>=3.8
 onnxruntime>=1.17
+tokenizers>=0.15

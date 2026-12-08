@@ -66,6 +66,38 @@ class AnalyzeRequest(BaseModel):
         return value
 
 
+class ListingFilter(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    city: StrictStr | None = Field(default=None, max_length=100)
+    governorate: StrictStr | None = Field(default=None, max_length=100)
+    condition: StrictStr | None = Field(default=None, max_length=40)
+    max_price: float | None = Field(default=None, gt=0, allow_inf_nan=False, strict=True)
+    min_quantity: float | None = Field(default=None, gt=0, allow_inf_nan=False, strict=True)
+    unit: StrictStr | None = Field(default=None, max_length=40)
+
+
+class ListingSearchRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    query: StrictStr = Field(min_length=1, max_length=500)
+    top_k: int = Field(default=20, ge=1, le=50)
+    filters: ListingFilter | None = None
+
+
+_SEMANTIC = None
+_SEMANTIC_LOCK = threading.Lock()
+
+
+def _semantic():
+    """The listing search service, built once from the environment."""
+    global _SEMANTIC
+    if _SEMANTIC is None:
+        with _SEMANTIC_LOCK:
+            if _SEMANTIC is None:
+                from semantic.service import build_service
+                _SEMANTIC = build_service() or False
+    return _SEMANTIC or None
+
+
 @app.exception_handler(RequestValidationError)
 async def safe_validation_error(request, exc):
     # Do not echo raw input, which can include non-finite values or private text.
@@ -99,3 +131,27 @@ def analyze(req: AnalyzeRequest):
         raise HTTPException(status_code=422, detail='Input cannot be evaluated safely') from exc
     finally:
         _INFERENCE_SLOTS.release()
+
+
+@app.post('/ai/listing-search')
+def listing_search(req: ListingSearchRequest):
+    """Ranked listings for the bot. Cosine ranks, then the hard filters apply."""
+    service = _semantic()
+    if service is None:
+        raise HTTPException(status_code=503, detail='semantic index is not configured')
+    from semantic.embedder import EmbedderUnavailable
+    try:
+        return service.search(req.query,
+                              req.filters.model_dump(exclude_none=True) if req.filters else None,
+                              req.top_k)
+    except EmbedderUnavailable as exc:
+        raise HTTPException(status_code=503, detail='embedding model is not installed') from exc
+
+
+@app.post('/ai/listing-index/refresh')
+def listing_index_refresh(full: bool = False):
+    """Rebuild the index. The scheduler calls this; so can an operator."""
+    service = _semantic()
+    if service is None:
+        raise HTTPException(status_code=503, detail='semantic index is not configured')
+    return service.refresh(full=full)

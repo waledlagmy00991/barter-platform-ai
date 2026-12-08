@@ -28,10 +28,36 @@ MAX_BODY = 8 * 1024
 MAX_ID = 128
 
 
+def _listing_search():
+    """The marketplace search the buyer flow calls, or None when no base URL is configured.
+
+    BIKIA_API_URL is the public marketplace API (the bot only reads listings).
+    BIKIA_API_TOKEN is optional: the route is public today.
+    AI_SERVICE_URL points at our own AI service; when it is set the client asks its
+    semantic endpoint first and falls back to the platform's text search silently.
+    """
+    base = (os.environ.get("BIKIA_API_URL") or "").strip()
+    if not base:
+        return None
+    from .listings_client import ListingsClient
+
+    return ListingsClient(
+        base,
+        token=(os.environ.get("BIKIA_API_TOKEN") or None),
+        semantic_url=(os.environ.get("AI_SERVICE_URL") or None),
+    ).search
+
+
 class Engine:
-    def __init__(self, prices=None, model=None):
+    def __init__(self, prices=None, model=None, search=None, composer=None):
+        if search is None:
+            search = _listing_search()
+        if composer is None:
+            from .composer import Composer
+            composer = Composer.from_env()
         self.bot = Bot(PriceRetriever(prices or ROOT / "data" / "prices.csv"),
-                       IntentClassifier.load(model or ROOT / "barter_bot" / "intent_model.json"))
+                       IntentClassifier.load(model or ROOT / "barter_bot" / "intent_model.json"),
+                       search=search, composer=composer)
         self.sessions = {}
         self.lock = threading.Lock()
 
