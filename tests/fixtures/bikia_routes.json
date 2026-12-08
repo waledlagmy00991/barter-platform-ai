@@ -1,0 +1,54 @@
+{
+  "repo": "es1amnagm/BIKIA",
+  "branch": "main",
+  "read_at": "2026-12-08",
+  "read_with": "github get-file-content through the connected GitHub account",
+  "note": "The routes the backend really mounts, as read from the files below. guard is a list of the roles allowedTo() takes, null for none, 'authenticated' for verifyAccessToken only, 'owner_in_controller' for a role check inside the controller, 'commented_out' where the guard exists but is commented out.",
+  "files": [
+    "Server/src/app.js",
+    "Server/src/features/auth/auth.routes.js",
+    "Server/src/features/Listing/listing.routes.js",
+    "Server/src/features/purchaseRequest/purchase.request.routes.js",
+    "Server/src/features/invitation/invitation.routes.js",
+    "Server/src/features/admin/admin.routes.js",
+    "Server/src/features/admin/category/material.category.routes.js",
+    "Server/src/features/auction/auction.routes.js"
+  ],
+  "routes": [
+    {"method": "GET", "path": "/api/health", "guard": null, "mounted": true, "source": "Server/src/app.js"},
+
+    {"method": "POST", "path": "/api/auth/register", "guard": null, "mounted": true, "source": "Server/src/features/auth/auth.routes.js"},
+    {"method": "POST", "path": "/api/auth/login", "guard": null, "mounted": true, "source": "Server/src/features/auth/auth.routes.js"},
+    {"method": "POST", "path": "/api/auth/logout", "guard": null, "mounted": true, "source": "Server/src/features/auth/auth.routes.js"},
+    {"method": "GET", "path": "/api/auth/refresh-token", "guard": null, "mounted": true, "source": "Server/src/features/auth/auth.routes.js"},
+    {"method": "GET", "path": "/api/auth/verify-email", "guard": null, "mounted": true, "source": "Server/src/features/auth/auth.routes.js"},
+    {"method": "GET", "path": "/api/auth/me", "guard": "authenticated", "mounted": true, "source": "Server/src/features/auth/auth.routes.js"},
+    {"method": "POST", "path": "/api/auth/forget-password", "guard": null, "mounted": true, "source": "Server/src/features/auth/auth.routes.js"},
+    {"method": "POST", "path": "/api/auth/reset-password", "guard": null, "mounted": true, "source": "Server/src/features/auth/auth.routes.js"},
+
+    {"method": "POST", "path": "/api/company-verification/documents", "guard": "owner_in_controller", "mounted": true, "source": "Server/src/features/auth/companyVerification/company.verification.routes.js"},
+    {"method": "GET", "path": "/api/company-verification/me", "guard": "owner_in_controller", "mounted": true, "source": "Server/src/features/auth/companyVerification/company.verification.routes.js"},
+
+    {"method": "POST", "path": "/api/invitations", "guard": ["OWNER", "ADMIN"], "mounted": true, "source": "Server/src/features/invitation/invitation.routes.js"},
+    {"method": "POST", "path": "/api/invitations/accept", "guard": null, "mounted": true, "source": "Server/src/features/invitation/invitation.routes.js"},
+    {"method": "POST", "path": "/api/invitations/complete", "guard": null, "mounted": true, "source": "Server/src/features/invitation/invitation.routes.js"},
+    {"method": "POST", "path": "/api/invitations/resend", "guard": ["OWNER", "ADMIN"], "mounted": true, "source": "Server/src/features/invitation/invitation.routes.js"},
+
+    {"method": "POST", "path": "/api/listings", "guard": ["OWNER", "ADMIN", "SELLER"], "mounted": true, "source": "Server/src/features/Listing/listing.routes.js"},
+    {"method": "PATCH", "path": "/api/listings/{listingId}", "guard": ["OWNER", "ADMIN", "SELLER"], "mounted": true, "source": "Server/src/features/Listing/listing.routes.js"},
+    {"method": "DELETE", "path": "/api/listings/{listingId}", "guard": ["OWNER", "ADMIN", "SELLER"], "mounted": true, "source": "Server/src/features/Listing/listing.routes.js"},
+
+    {"method": "POST", "path": "/api/purchase-requests", "guard": ["BUYER", "ADMIN", "OWNER"], "mounted": true, "source": "Server/src/features/purchaseRequest/purchase.request.routes.js"},
+    {"method": "PATCH", "path": "/api/purchase-requests/{requestId}/approve", "guard": ["SELLER", "ADMIN", "OWNER"], "mounted": true, "source": "Server/src/features/purchaseRequest/purchase.request.routes.js"},
+    {"method": "PATCH", "path": "/api/purchase-requests/{requestId}/cancel", "guard": ["BUYER", "ADMIN", "OWNER"], "mounted": true, "source": "Server/src/features/purchaseRequest/purchase.request.routes.js"},
+
+    {"method": "GET", "path": "/api/admin/categories", "guard": "commented_out", "mounted": true, "source": "Server/src/features/admin/category/material.category.routes.js"},
+    {"method": "GET", "path": "/api/admin/categories/{id}", "guard": "commented_out", "mounted": true, "source": "Server/src/features/admin/category/material.category.routes.js"},
+    {"method": "POST", "path": "/api/admin/categories", "guard": "commented_out", "mounted": true, "source": "Server/src/features/admin/category/material.category.routes.js"},
+    {"method": "PATCH", "path": "/api/admin/categories/{id}", "guard": "commented_out", "mounted": true, "source": "Server/src/features/admin/category/material.category.routes.js"},
+    {"method": "DELETE", "path": "/api/admin/categories/{id}", "guard": "commented_out", "mounted": true, "source": "Server/src/features/admin/category/material.category.routes.js"},
+    {"method": "PATCH", "path": "/api/admin/categories/{id}/status", "guard": "commented_out", "mounted": true, "source": "Server/src/features/admin/category/material.category.routes.js"},
+
+    {"method": "POST", "path": "/api/auctions", "guard": ["OWNER", "ADMIN", "SELLER"], "mounted": false, "source": "Server/src/features/auction/auction.routes.js"}
+  ]
+}

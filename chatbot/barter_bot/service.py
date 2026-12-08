@@ -1,13 +1,18 @@
 """HTTP service and adapter entry point (standard library only).
 
 Adapter contract (what a platform backend or a Telegram/WhatsApp relay calls):
-    handle_message(session_id: str, text: str, button: str | None = None) -> dict
+    handle_message(session_id: str, text: str, button: str | None = None,
+                   account: dict | None = None) -> dict
     {"replies": [str], "buttons": [{"id", "label"}], "intent": str|None, "confidence": float|None,
      "action": None | {"type": "create_listing"|"search_listings"|"barter_offer"|"price_reference", ...},
      "state": str}
 `action` is the structured result for the backend to act on; the bot itself never publishes anything.
+`account` is the signed-in account the message came from: {"user_id", "roles", "company_id",
+"token"}. It is optional and only read when present. With it, the bot serves a seller or an owner
+too, through the role-scoped action registry; without it the bot is the buyer assistant it was.
+The token is used for that call and never stored.
 
-HTTP:  POST /message  {"session_id": "...", "text": "...", "button": "optional id"}   GET /health
+HTTP:  POST /message  {"session_id": "...", "text": "...", "button": "optional id", "account": {...}}   GET /health
 Message text is never logged. Sessions live in memory only and expire after SESSION_TTL seconds.
 """
 import json
@@ -59,7 +64,7 @@ def _listing_search():
 
 
 class Engine:
-    def __init__(self, prices=None, model=None, search=None, composer=None):
+    def __init__(self, prices=None, model=None, search=None, composer=None, actions=None):
         if search is None:
             search = _listing_search()
         if composer is None:
@@ -68,8 +73,16 @@ class Engine:
         self.bot = Bot(PriceRetriever(prices or ROOT / "data" / "prices.csv"),
                        IntentClassifier.load(model or ROOT / "barter_bot" / "intent_model.json"),
                        search=search, composer=composer)
+        self.actions = actions
         self.sessions = {}
         self.lock = threading.Lock()
+
+    def action_flow(self):
+        """Built on first use, so a run with no accounts never pays for the registry."""
+        if self.actions is None:
+            from .actions.flow import ActionFlow
+            self.actions = ActionFlow.from_env()
+        return self.actions
 
     def _session(self, sid):
         now = time.time()
@@ -84,11 +97,18 @@ class Engine:
             s = self.sessions[sid] = Session()
         return s
 
-    def handle_message(self, session_id, text, button=None):
+    def handle_message(self, session_id, text, button=None, account=None):
         if not isinstance(session_id, str) or not session_id or len(session_id) > MAX_ID:
             raise ValueError("session_id must be a non-empty string up to 128 chars")
         if not isinstance(text, str) or (button is not None and not isinstance(button, str)):
             raise ValueError("text and button must be strings")
+        if account is not None:
+            from .actions.registry import Account
+            actor = Account.from_dict(account) if isinstance(account, dict) else account
+            with self.lock:
+                answered = self.action_flow().handle(actor, session_id, text, button)
+            if answered is not None:
+                return answered
         with self.lock:
             return self.bot.handle(self._session(session_id), text, button).to_dict()
 
@@ -122,7 +142,8 @@ def make_handler(engine):
                 data = json.loads(self.rfile.read(n).decode("utf-8"))
                 if not isinstance(data, dict):
                     raise ValueError("body must be an object")
-                out = engine.handle_message(data.get("session_id"), data.get("text", ""), data.get("button"))
+                out = engine.handle_message(data.get("session_id"), data.get("text", ""),
+                                           data.get("button"), data.get("account"))
             except (ValueError, UnicodeDecodeError) as e:
                 return self._send(400, {"error": str(e)[:200]})
             self._send(200, out)

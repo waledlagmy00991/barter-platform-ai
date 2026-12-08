@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "generated_from": {
+    "repo": "es1amnagm/BIKIA",
+    "branch": "main",
+    "read_at": "2026-12-08",
+    "read_with": "github get-file-content and search-code through the connected GitHub account",
+    "files": [
+      "Server/src/app.js",
+      "Server/src/features/Listing/listing.routes.js",
+      "Server/src/features/purchaseRequest/purchase.request.routes.js",
+      "Server/src/features/invitation/invitation.routes.js",
+      "Server/src/features/admin/admin.routes.js",
+      "Server/src/features/admin/category/material.category.routes.js",
+      "Server/src/features/auth/auth.routes.js",
+      "Server/prisma/schema.prisma"
+    ],
+    "not_mounted": [
+      "Server/src/features/auction/auction.routes.js exists but app.js never mounts it, so POST /api/auctions is not a live route and is not in this registry"
+    ],
+    "absent": [
+      "no route sets a listing's status to PAUSED and none un-pauses a listing: ListingStatus.PAUSED exists in the schema but nothing writes it",
+      "no route reads one listing or lists a company's own listings for a signed-in seller; the only listing routes are create, patch and delete"
+    ]
+  },
+  "roles": ["BUYER", "SELLER", "ADMIN", "OWNER", "SUPPORT_TEAM", "SITE_ADMIN"],
+  "actions": [
+    {
+      "name": "whoami",
+      "summary_ar": "يعرض بيانات الحساب والشركة والأدوار",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "write": false,
+      "allowed_roles": ["BUYER", "SELLER", "ADMIN", "OWNER", "SUPPORT_TEAM", "SITE_ADMIN"],
+      "required": [],
+      "optional": [],
+      "any_of": [],
+      "params": {},
+      "route_source": "Server/src/features/auth/auth.routes.js",
+      "route_guard": "authenticated",
+      "server_rules": [],
+      "effects_ar": "قراءة بيانات الحساب"
+    },
+    {
+      "name": "list_categories",
+      "summary_ar": "يعرض تصنيفات الخامات",
+      "method": "GET",
+      "path": "/api/admin/categories",
+      "write": false,
+      "allowed_roles": ["BUYER", "SELLER", "ADMIN", "OWNER", "SUPPORT_TEAM", "SITE_ADMIN"],
+      "required": [],
+      "optional": [],
+      "any_of": [],
+      "params": {},
+      "route_source": "Server/src/features/admin/category/material.category.routes.js",
+      "route_guard": "commented_out",
+      "server_rules": ["the SITE_ADMIN guard in admin.routes.js is commented out in the code as read, so this route answers without a token today"],
+      "effects_ar": "قراءة التصنيفات"
+    },
+    {
+      "name": "create_listing",
+      "summary_ar": "ينشئ إعلان خامة جديد",
+      "method": "POST",
+      "path": "/api/listings",
+      "write": true,
+      "allowed_roles": ["OWNER", "ADMIN", "SELLER"],
+      "required": ["title", "description", "type", "price", "totalQuantity", "unit", "condition", "governorate", "city", "fullAddress", "shippingResponsibility", "categoryName"],
+      "optional": ["minimumOrderQuantity", "storageRequirements", "defects"],
+      "any_of": [],
+      "params": {
+        "title": {"type": "text", "ar": "عنوان الإعلان", "ask_ar": "عنوان الإعلان إيه؟"},
+        "description": {"type": "text", "ar": "الوصف", "min_length": 30, "ask_ar": "اكتب وصف للخامة (٣٠ حرف على الأقل)؟"},
+        "type": {"type": "enum", "values": ["FIXED", "DYNAMIC"], "ar": "نوع الإعلان", "ask_ar": "الإعلان سعر ثابت ولا سعر متغير؟"},
+        "price": {"type": "number", "min": 0.01, "ar": "السعر", "ask_ar": "السعر كام؟"},
+        "totalQuantity": {"type": "number", "min": 0.01, "ar": "الكمية الكلية", "ask_ar": "الكمية الكلية قد إيه؟"},
+        "minimumOrderQuantity": {"type": "number", "min": 0.01, "ar": "أقل كمية للطلب", "ask_ar": "أقل كمية للطلب قد إيه؟"},
+        "unit": {"type": "text", "ar": "الوحدة", "ask_ar": "الوحدة إيه (طن، كجم، متر)؟"},
+        "condition": {"type": "text", "ar": "حالة الخامة", "ask_ar": "حالة الخامة إيه (جديد، مستعمل، سكراب)؟"},
+        "governorate": {"type": "text", "ar": "المحافظة", "ask_ar": "المحافظة إيه؟"},
+        "city": {"type": "text", "ar": "المدينة", "ask_ar": "المدينة إيه؟"},
+        "fullAddress": {"type": "text", "ar": "العنوان", "ask_ar": "العنوان بالتفصيل؟"},
+        "shippingResponsibility": {"type": "enum", "values": ["SELLER", "BUYER", "ANY"], "ar": "مسؤولية الشحن", "ask_ar": "الشحن على مين: البائع، المشتري، ولا أي حد؟"},
+        "storageRequirements": {"type": "text", "ar": "شروط التخزين", "ask_ar": "فيه شروط تخزين؟"},
+        "defects": {"type": "text", "ar": "العيوب", "ask_ar": "فيه عيوب أسجلها؟"},
+        "categoryName": {"type": "text", "ar": "التصنيف", "ask_ar": "التصنيف إيه؟"}
+      },
+      "resolve": {"categoryName": {"route": "/api/admin/categories", "field": "name", "into": "categoryId"}},
+      "route_source": "Server/src/features/Listing/listing.routes.js",
+      "route_guard": ["OWNER", "ADMIN", "SELLER"],
+      "server_rules": [
+        "3 to 10 images and 1 to 2 videos are required on create (validate.listing.files.js), and the bot has no upload path",
+        "minimumOrderQuantity is required for DYNAMIC and refused for FIXED",
+        "description is at least 30 characters"
+      ],
+      "bot_blocked": "media_upload",
+      "effects_ar": "إنشاء إعلان جديد"
+    },
+    {
+      "name": "update_listing",
+      "summary_ar": "يعدل بيانات إعلان موجود (سعر، كمية، وصف...)",
+      "method": "PATCH",
+      "path": "/api/listings/{listingId}",
+      "write": true,
+      "allowed_roles": ["OWNER", "ADMIN", "SELLER"],
+      "required": ["listingId"],
+      "optional": ["title", "description", "price", "totalQuantity", "minimumOrderQuantity", "unit", "condition", "storageRequirements", "defects", "governorate", "city", "fullAddress", "shippingResponsibility"],
+      "any_of": ["title", "description", "price", "totalQuantity", "minimumOrderQuantity", "unit", "condition", "storageRequirements", "defects", "governorate", "city", "fullAddress", "shippingResponsibility"],
+      "params": {
+        "listingId": {"type": "uuid", "ar": "الإعلان", "ask_ar": "رقم الإعلان اللي أعدله إيه؟"},
+        "title": {"type": "text", "ar": "العنوان", "ask_ar": "العنوان الجديد إيه؟"},
+        "description": {"type": "text", "ar": "الوصف", "ask_ar": "الوصف الجديد إيه؟"},
+        "price": {"type": "number", "min": 0.01, "ar": "السعر", "ask_ar": "السعر الجديد كام؟"},
+        "totalQuantity": {"type": "number", "min": 0.01, "ar": "الكمية الكلية", "ask_ar": "الكمية الجديدة قد إيه؟"},
+        "minimumOrderQuantity": {"type": "number", "min": 0.01, "ar": "أقل كمية للطلب", "ask_ar": "أقل كمية للطلب تبقى كام؟"},
+        "unit": {"type": "text", "ar": "الوحدة", "ask_ar": "الوحدة الجديدة إيه؟"},
+        "condition": {"type": "text", "ar": "حالة الخامة", "ask_ar": "الحالة الجديدة إيه؟"},
+        "storageRequirements": {"type": "text", "ar": "شروط التخزين", "ask_ar": "شروط التخزين تبقى إيه؟"},
+        "defects": {"type": "text", "ar": "العيوب", "ask_ar": "العيوب تبقى إيه؟"},
+        "governorate": {"type": "text", "ar": "المحافظة", "ask_ar": "المحافظة الجديدة إيه؟"},
+        "city": {"type": "text", "ar": "المدينة", "ask_ar": "المدينة الجديدة إيه؟"},
+        "fullAddress": {"type": "text", "ar": "العنوان", "ask_ar": "العنوان الجديد إيه؟"},
+        "shippingResponsibility": {"type": "enum", "values": ["SELLER", "BUYER", "ANY"], "ar": "مسؤولية الشحن", "ask_ar": "الشحن يبقى على مين؟"}
+      },
+      "route_source": "Server/src/features/Listing/listing.routes.js",
+      "route_guard": ["OWNER", "ADMIN", "SELLER"],
+      "server_rules": [
+        "the route guard allows OWNER, ADMIN and SELLER, then the service allows only OWNER, ADMIN or the listing's creator",
+        "type and categoryId cannot be changed after creation",
+        "a FIXED listing's price cannot change while it has approved or paid purchase requests",
+        "the listing must keep 3 to 10 images and 1 to 2 videos, so an update that would drop media fails"
+      ],
+      "effects_ar": "تعديل بيانات الإعلان"
+    },
+    {
+      "name": "archive_listing",
+      "summary_ar": "يأرشف إعلان (حالته تتحول لـ ARCHIVED)",
+      "method": "DELETE",
+      "path": "/api/listings/{listingId}",
+      "write": true,
+      "allowed_roles": ["OWNER", "ADMIN", "SELLER"],
+      "required": ["listingId"],
+      "optional": [],
+      "any_of": [],
+      "params": {
+        "listingId": {"type": "uuid", "ar": "الإعلان", "ask_ar": "رقم الإعلان اللي أأرشفه إيه؟"}
+      },
+      "route_source": "Server/src/features/Listing/listing.routes.js",
+      "route_guard": ["OWNER", "ADMIN", "SELLER"],
+      "server_rules": [
+        "this is a soft delete: the service sets status to ARCHIVED",
+        "the service allows only OWNER, ADMIN or the listing's creator",
+        "refused while the listing has approved or paid purchase requests",
+        "there is no route to restore or pause a listing, so archiving cannot be undone from the API"
+      ],
+      "effects_ar": "أرشفة الإعلان (مش هيتعرض للمشتري، ومفيش طريق في الـ API يرجعه)"
+    },
+    {
+      "name": "create_purchase_request",
+      "summary_ar": "يعمل طلب شراء على إعلان",
+      "method": "POST",
+      "path": "/api/purchase-requests",
+      "write": true,
+      "allowed_roles": ["BUYER", "ADMIN", "OWNER"],
+      "required": ["listingId", "requestedQuantity"],
+      "optional": [],
+      "any_of": [],
+      "params": {
+        "listingId": {"type": "uuid", "ar": "الإعلان", "ask_ar": "الإعلان اللي عايز تشتري منه رقمه إيه؟"},
+        "requestedQuantity": {"type": "number", "min": 0.01, "ar": "الكمية المطلوبة", "ask_ar": "الكمية اللي عايزها قد إيه؟"}
+      },
+      "route_source": "Server/src/features/purchaseRequest/purchase.request.routes.js",
+      "route_guard": ["BUYER", "ADMIN", "OWNER"],
+      "server_rules": [],
+      "effects_ar": "إنشاء طلب شراء"
+    },
+    {
+      "name": "approve_purchase_request",
+      "summary_ar": "يوافق على طلب شراء",
+      "method": "PATCH",
+      "path": "/api/purchase-requests/{requestId}/approve",
+      "write": true,
+      "allowed_roles": ["SELLER", "ADMIN", "OWNER"],
+      "required": ["requestId"],
+      "optional": [],
+      "any_of": [],
+      "params": {
+        "requestId": {"type": "uuid", "ar": "طلب الشراء", "ask_ar": "رقم طلب الشراء إيه؟"}
+      },
+      "route_source": "Server/src/features/purchaseRequest/purchase.request.routes.js",
+      "route_guard": ["SELLER", "ADMIN", "OWNER"],
+      "server_rules": [],
+      "effects_ar": "الموافقة على طلب شراء (بيعمل التزام على الشركة)"
+    },
+    {
+      "name": "cancel_purchase_request",
+      "summary_ar": "يلغي طلب شراء",
+      "method": "PATCH",
+      "path": "/api/purchase-requests/{requestId}/cancel",
+      "write": true,
+      "allowed_roles": ["BUYER", "ADMIN", "OWNER"],
+      "required": ["requestId"],
+      "optional": [],
+      "any_of": [],
+      "params": {
+        "requestId": {"type": "uuid", "ar": "طلب الشراء", "ask_ar": "رقم طلب الشراء اللي ألغيه إيه؟"}
+      },
+      "route_source": "Server/src/features/purchaseRequest/purchase.request.routes.js",
+      "route_guard": ["BUYER", "ADMIN", "OWNER"],
+      "server_rules": [],
+      "effects_ar": "إلغاء طلب شراء"
+    },
+    {
+      "name": "invite_member",
+      "summary_ar": "يبعت دعوة عضو جديد للشركة",
+      "method": "POST",
+      "path": "/api/invitations",
+      "write": true,
+      "allowed_roles": ["OWNER", "ADMIN"],
+      "required": ["email", "roleName"],
+      "optional": [],
+      "any_of": [],
+      "params": {
+        "email": {"type": "email", "ar": "إيميل المدعو", "ask_ar": "إيميل الشخص اللي هدعوه إيه؟"},
+        "roleName": {"type": "enum", "values": ["BUYER", "SELLER", "ADMIN", "OWNER", "SUPPORT_TEAM", "SITE_ADMIN"], "ar": "الدور", "ask_ar": "هديه دور إيه؟"}
+      },
+      "route_source": "Server/src/features/invitation/invitation.routes.js",
+      "route_guard": ["OWNER", "ADMIN"],
+      "server_rules": ["the validator only requires a non-empty roleName string; the API decides which role names it accepts"],
+      "effects_ar": "إرسال دعوة بالبريد"
+    },
+    {
+      "name": "create_category",
+      "summary_ar": "يضيف تصنيف خامة",
+      "method": "POST",
+      "path": "/api/admin/categories",
+      "write": true,
+      "allowed_roles": ["SITE_ADMIN"],
+      "required": ["name"],
+      "optional": ["description", "eligibility", "parentCategoryId"],
+      "any_of": [],
+      "params": {
+        "name": {"type": "text", "ar": "اسم التصنيف", "ask_ar": "اسم التصنيف إيه؟"},
+        "description": {"type": "text", "ar": "الوصف", "ask_ar": "وصف التصنيف إيه؟"},
+        "eligibility": {"type": "enum", "values": ["ALLOWED", "RESTRICTED"], "ar": "الأهلية", "ask_ar": "التصنيف مسموح ولا مقيد؟"},
+        "parentCategoryId": {"type": "uuid", "ar": "التصنيف الأب", "ask_ar": "رقم التصنيف الأب إيه؟"}
+      },
+      "route_source": "Server/src/features/admin/category/material.category.routes.js",
+      "route_guard": "commented_out",
+      "server_rules": ["the SITE_ADMIN guard in admin.routes.js is commented out in the code as read; the registry still scopes this to SITE_ADMIN"],
+      "effects_ar": "إضافة تصنيف"
+    },
+    {
+      "name": "update_category",
+      "summary_ar": "يعدل تصنيف خامة",
+      "method": "PATCH",
+      "path": "/api/admin/categories/{id}",
+      "write": true,
+      "allowed_roles": ["SITE_ADMIN"],
+      "required": ["id"],
+      "optional": ["name", "description", "eligibility", "parentCategoryId", "isActive"],
+      "any_of": ["name", "description", "eligibility", "parentCategoryId", "isActive"],
+      "params": {
+        "id": {"type": "uuid", "ar": "التصنيف", "ask_ar": "رقم التصنيف إيه؟"},
+        "name": {"type": "text", "ar": "الاسم", "ask_ar": "الاسم الجديد إيه؟"},
+        "description": {"type": "text", "ar": "الوصف", "ask_ar": "الوصف الجديد إيه؟"},
+        "eligibility": {"type": "enum", "values": ["ALLOWED", "RESTRICTED"], "ar": "الأهلية", "ask_ar": "الأهلية تبقى إيه؟"},
+        "parentCategoryId": {"type": "uuid", "ar": "التصنيف الأب", "ask_ar": "رقم التصنيف الأب إيه؟"},
+        "isActive": {"type": "boolean", "ar": "مفعّل", "ask_ar": "أخليه مفعّل ولا لأ؟"}
+      },
+      "route_source": "Server/src/features/admin/category/material.category.routes.js",
+      "route_guard": "commented_out",
+      "server_rules": ["the SITE_ADMIN guard is commented out in the code as read; the registry still scopes this to SITE_ADMIN"],
+      "effects_ar": "تعديل تصنيف"
+    },
+    {
+      "name": "delete_category",
+      "summary_ar": "يحذف تصنيف خامة",
+      "method": "DELETE",
+      "path": "/api/admin/categories/{id}",
+      "write": true,
+      "allowed_roles": ["SITE_ADMIN"],
+      "required": ["id"],
+      "optional": [],
+      "any_of": [],
+      "params": {
+        "id": {"type": "uuid", "ar": "التصنيف", "ask_ar": "رقم التصنيف اللي أحذفه إيه؟"}
+      },
+      "route_source": "Server/src/features/admin/category/material.category.routes.js",
+      "route_guard": "commented_out",
+      "server_rules": ["the SITE_ADMIN guard is commented out in the code as read; the registry still scopes this to SITE_ADMIN"],
+      "effects_ar": "حذف تصنيف"
+    },
+    {
+      "name": "toggle_category_status",
+      "summary_ar": "يفعّل أو يوقف تصنيف",
+      "method": "PATCH",
+      "path": "/api/admin/categories/{id}/status",
+      "write": true,
+      "allowed_roles": ["SITE_ADMIN"],
+      "required": ["id"],
+      "optional": [],
+      "any_of": [],
+      "params": {
+        "id": {"type": "uuid", "ar": "التصنيف", "ask_ar": "رقم التصنيف إيه؟"}
+      },
+      "route_source": "Server/src/features/admin/category/material.category.routes.js",
+      "route_guard": "commented_out",
+      "server_rules": ["the SITE_ADMIN guard is commented out in the code as read; the registry still scopes this to SITE_ADMIN"],
+      "effects_ar": "تغيير حالة تصنيف"
+    }
+  ]
+}
