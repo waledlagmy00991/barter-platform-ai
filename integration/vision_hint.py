@@ -1,7 +1,7 @@
 """Private, non-validated photo hint for the owner-only bot.
 
 Off unless the environment variable VISION_HINT=1. Never imported by integration.pipeline or telegram_demo,
-so verify_image stays blocked and vision/evaluation/execution_status.json stays BLOCKED.
+so verify_image stays blocked and the photo model stays a hint, never a verdict (docs/MODELS.md).
 
   from integration.vision_hint import hint
   hint(image_path: str) -> dict
