@@ -49,4 +49,5 @@ download it at build time.
 
 - Real marketplace listings and real user traffic. Nothing here has been validated on them.
 - The photo set itself, and the private research workspace where its licences are recorded.
-- Any credential. `.env` files are ignored; `search/.env.example` shows the shape.
+- Any credential. `.env` files are ignored; the search service's repository shows the shape
+  it expects in its own `.env.example`.
