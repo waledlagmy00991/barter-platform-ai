@@ -333,19 +333,16 @@ def analyze_ad(text, asking_total_price=None, image_path=None):
 
 
 def verify_image(image_path, expected_material=None):
-    """Image check. Blocked while the vision execution status is not released; the current model is not wired in."""
-    status_path = ROOT / 'vision/evaluation/execution_status.json'
-    try:
-        state = json.loads(status_path.read_text()).get('state')
-    except (OSError, ValueError):
-        state = None
-    if state != 'INDEPENDENT_REVIEW_RELEASED':
-        return {'available': False, 'operational': False,
-                'status': 'blocked_integrity_review', 'detected_class': None,
-                'confidence': None, 'match': None,
-                'visual_condition_supported': False, 'production_validated': False,
-                'note': 'التحقق بالصور متوقف لتدقيق سلامة البيانات. لا قبول أو رفض تلقائي، ولا كشف بصري معتمد للحالة.'}
-    return {'available': False, 'operational': False, 'status': 'not_wired',
-            'detected_class': None, 'confidence': None, 'match': None,
+    """Image check. Always blocked, by design.
+
+    The photo service (vision/service/main.py) answers with a material hint only: it never
+    grades steel, never estimates quantity or price, and never gives a reuse or safety
+    verdict, so nothing here accepts or rejects a listing automatically. The measured limits
+    are in docs/MODELS.md, and /vision/health plus a POST to /vision/predict are the live
+    result.
+    """
+    return {'available': False, 'operational': False,
+            'status': 'blocked_integrity_review', 'detected_class': None,
+            'confidence': None, 'match': None,
             'visual_condition_supported': False, 'production_validated': False,
-            'note': 'نموذج الرؤية الحالي (vision/src/predict.py) دقته المقاسة مش كفاية للقرار التلقائي'}
+            'note': 'التحقق بالصور متوقف لتدقيق سلامة البيانات. لا قبول أو رفض تلقائي، ولا كشف بصري معتمد للحالة.'}
