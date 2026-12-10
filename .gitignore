@@ -1,10 +1,16 @@
 __pycache__/
 *.pyc
-vision/runs/
+*.pyo
+.venv/
 venv/
+.env
 .DS_Store
-vision/data/review/
 
-# Build-time public encoder artifacts, not source/data exports.
+# Local outputs, never committed
+vision/runs/
+vision/data/review/
+search/data/index.json
+search/data/*.json
+search/models/
 chatbot/encoder/*
 !chatbot/encoder/manifest.json
