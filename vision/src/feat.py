@@ -2,7 +2,7 @@ import os,glob,csv,hashlib,re,json,numpy as np,torch
 from PIL import Image
 from transformers import AutoModel, CLIPModel, AutoImageProcessor, CLIPProcessor
 torch.set_num_threads(1)
-R=glob.glob('/tmp/repo/*/vision/data')[0]
+R = str(__import__('pathlib').Path(__file__).resolve().parent.parent / 'data')  # was a hardcoded sandbox path
 prov={}
 for p in ('provenance.csv','provenance2.csv'):
     for r in csv.DictReader(open(f'{R}/{p}')): prov[(r['class'],r['file'])]=r
