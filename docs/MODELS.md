@@ -37,9 +37,10 @@ category and never claims a single "true" market price.
 with a dev-set check each epoch and the best epoch kept. `ner/user_model/` is a second model
 with an entity ruler for PRICE / UNIT / CURRENCY and ten labels, used by the bot path.
 
-**Measured.** F1 1.000 on the 210-row generated test set (1680 train, 210 dev). That number is
-not a real-ads number: train, dev and test come from the same generator, so it measures how
-well the templates are covered.
+**Measured.** P 0.976 / R 1.000 / F1 0.988 on the 210-row generated test set (1680 train, 210 dev),
+with 85% of sentences carrying exactly the right entity set. That number is not a real-ads number:
+train, dev and test come from the same generator, so it measures how well the templates are
+covered. `python ner/evaluate.py` reproduces it and writes `ner/results/metrics.json`.
 
 **Refuses when.** Nothing is extracted: the pipeline falls back to alias and keyword rules and
 then to a refusal, rather than guessing a material.
