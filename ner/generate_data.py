@@ -12,8 +12,9 @@ Data provenance (مصادر الداتا):
   خرازة, أبلكاش), Arabic-Indic (٥٠) and Western (50) digits, decimals,
   and number words (خمسين, تلتمية).
 - Entity offsets are computed programmatically at generation time, so the
-  annotation is exact (a Label-Studio-format export of the same data is in
-  data/labelstudio_tasks.json).
+  annotation is exact. The script also writes data/labelstudio_tasks.json, a
+  Label-Studio-format export of the same rows; that file is generated locally and
+  is not committed.
 - ~10% of sentences have no LOCATION and ~5% have no QUANTITY on purpose,
   so the model learns that fields can be absent.
 
