@@ -19,10 +19,13 @@ none of them is validated for production decisions.
 | Price check | `POST /price/check` | category, unit, price | `position` (`below_published_band` / `within_published_band` / `above_published_band` / `cannot_say`) and the reason |
 | Bot turn | `POST /chat/message` | session id, text, optional button | replies, buttons, intent, one structured action |
 | Photo hint | `POST /vision/predict` | one photo (multipart `file`) | family, form, rust, or an abstention |
-| Search + voice | `POST /ai/search`, `POST /ai/voice-search` | query text, or audio | ranked listing ids, parsed constraints, missing demand |
 
-The first four run in one process (`app/`). Search and voice run as their own container
-(`search/`), because it holds the embedding index and Whisper.
+Those four run in one process (`app/`), so the backend has one base URL to talk to.
+
+The search and voice service is the fifth piece of the AI layer and lives in its own
+repository, `waledlagmy00991/bikia-ai-service`, because it carries a 544 MB NER model, a
+Whisper model and an embedding index. `docs/MODELS.md` describes what it does and what the
+backend has to call; the code is not duplicated here.
 
 ## Status, measured on this repository's data
 
@@ -35,7 +38,6 @@ partly generated data, and the "honest limit" column is the part that matters.
 | NER | extracts MATERIAL, QUANTITY, LOCATION from ad text | **F1 1.000** on the 210-row generated test set | that set comes from the same generator as training, so it measures template coverage, not real ads |
 | Chatbot | intent, slot filling, listing draft, refusal | **87.0%** accuracy, macro F1 0.84 on 178 held-out sentences; retrieval 51/51 on the hand-built eval set | the eval sentences are hand-written, not logged user traffic |
 | Vision | photo -> material family, iron form, rust | **84.0%** accuracy, macro F1 0.8165 on 50 locked photos, 9 classes | hand-labelled photos, half of them non-Egyptian; it does not grade steel, estimate quantity or price, or give a safety verdict |
-| Search | hybrid lexical + embedding over indexed listings, strict material gate | lexical/embedding blend with an unknown-query threshold of 0.875 | needs real listings to be indexed; the index in `data/` is empty until the backend pushes listings |
 
 A trained pricing model was tried and lost to the median on the same split (15.4% vs 5.6%
 error), so the median is what ships. The training code is kept in `pricing/src/price_model.py`
@@ -51,7 +53,6 @@ pricing/              price engine, price data, price model, HTTP wrapper
 ner/                  training data, training code, trained spaCy models
 vision/               training and evaluation code, artifacts, the photo service
 chatbot/              intent model, dialogue, listing check, HTTP adapter
-search/               search + voice service (own container, Azure deployment files)
 telegram_demo/        a test front end for the bot. Not production
 tests/                cross-model tests
 ```
@@ -128,9 +129,8 @@ yards, real deal prices. Every limit in the table above comes back to that.
 
 ## Deployment
 
-`docs/DEPLOYMENT.md`. In short: the unified app is one container, search is a second one with
-its own GPU or CPU profile, and the vision service fits in about 660 MB of RAM, which is more
-than a free 512 MB tier gives you.
+`docs/DEPLOYMENT.md`. In short: one container for the four models, and the vision service fits
+in about 660 MB of RAM, which is more than a free 512 MB tier gives you.
 
 ## Conventions
 
