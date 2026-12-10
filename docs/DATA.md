@@ -38,6 +38,7 @@ Committed on purpose, because the services have to run from a clone:
 | --- | --- | --- |
 | `vision/artifacts/1-m11_dinov2_int8.onnx` | 24 MB | frozen DINOv2-small, int8 |
 | `vision/artifacts/*.npz`, `*.pkl` | < 1 MB total | logistic heads and their metrics |
+| `vision/artifacts/iron_{gate,type,rust}.npz`, `metal_cu_al.npz` | 94 KB total | the photo service's four heads. Their provenance is in `THIRD_PARTY_LICENSES.md`; `/vision/health` names any that are missing |
 | `ner/model/`, `ner/user_model/` | 3.7 MB each | trained spaCy pipelines |
 | `chatbot/barter_bot/intent_model.json` | small | linear intent model |
 
