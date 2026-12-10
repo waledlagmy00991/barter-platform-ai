@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+.DS_Store
+
+# Local outputs, never committed
+vision/runs/
+vision/data/review/
+search/data/index.json
+search/data/*.json
+search/models/
+chatbot/encoder/*
+!chatbot/encoder/manifest.json

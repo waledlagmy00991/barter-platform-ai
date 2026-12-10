@@ -1,0 +1,26 @@
+# One install for the unified app (app/) and for every model in this repository.
+# Vision needs its own pinned set as well: vision/service/requirements.txt.
+
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+rapidfuzz>=3.6
+scikit-learn>=1.4
+spacy>=3.7
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+httpx>=0.27
+pytest>=8.0
+python-multipart>=0.0.9
+
+# Vision only (vision/service/, vision/src/feat.py, vision/src/predict.py).
+onnxruntime>=1.17
+Pillow>=10.0
+torch>=2.2
+transformers>=4.40
+imagehash>=4.3
+cleanlab>=2.6
+
+# Evaluation figures only (vision/src/ev.py, vision/src/evc.py).
+matplotlib>=3.8
