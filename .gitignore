@@ -7,6 +7,7 @@ venv/
 .DS_Store
 
 # Local outputs, never committed
+pricing/artifacts/oof_predictions.csv
 vision/runs/
 vision/data/review/
 search/data/index.json
