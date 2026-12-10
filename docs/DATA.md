@@ -1,5 +1,7 @@
 # Data: where it comes from, and what it may be used for
 
+Splits, seeds and the exact command that rebuilds each dataset are in `docs/DATASETS.md`.
+
 ## Prices (`pricing/data/prices.csv`)
 
 154 rows of published Egyptian prices, 16 categories, 113 distinct items, 5 sources
@@ -16,7 +18,8 @@ What that means for use:
 ## Ad text (`ner/data/`, `chatbot/data/`)
 
 Generated from Egyptian-Arabic ad templates plus hand-written sentences for the bot's intents.
-Generated text is why the NER test score is 1.000: the test set comes from the same generator.
+Generated text is why the NER test score is 0.988 rather than a real-ads number: the test set
+comes from the same generator.
 
 The rule the project set itself: real Egyptian-market data only, no foreign or simulated data
 presented as real. The generated sets are labelled as generated wherever they are used.
