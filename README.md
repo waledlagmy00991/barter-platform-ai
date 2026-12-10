@@ -35,7 +35,7 @@ partly generated data, and the "honest limit" column is the part that matters.
 | Model | What it does | Measured | Honest limit |
 | --- | --- | --- | --- |
 | Pricing | median backoff over published Egyptian prices (item+unit+tier -> item+unit -> category+unit -> category) | mean MAPE **5.58%**, leave-one-source-out, core categories, 90 rows from 5 sources | published asking prices, not deal prices; 129 of 154 rows have unknown tax treatment |
-| NER | extracts MATERIAL, QUANTITY, LOCATION from ad text | **F1 1.000** on the 210-row generated test set | that set comes from the same generator as training, so it measures template coverage, not real ads |
+| NER | extracts MATERIAL, QUANTITY, LOCATION from ad text | **P 0.976 / R 1.000 / F1 0.988** on the 210-row generated test set; 85% of sentences exactly right | that set comes from the same generator as training, so it measures template coverage, not real ads |
 | Chatbot | intent, slot filling, listing draft, refusal | **87.0%** accuracy, macro F1 0.84 on 178 held-out sentences; retrieval 51/51 on the hand-built eval set | the eval sentences are hand-written, not logged user traffic |
 | Vision | photo -> material family, iron form, rust | **84.0%** accuracy, macro F1 0.8165 on 50 locked photos, 9 classes | hand-labelled photos, half of them non-Egyptian; it does not grade steel, estimate quantity or price, or give a safety verdict |
 
@@ -47,7 +47,7 @@ so the comparison can be repeated on better data.
 
 ```
 app/                  one FastAPI process: mounts the model services, /health lists them
-docs/                 architecture, per-model detail, data provenance, deployment
+docs/                 architecture, per-model detail, data provenance, datasets and splits, deployment
 integration/          ad text -> backend-ready JSON (the /listing/analyze path)
 pricing/              price engine, price data, price model, HTTP wrapper
 ner/                  training data, training code, trained spaCy models
